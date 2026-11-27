@@ -74,7 +74,8 @@
     "rules": [
       "Never invent phone numbers, prices, offers, subsidies, staff names or addresses.",
       "Only state gas-safety facts that are standard and widely published; when unsure, keep it general and say to call the agency.",
-      "Write in Tamil script; English only for brand words, hashtags and SEO keywords."
+      "Write in Tamil script; English only for brand words, hashtags and SEO keywords.",
+      "Write the mascot's name as புஜ்ஜி (Bujji); never mix Tamil and English letters inside one word."
     ],
     "examples_glob": "",
     "research": {

@@ -12,6 +12,12 @@ import subprocess
 import time
 from pathlib import Path
 
+for _s in (__import__("sys").stdout, __import__("sys").stderr):   # Tamil text must never crash a log line
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
+
 ROOT = Path(__file__).resolve().parents[2]            # D:\QuantumReels\QuantumAUTOMIZER
 DATA = Path(os.environ.get("AUTOPILOT_DATA_DIR") or ROOT / "content" / "autopilot")  # public state: post log, metrics, research, lessons
 CAPTIONS = ROOT / "content" / "captions"

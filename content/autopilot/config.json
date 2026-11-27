@@ -1,5 +1,5 @@
 {
-  "live": false,
+  "live": true,
   "graph_version": "v24.0",
   "tiktok_mode": "inbox",
   "tiktok_privacy": "PUBLIC_TO_EVERYONE",

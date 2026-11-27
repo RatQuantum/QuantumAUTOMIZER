@@ -53,9 +53,14 @@ def transcribe(video, cache):
         return Path(cache).read_text(encoding="utf-8")
     os.environ.setdefault("HF_HOME", r"D:\QuantumReels\.cache\huggingface")
     try:
+        import numpy as np
         from faster_whisper import WhisperModel
+        # decode with ffmpeg ourselves: faster-whisper's PyAV path breaks on newer PyAV releases
+        raw = subprocess.run([shutil.which("ffmpeg"), "-v", "error", "-i", str(video), "-ac", "1", "-ar", "16000",
+                              "-f", "f32le", "-"], capture_output=True, timeout=300).stdout
+        audio = np.frombuffer(raw, dtype=np.float32)
         model = WhisperModel("small", device="cpu", compute_type="int8")
-        segs, info = model.transcribe(str(video), vad_filter=True)
+        segs, info = model.transcribe(audio, vad_filter=True)
         text = " ".join(s.text.strip() for s in segs).strip()
     except Exception as e:   # no speech, odd codec: captions still work from the frames and the note
         log(f"captioner: transcript failed for {video}: {e}")
@@ -116,9 +121,13 @@ def user_prompt(b, transcript, note, existing):
            "search phrases separated by commas, English); keywords (8 English search keywords); hashtags (5, no #, "
            "mix of big and niche); youtube_title (max 70 characters, searchable, curiosity, no hashtags); "
            "youtube_tags (12 English tags).")
+    if existing:   # examples from other videos only confuse the model here
+        return "\n\n".join([
+            "This video already has its finished caption, below. Write youtube_title and youtube_tags about THIS "
+            "video only (same story, same names); fill the other fields from the caption too.", ask,
+            "THE FINISHED CAPTION:\n" + existing,
+            "TRANSCRIPT OF THE VIDEO: " + (transcript.strip()[:2000] or "(no speech)")])
     parts = [ask, brand_context(b)]
-    if existing:
-        parts.append("THE FINISHED CAPTION (keep its meaning; base the YouTube title and tags on it):\n" + existing)
     parts.append("OWNER'S NOTE: " + (note.strip() or "(none)"))
     parts.append("TRANSCRIPT OF THE VIDEO: " + (transcript.strip()[:3000] or "(no speech)"))
     parts.append("The images are 4 frames from the video, in order.")
@@ -145,6 +154,12 @@ def assemble(b, d, existing=None):
             total += len(t) + 2
     if existing:
         base = existing.strip()
+        words = {w.lower() for w in re.findall(r"[^\W\d_]{5,}", base)}
+        title_words = {w.lower() for w in re.findall(r"[^\W\d_]{5,}", yt_title.replace("#Shorts", ""))}
+        if not title_words or len(title_words & words) < max(1, len(title_words) // 3):
+            hook = base.splitlines()[0]
+            yt_title = (re.sub(r"[^\w\s?!,.'-]", "", hook).strip()[:90] + " #Shorts").strip()   # the AI drifted
+            yt_tags = [t for t in yt_tags if t.lower() in base.lower()] or yt_tags[:5]
         tiktok = base[:2200]
         desc = base
         return {"instagram": {"caption": base[:2200]}, "facebook": {"caption": base},

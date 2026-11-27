@@ -1,1 +1,92 @@
-[]
+[
+  {
+    "id": "indane-tg2",
+    "brand": "indane",
+    "source": "telegram",
+    "tg_msg": 2,
+    "video": "D:\\QuantumReels\\.cache\\autopilot\\inbox\\indane\\2.mp4",
+    "note": "Day 1 test: Bujji introduces himself (TEST, do not post)",
+    "caption_file": null,
+    "status": "skipped",
+    "approved": true,
+    "queued_at": "2026-11-27T11:10:57+00:00",
+    "results": {},
+    "errors": {},
+    "attempts": 0,
+    "captions_by": "local-ai",
+    "captions": {
+      "instagram": {
+        "caption": "சமையலறையில இந்த சின்ன ஆபத்து தெரியுமா? கண்டிப்பா தெரிஞ்சிக்கோ!\n\nபujji உங்ககிட்ட பேசுறாரு, சமையல் செய்யும்போது கவனமா இருக்கணும்கிறதுதான் முக்கியம். ஜன்னல், கதவு சரியா இருக்கான்னு பாருங்க. சின்ன சின்ன விஷயங்கள்ல தான் பெரிய ஆபத்து இருக்கு. வாயு அடுப்புல கவனமா பயன்படுத்துங்க!\n\nFollow பண்ணுங்க, உங்க குடும்ப WhatsApp group-க்கு share பண்ணுங்க.\n\nLPG safety, gas leak, kitchen tips, Tamil cooking, home safety, cooking tips, gas cylinder, kitchen safety\n\n#Indane #Tenkasi #LPGSafety #Cooking #HomeSafety #GasSafety"
+      },
+      "facebook": {
+        "caption": "சமையலறையில இந்த சின்ன ஆபத்து தெரியுமா? கண்டிப்பா தெரிஞ்சிக்கோ!\n\nபujji உங்ககிட்ட பேசுறாரு, சமையல் செய்யும்போது கவனமா இருக்கணும்கிறதுதான் முக்கியம். ஜன்னல், கதவு சரியா இருக்கான்னு பாருங்க. சின்ன சின்ன விஷயங்கள்ல தான் பெரிய ஆபத்து இருக்கு. வாயு அடுப்புல கவனமா பயன்படுத்துங்க!\n\nFollow பண்ணுங்க, உங்க குடும்ப WhatsApp group-க்கு share பண்ணுங்க.\n\n#Indane #Tenkasi #LPGSafety"
+      },
+      "tiktok": {
+        "caption": "சமையலறையில இந்த சின்ன ஆபத்து தெரியுமா? கண்டிப்பா தெரிஞ்சிக்கோ!\n\nபujji உங்ககிட்ட பேசுறாரு, சமையல் செய்யும்போது கவனமா இருக்கணும்கிறதுதான் முக்கியம். ஜன்னல், கதவு சரியா இருக்கான்னு பாருங்க.\n\nFollow பண்ணுங்க, உங்க குடும்ப WhatsApp group-க்கு share பண்ணுங்க.\n\n#Indane #Tenkasi #LPGSafety #Cooking #HomeSafety"
+      },
+      "youtube": {
+        "title": "சமையல் பாதுகாப்பிற்கு முக்கியம்! வாயு கசிவு பற்றி தெரிந்து கொள்ளுங்கள் #Shorts",
+        "description": "சமையலறையில இந்த சின்ன ஆபத்து தெரியுமா? கண்டிப்பா தெரிஞ்சிக்கோ!\n\nபujji உங்ககிட்ட பேசுறாரு, சமையல் செய்யும்போது கவனமா இருக்கணும்கிறதுதான் முக்கியம். ஜன்னல், கதவு சரியா இருக்கான்னு பாருங்க. சின்ன சின்ன விஷயங்கள்ல தான் பெரிய ஆபத்து இருக்கு. வாயு அடுப்புல கவனமா பயன்படுத்துங்க!\n\nFollow பண்ணுங்க, உங்க குடும்ப WhatsApp group-க்கு share பண்ணுங்க.\n\nLPG safety, gas leak, kitchen tips, Tamil cooking, home safety, cooking tips, gas cylinder, kitchen safety\n\n#Indane #Tenkasi #LPGSafety",
+        "tags": [
+          "LPG Safety",
+          "Tamil Cooking",
+          "Kitchen Tips",
+          "Gas Leak",
+          "Home Safety",
+          "LPG",
+          "Safety",
+          "Kitchen",
+          "Gas",
+          "Tamil"
+        ]
+      }
+    },
+    "caption_msg": 3,
+    "post_at": "2026-11-28T03:30:00+00:00"
+  },
+  {
+    "id": "temple-day106-en",
+    "brand": "temple",
+    "source": "pipeline",
+    "video": "D:\\QuantumReels\\QuantumAUTOMIZER\\reels\\day106-en\\day106-english.mp4",
+    "note": "",
+    "caption_file": "D:\\QuantumReels\\QuantumAUTOMIZER\\content\\captions\\day106-en.txt",
+    "status": "skipped",
+    "approved": false,
+    "queued_at": "2026-11-27T11:22:16+00:00",
+    "results": {},
+    "errors": {},
+    "attempts": 0,
+    "tg_msg": 2,
+    "captions_by": "local-ai",
+    "captions": {
+      "instagram": {
+        "caption": "One grain of rice fed ten thousand hungry sages. But how? 🙏\n\nIn the forest, the Pandavas' magic pot fed everyone, but only until Draupadi ate. Then angry Durvasa arrived, with ten thousand disciples. \"Feed us after our bath!\" The pot was empty. Draupadi prayed to Krishna. Wait. Krishna came and said: \"I'm hungry. Give Me food.\" He found one grain stuck to the pot, and ate it. But at the river, ten thousand sages felt full, and ran.\n\nYes, the same Durvasa from yesterday's story. The Mahabharata says he ran because he remembered what happened to him at King Ambarisha's door.\n\nThat's why we never waste a single grain.\n\nComment \"ANNAM\" and send this to someone who never wastes food 👇\nDay 106 · Why we do what we do #88 · follow for tomorrow's story\n\nWhy we never waste a single grain: Draupadi, Durvasa and Krishna's one grain of rice, Krishna stories, Indian mythology animation\n\n#krishna #mahabharata #bhakti"
+      },
+      "facebook": {
+        "caption": "One grain of rice fed ten thousand hungry sages. But how? 🙏\n\nIn the forest, the Pandavas' magic pot fed everyone, but only until Draupadi ate. Then angry Durvasa arrived, with ten thousand disciples. \"Feed us after our bath!\" The pot was empty. Draupadi prayed to Krishna. Wait. Krishna came and said: \"I'm hungry. Give Me food.\" He found one grain stuck to the pot, and ate it. But at the river, ten thousand sages felt full, and ran.\n\nYes, the same Durvasa from yesterday's story. The Mahabharata says he ran because he remembered what happened to him at King Ambarisha's door.\n\nThat's why we never waste a single grain.\n\nComment \"ANNAM\" and send this to someone who never wastes food 👇\nDay 106 · Why we do what we do #88 · follow for tomorrow's story\n\nWhy we never waste a single grain: Draupadi, Durvasa and Krishna's one grain of rice, Krishna stories, Indian mythology animation\n\n#krishna #mahabharata #bhakti"
+      },
+      "tiktok": {
+        "caption": "One grain of rice fed ten thousand hungry sages. But how? 🙏\n\nIn the forest, the Pandavas' magic pot fed everyone, but only until Draupadi ate. Then angry Durvasa arrived, with ten thousand disciples. \"Feed us after our bath!\" The pot was empty. Draupadi prayed to Krishna. Wait. Krishna came and said: \"I'm hungry. Give Me food.\" He found one grain stuck to the pot, and ate it. But at the river, ten thousand sages felt full, and ran.\n\nYes, the same Durvasa from yesterday's story. The Mahabharata says he ran because he remembered what happened to him at King Ambarisha's door.\n\nThat's why we never waste a single grain.\n\nComment \"ANNAM\" and send this to someone who never wastes food 👇\nDay 106 · Why we do what we do #88 · follow for tomorrow's story\n\nWhy we never waste a single grain: Draupadi, Durvasa and Krishna's one grain of rice, Krishna stories, Indian mythology animation\n\n#krishna #mahabharata #bhakti"
+      },
+      "youtube": {
+        "title": "Krishna's One Grain of Rice - A Divine Story #Shorts",
+        "description": "One grain of rice fed ten thousand hungry sages. But how? 🙏\n\nIn the forest, the Pandavas' magic pot fed everyone, but only until Draupadi ate. Then angry Durvasa arrived, with ten thousand disciples. \"Feed us after our bath!\" The pot was empty. Draupadi prayed to Krishna. Wait. Krishna came and said: \"I'm hungry. Give Me food.\" He found one grain stuck to the pot, and ate it. But at the river, ten thousand sages felt full, and ran.\n\nYes, the same Durvasa from yesterday's story. The Mahabharata says he ran because he remembered what happened to him at King Ambarisha's door.\n\nThat's why we never waste a single grain.\n\nComment \"ANNAM\" and send this to someone who never wastes food 👇\nDay 106 · Why we do what we do #88 · follow for tomorrow's story\n\nWhy we never waste a single grain: Draupadi, Durvasa and Krishna's one grain of rice, Krishna stories, Indian mythology animation\n\n#krishna #mahabharata #bhakti",
+        "tags": [
+          "Krishna",
+          "Mahabharata",
+          "Draupadi",
+          "Durvasa",
+          "Rice",
+          "Indian Mythology",
+          "Hindu Stories",
+          "Krishna Stories",
+          "Mythology",
+          "Indian Legends",
+          "Devotional Stories"
+        ]
+      }
+    },
+    "caption_msg": 4
+  }
+]
