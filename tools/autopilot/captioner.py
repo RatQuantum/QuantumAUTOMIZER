@@ -12,7 +12,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from common import ROOT, ApiError, brand, brand_dir, log, video_seconds
+from common import PRIVATE, ROOT, ApiError, brand, brand_dir, log, video_seconds
 
 MAX_IG_TAGS = 30
 SCHEMA = {
@@ -193,7 +193,8 @@ def fallback(b, note, existing):
 def write(item):
     """Fill item['captions'] for a queue item (needs item['brand'], item['video'])."""
     b = brand(item["brand"])
-    work = Path(item["video"]).with_suffix("")
+    work = PRIVATE / "work" / item["id"]   # frames + transcript stay out of the repo
+    work.parent.mkdir(parents=True, exist_ok=True)
     existing = Path(item["caption_file"]).read_text(encoding="utf-8").strip() if item.get("caption_file") else None
     note = item.get("note", "")
     try:
