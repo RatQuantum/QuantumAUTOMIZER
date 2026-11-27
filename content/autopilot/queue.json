@@ -1,0 +1,24 @@
+[
+  {
+    "id": "day106-en",
+    "video": "D:\\QuantumReels\\QuantumAUTOMIZER\\reels\\day106-en\\day106-english.mp4",
+    "caption_file": "D:\\QuantumReels\\QuantumAUTOMIZER\\content\\captions\\day106-en.txt",
+    "cover": "D:\\QuantumReels\\QuantumAUTOMIZER\\reels\\day106-en\\day106-cover.jpg",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "post_at": "2026-11-27T13:30:00+00:00",
+    "status": "awaiting_approval",
+    "queued_at": "2026-11-27T09:25:47+00:00",
+    "results": {},
+    "errors": {},
+    "attempts": 0,
+    "telegram_ids": [
+      221,
+      222,
+      223
+    ]
+  }
+]

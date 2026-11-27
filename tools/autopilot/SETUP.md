@@ -37,8 +37,8 @@ When it's done, a message tells you where it went. You can also type `poster.py 
    ```powershell
    D:\QuantumReels\venv\Scripts\python.exe tools\autopilot\meta_token.py
    ```
-   Paste the Explorer token when it asks. It prints the `setx` lines for `FB_PAGE_ID`, `IG_USER_ID` and
-   `META_PAGE_TOKEN`, a Page token that does not expire. Run those lines.
+   Paste the Explorer token when it asks. It saves `FB_PAGE_ID`, `IG_USER_ID` and `META_PAGE_TOKEN` (a Page token
+   that does not expire) by itself.
 
 ### 2. TikTok
 1. At developers.tiktok.com, create an app and add **Login Kit** (platform: Desktop) and **Content Posting API**.

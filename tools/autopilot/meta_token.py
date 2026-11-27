@@ -3,8 +3,8 @@ and print the Page id and Instagram account id to put in env vars. The owner run
 
   D:\\QuantumReels\\venv\\Scripts\\python.exe tools\\autopilot\\meta_token.py
 
-It asks for the short-lived token in the terminal (hidden), needs META_APP_ID and META_APP_SECRET set, and prints the
-three `setx` commands to run. Nothing is written to the repo."""
+It asks for the short-lived token in the terminal (hidden), needs META_APP_ID and META_APP_SECRET set, and saves
+FB_PAGE_ID, IG_USER_ID and META_PAGE_TOKEN with setx. Nothing is printed or written to the repo."""
 import getpass
 import sys
 
@@ -37,11 +37,11 @@ def main():
     pick = 0 if len(pages) == 1 else int(input("Which page number? "))
     p = pages[pick]
     ig = (p.get("instagram_business_account") or {}).get("id", "")
-    print("\nRun these three lines in PowerShell, then open a new terminal (the token is a secret: never share it):")
-    print(f'  setx FB_PAGE_ID "{p["id"]}"')
-    print(f'  setx IG_USER_ID "{ig}"')
-    print('  setx META_PAGE_TOKEN "<the token printed below>"')
-    print("\nPage token (does not expire while you stay admin and the app keeps its permissions):\n" + p["access_token"])
+    import subprocess
+    for name, value in (("FB_PAGE_ID", p["id"]), ("IG_USER_ID", ig), ("META_PAGE_TOKEN", p["access_token"])):
+        subprocess.run(["setx", name, value], check=True, capture_output=True)
+    print(f"\nSaved FB_PAGE_ID, IG_USER_ID and META_PAGE_TOKEN for Page '{p['name']}' (user environment).")
+    print("The scheduled jobs pick them up on their next run. The token is never printed or written to the repo.")
 
 
 if __name__ == "__main__":

@@ -1,11 +1,25 @@
 {
   "live": false,
-  "platforms": ["instagram", "facebook", "tiktok"],
+  "platforms": [
+    "instagram",
+    "facebook",
+    "tiktok"
+  ],
   "post_time": "19:00",
   "graph_version": "v24.0",
   "tiktok_mode": "inbox",
   "tiktok_privacy": "PUBLIC_TO_EVERYONE",
-  "research_accounts": [],
+  "research_accounts": [
+    "hindustoriesofficial",
+    "thedivinetales",
+    "hindu_mythology",
+    "krishnvani",
+    "divya_krishna_bhakti",
+    "krishna_vrindavan",
+    "devduttmyth",
+    "gaurgopaldas",
+    "iamjayakishori"
+  ],
   "research_posts_per_account": 30,
   "outlier_multiple": 3.0,
   "analytics_days": 14,
