@@ -18,8 +18,21 @@ def place(buf, t, sig, pan=0.0, g=1.0):
 def env(n, a=0.004, d=0.4): t = np.arange(n) / SR; return np.minimum(1, t / a) * np.exp(-t / d)
 def noise(n, sm=1): x = rng.standard_normal(n); return np.convolve(x, np.ones(sm) / sm, mode="same") if sm > 1 else x
 _cache = {}
+import os
+# Sonic Pi samples: the Linux box had the flac set; the Windows laptop has wav copies gathered from earlier reels.
+SAMPLES = os.environ.get("SONIC_PI_SAMPLES", "/home/user/sonic-pi/etc/samples")
+STANDIN = {"tabla_ghe2": "tabla_ghe1", "vinyl_rewind": "perc_swoosh", "vinyl_scratch": "perc_swash", "drum_cymbal_pedal": "tabla_te2", "drum_tom_lo_hard": "bd_boom"}
+def _path(name):
+    for ext in ("flac", "wav"):
+        f = os.path.join(SAMPLES, f"{name}.{ext}")
+        if os.path.exists(f): return f
+    return None
 def sample(name):
-    if name not in _cache: _cache[name] = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f"/home/user/sonic-pi/etc/samples/{name}.flac", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).astype(float)
+    if name not in _cache:
+        f = _path(name)
+        if f is None and name in STANDIN: print(f"raga_bed: {name} missing, using {STANDIN[name]}"); f = _path(STANDIN[name])
+        if f is None: raise FileNotFoundError(f"sample {name} not in {SAMPLES}")
+        _cache[name] = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).astype(float)
     return _cache[name]
 SA = 146.83  # D3
 # ---- scales (semitones from Sa) per mood
@@ -119,7 +132,7 @@ try:
     v = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f"{reel}/assets/audio/voice.wav", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).astype(float)
     v = np.pad(v, (0, max(0, N - len(v))))[:N]; hop = int(0.02 * SR)
     e = np.sqrt(np.convolve(v ** 2, np.ones(hop) / hop, mode="same")); e = np.convolve(e, np.ones(hop * 8) / (hop * 8), mode="same")
-    gmus = 1 - 0.45 * np.clip(e / (np.percentile(e[e > 0], 60) + 1e-6), 0, 1)
+    gmus = 1 - EV.get("duck", 0.45) * np.clip(e / (np.percentile(e[e > 0], 60) + 1e-6), 0, 1)
 except Exception: gmus = np.ones(N)
 # quiet zones (the "Wait…?" beat): everything but a soft drone drops out
 qmask = np.ones(N)
@@ -133,5 +146,5 @@ for dl, gg in ((0.11, 0.18), (0.23, 0.09)):
 bed[-int(0.9 * SR):] *= np.linspace(1, 0, int(0.9 * SR))[:, None]
 bed /= max(1e-6, np.abs(bed).max()) / 0.8
 w = wave.open(f"{reel}/assets/audio/bed_raw.wav", "wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(bed, -1, 1) * 32767).astype("<i2").tobytes()); w.close()
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{reel}/assets/audio/bed_raw.wav", "-af", "loudnorm=I=-23:TP=-3", "-ar", "48000", f"{reel}/assets/audio/bed.wav"], check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{reel}/assets/audio/bed_raw.wav", "-af", f"loudnorm=I={EV.get('level', -23)}:TP=-3", "-ar", "48000", f"{reel}/assets/audio/bed.wav"], check=True)
 subprocess.run(["rm", f"{reel}/assets/audio/bed_raw.wav"]); print("raga bed", reel, mood, D)

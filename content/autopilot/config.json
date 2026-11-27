@@ -1,0 +1,16 @@
+{
+  "live": false,
+  "platforms": ["instagram", "facebook", "tiktok"],
+  "post_time": "19:00",
+  "graph_version": "v24.0",
+  "tiktok_mode": "inbox",
+  "tiktok_privacy": "PUBLIC_TO_EVERYONE",
+  "research_accounts": [],
+  "research_posts_per_account": 30,
+  "outlier_multiple": 3.0,
+  "analytics_days": 14,
+  "judge_after_hours": 72,
+  "hit_multiple": 2.0,
+  "flop_multiple": 0.5,
+  "min_group": 3
+}

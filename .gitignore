@@ -33,6 +33,13 @@ reels/*/.media/
 reels/*/tools/*.log
 reels/*/tools/__pycache__/
 reels/*/*.m4a
+# Blender renders placed into reels (Day 91+): keep them out of git
+reels/*/assets/video/
+reels/*/assets/img/hold_*.jpg
+# Chatterbox per-line takes: voice.wav (committed) is built from them
+reels/*/assets/audio/cb_*.wav
+# Indane client paperwork (cylinder lists): private, belongs with the client, never in this public repo
+sdms/
 # Voice recordings of real people: never commit (this repo is public)
 voice-ref/
 *voice-ref*.wav
@@ -71,3 +78,6 @@ clinic/reels/*/*.brain.json
 reels/sci*/*.mp4
 reels/sci*/*-cover.jpg
 tools/reel-kit/vendor/node_modules/
+
+# Thumbnail face photo: a real person, never in this public repo
+thumb/face*.jpg

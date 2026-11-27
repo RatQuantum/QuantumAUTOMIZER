@@ -25,5 +25,24 @@ Environment variables (set once with `setx`): `KOKORO_DIR`, `HF_HOME=D:\QuantumR
 - Score: `python -I tools/reel-kit/brain/retention_brain.py <mp4> --ref <ref mp4> --words <words.json>`.
 - Blender: owner installs the `ahujasid/blender-mcp` addon; the `blender` MCP tools drive it. Use Blender (Cycles/EEVEE) for hero shots and render image sequences into the reel, keep captions and overlays in HyperFrames.
 
+## Big files to the phone
+Files over 30 MB can't reach the phone through Claude. `tools/send_telegram.py <files>` sends them to the owner's Telegram
+Saved Messages (Telethon, up to 2 GB); Day 91's `tools/finish.py` calls it after every render. Setup and login steps are at
+the top of the script. The session lives in `D:\QuantumReels\.cache\telegram\` (never commit it).
+
 ## Never
 Commit mp4s, covers, renders, reference videos or songs, the owner's face or photos. Paste keys in chat. Post anywhere without approval. Use ElevenLabs or clone real voices.
+
+## Resume here (Nov 26)
+
+Days 91-106 are built and rendered (`reels/dayN-en`, captions and alt text in `content/captions/`, rows in `content/formats.md`).
+Day 101 is the anime/OpenToonz one (KB-19/20); Days 102-106 use the Chatterbox emotional voice (KB-25), per-word Mixkit SFX
+(`docs/sound.json`, `tools/sound/sfx_mix.py`), ~30-37 s looping cuts (KB-21) and question-chain scripts (KB-26). Day 106
+(Draupadi's one grain) rendered last on Nov 26, score 100; send it with `tools/send_telegram.py` if it hasn't reached the phone.
+- Anime pipeline (Day 101): ComfyUI `D:\Tools\comfyui` (Animagine XL 4.0) -> `tools/toonz/comfy_gen.py` stills -> `depth_cam.py`
+  (DepthFlow) + `live_face.py` (LivePortrait) -> `day_toonz.py` (OpenToonz plate) -> `tools/reel-kit/ep/day_build.py`.
+  Match future Krishna stills to "face 1" (`D:\QuantumReels\opentoonz\day101\stills\kface.png`): serene, about 19, golden halo,
+  lotus-flame crown, yellow shawl. Keep prompt weights at 1.2 or below with a short negative.
+- Voice: `tools/reel-kit/chatter_voice.py` (close ComfyUI first: the GPU runs out of memory), then `day_build.py N --stages voice,page,bed,render,send`
+  (env: PYTHONUTF8=1, SONIC_PI_SAMPLES, KOKORO_DIR).
+- Next: Day 107. Read the KB checklist (items 13-16 are new) before planning it.

@@ -6,6 +6,213 @@ Newest first. When a new lesson contradicts an old one, our own data wins over a
 
 ---
 
+## KB-28 · "Steal my $10,000/month Instagram content agent" (owner sent, Nov 27; @shanepduggan, 1.3K likes, 2.2K comments, 1.4K shares in 17 h)
+
+A 77 s explainer: one fixed two-line title ("STEAL MY $10,000/MONTH / INSTAGRAM CONTENT AGENT", orange + white) over a dark
+node-graph that the camera flies along node by node, one white caption pill per phrase with one word in orange. The VO walks
+a daily loop: 6 am a research agent scans the last 30 reels of 10 niche accounts and keeps the outliers (10x the account's
+normal views) -> a hook agent saves how each starts into a hook bank -> a strategy agent picks a topic from a content map that
+worked for them and you haven't made -> the script reuses a winning hook -> a second check flags any fact it can't back and
+sends it back -> picks a style (blocky 3D, cats, linocut, stick figures) -> voice, every frame, captions timed to words -> a
+frame check redraws bad frames (a six-finger hand) -> cover + caption -> texts you the video, you tap yes -> posts at 7 pm to
+Instagram, TikTok, YouTube Shorts -> a reply agent answers comments and DMs the guide to everyone who comments the keyword
+-> 3 days later an analytics agent pulls views, shares, saves, follows -> a hit gets remade with 3 new hooks, a flop gets one
+written lesson ("question hooks beat list hooks for you") that feeds the content map. CTA: "Comment AGENT and I'll send it."
+The comments (2.2K) beat the likes (1.3K): the keyword-for-a-guide CTA is the engine.
+
+**→ For us (both accounts):** we already have most of this loop (hook bank, fact check, styles, voice, frame/contact-sheet check,
+captions, cover, Telegram approval). The missing parts: (1) **outlier research** on niche accounts before picking a topic;
+(2) a **comment-keyword CTA with a DM'd guide** (Indane: "Comment BOOK and we'll send you the 5 numbers"; needs a DM tool or the
+owner replying); (3) an **analytics pass at 72 h** that writes one lesson per reel back into the plan (KB-6 already asks for
+it); (4) remaking hits with 3 new hooks. **Built Nov 27 in `tools/autopilot/`:** (1) research, (3) analytics and lessons,
+(4) the remake list, plus auto-posting to Instagram, Facebook and TikTok. Every post still needs the owner's yes on Telegram.
+
+---
+
+## KB-27 · Owner: "high-energy first 3 s, like the TikTok/Roblox videos" (Day 106 re-cut, Nov 27)
+- Watching Day 106 like a viewer: 0.3 s of silence before the voice, music fading in over 1.2 s, a soft "choir shine" on frame 0, 6 s of the same calm river shot, a stock "Stay till the end", small karaoke captions, and a pale ghost circle from the `flash` fx on close shots.
+- Re-cut: 37.1 s → 28.6 s, first-3 s visual change 4.3 → 15.6, sound hits 0.97 → 1.43/s, score 100.
+**→ For us (default from Day 107):**
+- Voice: `TIGHT=1 HYPE=1` on the voice stage (Chatterbox takes sped up by mood, hook mood `hype`), about 3.4 words/s.
+- Captions: spec `one: true`, `red: [...]`, and `whip: 3` for speed lines on the hook cuts.
+- Hook visuals: 4 shots in the first 4 s, each a different framing, and `shakes` on the hook's key nouns.
+- Sound: on frame 0, an impact (2908) and drums (m680 `from: 1`, `fade_in: 0.02`). No soft shimmer as the opening sound.
+- Lock-in: the brain needs "stay" before 5.5 s. Make it carry a mystery ("Stay, the answer is in the pot"), not "till the end".
+- Never use `flash` with close shots (it draws a big pale sphere). Use `shakes` (hit-stop + 2-frame invert) instead.
+- The critic's "sound effects: none found" is a false negative when SFX are baked into bed.wav.
+
+## KB-26 · "Every line answers one question and opens another" (owner sent, Nov 25; @markbrazil clip of Kallaway)
+
+A podcast clip; on screen a script doc: line 1 -> a question -> "Answer that question in the next line." The rule: each line pays off the
+question the last line raised and plants the next one, so there is never a moment where the viewer has nothing left to wonder.
+**→ For us:** write scripts as a chain. Before rendering, read each line and name the question it opens; the next line must answer it
+(Day 102: "Why would God walk?" -> "Because a rich man promised..." -> "Who saw you promise?" -> "Only the statue saw..."). No line may
+only add colour. Re-hooks ("But", "Wait") are where a new question opens.
+
+---
+
+
+## KB-25 · Owner: voice with emotion, Hormozi + ginyboi, bigger sound library (Nov 25)
+
+Owner: "The voice needs emotions", "more retention and different sounds and sound effects from a vast library", follow Alex Hormozi
+and @ginyboi (Gin Lee, video editor, 367K). Their most-liked advice we use: Hormozi, a hook that states the value in one sentence, then
+story, then one CTA, with captions that carry the story; ginyboi, hide jump cuts with B-roll, fade every audio clip in and out, end on a
+reverb tail, set audio levels first, A/B test versions.
+- **Voice:** Chatterbox TTS (free, local, `D:\Tools\chatterbox`; needs `safetensors==0.4.5` with torch 2.6, or it crashes loading weights;
+  close ComfyUI first or the GPU runs out of memory). `tools/reel-kit/chatter_voice.py` reads each line at the script row's mood
+  (urgent/punch/awe/whisper/warm/calm -> exaggeration and cfg) in our own Kokoro narrator's timbre (`D:\QuantumReels\models\narrator_ref.wav`,
+  a synthetic voice: never a real person's). `voice_build.py` uses those takes when `assets/audio/cb_<line>.wav` exist.
+- **Sound:** a per-reel `docs/sound.json` (Mixkit WAVs on words, `tools/sound/sfx_mix.py`), music chosen per mood by earshot rank.
+  Owner can still add a trending audio in the app when posting (Instagram's own library; we never rip audio from other reels).
+
+---
+
+## KB-24 · "Use this music for your educational reels": a save-bait list reel (owner sent, Nov 25; @katihaim, 880 likes, 879 sends, 15 comments in 11 h)
+
+A 51 s talking head (she lip-syncs and gestures, no voice-over) under one fixed title, "USE THIS MUSIC FOR YOUR *educational reels*"
+(white caps plus one italic yellow keyword). An Instagram audio card (cover, title, artist, a moving waveform) swaps every ~3-4 s while that
+track plays: 12 tracks. Dragonfly (Dana and Alden), Dramamine (Flawed Mangoes), Lot Lizards (Chris Carbene), Particle Emission (Silver Maple),
+Nights Like This (The Kid LAROI), Surround Sound freestyle (dread scott), Don't Stop 'Til You Get Enough (Michael Jackson), Echo Sax End
+(Caleb Arredondo), Runaway (Kanye West), Chopin Nocturne Op. 9 No. 2 (Jim Paterson), Carmen Prelude piano (yo suzuki), Sentamento
+Agressivo (DJ Weriky). Caption: "Save and send to a friend 🎶 Comment below if you want more music". The comments are all "more please",
+"saving these". The 879 next to the paper plane is about equal to the likes: a list people keep is the reel's whole engine.
+
+**→ For us (both accounts):**
+1. **Music is chosen in the Instagram app at posting, not baked into the render.** Our file carries voice + SFX + a quiet own-made bed;
+   the trending sound is added from the in-app library at low volume so the reel can ride that sound's page. Never render a
+   commercial song (MJ, Kanye) into the file: it gets muted or blocked, and a **business account (the Indane agency) only gets the
+   royalty-free library**, so check the sound is offered to that account before planning around it.
+2. **Calm beds suit explainers**: half the list is soft piano, lo-fi or ambient (Nocturne, Carmen piano, Particle
+   Emission, Dragonfly). For our story reels, keep the bed under the voice (KB-25 sound: -14 LUFS mix, voice on top).
+3. **A "save this" list reel is its own format**: one fixed title, one item swapped every 3-4 s, the caption asks for save + send + "comment
+   for more". Indane can run it monthly ("4 numbers to keep in your phone", "5 checks when the cylinder arrives"); every item
+   still needs a picture (KB-22 "every noun gets a visual"), and every number is VERIFY until the agency confirms it.
+4. Title-card rule confirmed again: white caps, one keyword in italic colour (Ginyboi).
+
+---
+
+## KB-23 · The hook ladder: stack layers (owner sent, Nov 25; @robertmckeaveney, 46.9K likes, 9.5K shares)
+
+A talking-head reel that rebuilds one hook layer by layer with rising mock view counts: basic value ("how to make a good hook", 100)
+→ + bold claim ("the best way", 1,003) → + payoff ("a hook people can't scroll past", 10.2K) → + a number ("3 ways", 108K)
+→ + credibility (1M) → + what it turns *you* into ("better than the best creators in the world", 10.2M). Caption: "Good hook =
+adding layers to strengthen question". The counts are illustrative, not data.
+
+**→ For us (both accounts):** every hook goes through the ladder before it's final: odd act, a number with stakes, the viewer's
+payoff, credibility, "you". The voice carries the first two in under ~14 words; the on-screen title card carries the rest.
+Details and the Indane Day 1 example: `D:\QuantumReels\IndaneReels\content\hook-bank.md`.
+
+---
+
+## KB-22 · 2.5D stick-cartoon shorts: "Cartoon Shorts Kit" by @CAESARSCALES (owner sent, Nov 25)
+
+Owner sent a 59 s reference ("flying thunder", a samurai-camp dud bomb story) plus the creator's written pipeline, for a stickman reel
+for **Chidambaravalli Indane** (a separate client, not the temple account). Watched it: 24 shots in 59 s, a moonlit Blender night camp
+(campfires, tents, banners, smoke, real 3D props: bomb, gold coins, wooden spool, a mushroom-cloud payoff), flat 2D cutout characters with
+round pure-white heads, thin stick limbs and patterned robes, one or two bold white words per caption at ~70% height.
+The story: a narrator in quick present tense, a hidden-mechanism mystery ("so what's in there?") answered in the last 10 s, ending on the bang.
+Their pipeline (ours already has most of it):
+1. Script from the idea; every clause gets a story action AND a camera move; a line that can't be acted out is rewritten.
+2. Voice: one take (theirs ElevenLabs; ours Kokoro/edge-tts, free); ffmpeg speeds it up slightly and trims silences without clipping words.
+3. Whisper word times drive everything (we have faster-whisper in `D:\QuantumReels\venv`).
+4. Cast drawn in code on canvas (same face every shot), each pose/expression a flat cutout; a design sheet the owner approves first (our `ep/cast.js`).
+5. three.js plans the camera path and actor marks per frame (our `ep/storykit.js`/`director.js`).
+6. Blender Python builds the sets from simple shapes, toon lighting + dark outline; props are real 3D (we have `D:\QuantumReels\blender`).
+7. EEVEE renders on the local GPU (GTX 1060 6 GB is enough for EEVEE), cutouts placed as camera-facing cards.
+8. ~8 real SFX per 10 s on the exact frames, under the voice (our Mixkit set + `tools/sound/sfx_mix.py`).
+9. Captions of 1-2 words from the word times. 10. ffmpeg joins frames, soft glow on faces, burns captions, mixes. 11. Heavy steps run from a `.bat`.
+Their rules: the character does exactly what the narrator says on that word; expressions change every 0.3-0.8 s, eyes dart, mouths move on
+quoted lines; **faces stay pure white under any lighting**; 3+ characters on screen in at least 25% of frames; background always alive
+(water, smoke, birds, crowds); only characters are 2D; every noun gets a visual; a contact sheet of every shot before the render.
+Their warnings: the topic makes the video, not the kit; vary story and cast every time (YouTube demotes mass-produced repeats).
+The kit itself is gated (paste an X post link + follow on X) so it is not downloaded; the owner can fetch it (MIT licence) if wanted.
+
+Data (25 Nov, public counts): the reference is from YouTube @RicksClips3000. Top Shorts 35.6M / 31.5M / 19.1M / 17.0M, all 61-65 s
+story-about-an-object titles ("The Ancient Jar That Warned an Empire", "Why Perfect Railroads Don't Work"); plain explainers flop
+("How Painkillers Actually Work" 0.33M). Reference measured at -14.1 LUFS, LRA 2.4, only 6 hard cuts in 59 s (one camera flight).
+Full formula and the Indane story titles: `D:\QuantumReels\IndaneReels\content\style-guide.md`.
+
+**→ For us:** build the Indane reel in this look with our own stack: Blender sets + canvas cutout cast + Whisper-timed actions, faces
+unlit (emission shader) so they stay white, a contact sheet before render, a `.bat` for the render. Original story and cast; never copy
+their characters, scenes or the samurai story. A new design sheet for owner approval before any build.
+
+---
+
+## KB-21 · "Stuck at 1K views": five growth tips (owner sent, Nov 24; @artsywish.afreen, 19.5K likes)
+
+A talking-head reel; the tips are in its caption (studied, not stored). The creator claims 1K -> 1M after these. Our read of each:
+1. **Search engine visibility** (Settings > Account privacy / Sharing: "Allow public photos and videos to appear in search engine results"):
+   a real setting for public professional accounts. Owner toggles it once.
+2. **Similar account suggestions** (Settings > "Similar account suggestions" / suggest your account on profiles): real; owner toggles once.
+3. **Alt text** (Advanced settings > Accessibility > Write alt text, before Share): real; descriptive, keyword-rich alt text helps Instagram
+   understand the reel. We now write one per reel in `content/captions/dayN-en.alt.txt`.
+4. **"Warm up the algorithm"** 5 min before / 10 min after: mostly folklore. The part with evidence: be active right after posting, pin our
+   comment and reply to every comment in the first hour (already checklist 9).
+5. **Shorter reels, rewatch signals:** a looping ending (the last frame flows into the first), a strong video hook, a quick on-screen detail
+   that rewards a rewatch. Our reels run 43-50 s; test a tighter cut (~30-35 s) against our own Insights before changing the rule.
+Note: its "Comment GROW and I'll DM it" is a lead-magnet comment bait, the same lever as our CTA word.
+
+**→ For us:** owner flips settings 1 and 2 once; every reel ships with an alt-text file; plan the last shot to loop into shot 0; A/B one
+~32 s cut. Keep KB-6/our Insights as the judge: our own data wins over a reference.
+
+---
+
+## KB-20 · Every scene moves, every detail sounds (owner, Nov 24)
+
+Owner on Day 101 v1: "it's like static pictures, static camera, no movement", and asked for sound effects "for every tiny detail including,
+raindrops, wind, cows, grasses, sunlight, footsteps, breathing". Chosen with the owner: local tools only (GTX 1060 6 GB can't run
+image-to-video like Wan 2.1/FramePack), real recordings plus AI fill, a bansuri theme.
+- **Camera:** DepthFlow (`D:\Tools\depthflow`, `tools/toonz/depth_cam.py`) gives each still a real 3D move: push, pull, orbit, crane, sink, drift.
+  Amp 1.3-1.5; skies have little depth, so put the biggest moves on shots with a figure or a horizon.
+- **Faces:** LivePortrait (ComfyUI-AdvancedLivePortrait, `tools/toonz/live_face.py`): soft smile, small head turns, blinks; only a head band
+  goes through it (full frames ran the PC out of RAM); keep the loop around 114 frames.
+- **OpenToonz** still composites particles with Glow on top (`day_toonz.py`, `cam`/`face` keys in `toonz_shots.json`).
+- **Sound:** Mixkit WAVs (free license, no key: `tools/sound/mixkit_fetch.py`, files in `D:\QuantumReels\sfx\mixkit` with CREDITS.md),
+  placed per word in `docs/sound.json` and mixed by `tools/sound/sfx_mix.py` (music ducked under the voice, swell on the story's turn).
+  Music: Mixkit "Indian Meditations" 0:24-1:09 (earshot z +5.0 for a calm bansuri). Freesound needs the owner's API key (not set yet).
+Result: visual change 2.2 -> 3.65 per s (first 3 s: 5.5), score 100, -14.5 LUFS, 59% of cuts with a sound within one frame (chance 36%).
+
+**→ For us:** no still frame ever sits on screen without a camera move or a living face; every visible action gets its sound on the word.
+
+---
+
+## KB-19 · Painterly anime look, "@official_anime_artist_" (owner sent, Nov 24)
+
+Owner: "I want the same style but for Krishna", and build it in OpenToonz. The account (393K followers) posts AI anime made with Dreamina
+(their own credit line). From the grid:
+- **Sky does the selling:** huge sunlit cumulus clouds, deep cobalt or teal sky, golden-hour or starry backlight. Saturated blues and golds, never grey.
+- **Small figure, big world:** one character, often seen from behind or in profile, looking out at sea, a floating city or a meteor. The landscape
+  is detailed (grass blades, waves, flowers) and the character is clean cel-shaded.
+- **Light is a character:** rim light on hair, glowing butterflies or fireflies, god rays, a comet streak.
+- **Gentle motion:** wind in grass and hair, drifting clouds, particles, a slow push-in. No fast cuts on the hero image.
+- **Text:** one short title in white caps on the art ("THE LAST WISH"), nothing else.
+
+**→ For us:** Day 101 onward in this look, with Krishna as the small figure in the big world. Make the stills with a local anime SDXL model
+(ComfyUI in `D:\Tools\comfyui`, free; credit "made with AI" in the caption). Animate them in OpenToonz: cut each still into layers (sky, far, near,
+Krishna), multiplane camera push, OpenToonz glow and light FX, particle petals or fireflies. Render with `tcomposer`. Keep KB-18: Krishna readable,
+dark-saturated not pale (here: cobalt and gold), title in the grid-safe zone. Never copy their images or name the artist in prompts.
+
+---
+
+## KB-18 · The 3D chibi reels lost views: clarity first (owner, Nov 23)
+
+Owner's grid on Nov 23: the two posted `render3d` reels got **502** (#68, Day 86) and **442** (#72, Day 90). The 2D toon reels
+around them got **1,273 / 1,275 / 1,326** and Part 5 got **1,202**. Owner: "Both 3D videos performed poorly. We gotta up our game. More clarity."
+Only two data points, and Day 90 may still be climbing, but the gap is more than 2x. Comparing contact sheets (Day 90 vs Day 85):
+- **Washed out:** pale sky and pale grass behind white captions and pale characters. The 2D reels sit on deep red and gold, so text and Krishna pop.
+- **Krishna not readable at thumbnail size:** Day 90's frame 0 is a grey, sad king's face (breaks reel-rules 1). Day 85 opens on blue Krishna with crown and feather.
+  The 3D Surabhi is a white doll and doesn't read as "mother of cows".
+- **Soft:** depth of field and bloom blur the frame; chibi heads cut by the frame edge.
+- **Both styles:** the profile grid is a centre crop (about 1080x1440, y 240-1680). The title sits at y=150, so its first line is cut on the grid
+  ("GOD HIS NAME" without "A COW GAVE").
+
+**→ For us:** the story scenes go back to the 2D toon on dark, saturated sets (palace red and gold, dusk or night), never pale sky with pale ground.
+Krishna must be recognisable in the first frames he appears. No depth of field on story scenes. The title goes inside the grid-safe zone
+(top >= 270 px) and must make sense without its other line. Blender photoreal is kept only for wide hero shots (river, temple, lamps), where
+there are no characters to read. Supersedes KB-16's "use render3d for special days".
+
+---
+
 ## KB-17 · Water bug fix (owner feedback, Nov 22)
 
 Owner: "the river or water is bugging" in all clips. Cause: the water was a flat plane at the exact height of the grass disc (z-fighting) and it cut through the bumpy ground, so its edges showed as blocky stair-steps.
@@ -192,3 +399,11 @@ Dolly zoom, crane, pull-back, landing.
 9. After posting: pin our comment within minutes; check the retention graph at 72 h; find the exact second of any dip and fix that beat next time.
 10. Every 90 days: repackage the top winners.
 11. **Visual QA before render** (KB-16, KB-17): every shot in the first 3 s moves; water and floors have no z-fighting or blocky edges; check one wide frame of each set.
+12. **Clarity** (KB-18): dark saturated set behind every caption (no pale sky with pale ground); Krishna readable at thumbnail size;
+    no depth-of-field blur on story scenes; the title sits inside the grid crop (top >= 270 px) and reads on its own.
+13. **Nothing sits still** (KB-20): every shot has a camera move or a living face; every visible action gets its sound on the word (`docs/sound.json`).
+14. **Script as a chain** (KB-26, KB-23): each line answers the last line's question and opens the next; the hook goes up the ladder
+    (odd act, a number with stakes, the viewer's payoff, credibility, "you"); the voice carries the first two in under ~14 words.
+15. **Emotional voice and sound** (KB-25, KB-24): Chatterbox takes at each line's mood, bed under the voice, mix about -14 LUFS;
+    no commercial song in the file (the trending sound is added in the app at posting).
+16. **Short and looping** (KB-21): aim for ~30-37 s, the last line or shot flows into shot 0; ship `content/captions/dayN-en.alt.txt` with every reel.

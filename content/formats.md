@@ -100,3 +100,19 @@ Tracks: ask the user for a new track (and its BPM and drop) every 2-3 reels; the
 | 79 | L #61 (S10, storykit bulk): Why humility opens our eyes: Hanuman humbles Garuda and Satyabhama | Kokoro TIGHT | comment "HANUMAN" + share | auto bed | spec-driven scenes (storykit) |
 | 80 | L #62 (S10, storykit bulk): Why we read one verse of the Gita every day: Gita Jayanti | Kokoro TIGHT | comment "GITA" + share | auto bed | spec-driven scenes (storykit) |
 | S1-P3 | Series 1 Part 3 (branch B): Krishna’s chakra hides the sun, Jayadratha | Kokoro am_puck (Ishan) | comment A/B (choice cards) | raga epic | storykit + chariot/sun/chakra props |
+| 91 | L #73 (KB-18, Blender + 2D): Why we float a diya on the river: Damodara | Kokoro am_michael 1.08 | comment "DIYA" + share | raga bed -19 LUFS | Blender river hero shot + 2D palace set |
+| 92 | L #74 (KB-18, day_build): Why a saint's curse is mercy: the twin arjuna trees (Yamalarjuna) | Kokoro am_michael 1.08 | comment "NARADA" + share | raga bed -19 LUFS | 2D storykit, dark sets |
+| 93 | L #75 (KB-18, day_build): Why real strength is for sharing: Balarama and Dhenuka in Talavana | Kokoro am_michael 1.08 | comment "FRIEND" + share | raga bed -19 LUFS | 2D storykit, dark sets |
+| 94 | L #76 (KB-18, day_build): Why Parijata flowers are offered after they fall: Satyabhama's tree | Kokoro am_michael 1.08 | comment "PARIJATA" + share | raga bed -19 LUFS | 2D storykit, dark sets |
+| 95 | L #77 (KB-18, day_build): Why Udupi Krishna faces a window: Kanakadasa | Kokoro am_michael 1.08 | comment "KANAKA" + share | raga bed -19 LUFS | 2D storykit, dark sets |
+| 96 | L #78 (KB-18, day_build): Why the greatest are the gentlest: Bhrigu tests Vishnu | Kokoro am_michael 1.08 | comment "GENTLE" + share | raga bed -19 LUFS | 2D storykit, dark sets |
+| 97 | L #79 (KB-18, day_build): Why we stay awake till midnight on Janmashtami: Vasudeva crosses the Yamuna | Kokoro am_michael 1.08 | comment "VASUDEVA" + share | raga bed -19 LUFS | 2D storykit, dark sets |
+| 98 | L #80 (KB-18, day_build): Why we pray in our own language: Poonthanam and Melpathur at Guruvayur | Kokoro am_michael 1.08 | comment "BHAKTI" + share | raga bed -19 LUFS | 2D storykit, dark sets |
+| 99 | L #81 (KB-18, day_build): Why we offer garlands: Sudama the garland maker of Mathura | Kokoro am_michael 1.08 | comment "MALA" + share | raga bed -19 LUFS | 2D storykit, dark sets |
+| 100 | L #82 (KB-18, day_build): Why we love the gentle Krishna: the Vishwaroopa (Gita 11) | Kokoro am_michael 1.08 | comment "HARE KRISHNA" + share | raga bed -19 LUFS | 2D storykit, dark sets |
+| 101 | L #83 (KB-19, anime + OpenToonz): Why we sing His name: Krishna's flute (Venu Gita) | Kokoro am_michael 1.08 | comment "FLUTE" + share | raga bed -19 LUFS | ComfyUI Animagine stills, OpenToonz multiplane plate |
+| 102 | L #84 (KB-21/25/26): Why He is called Sakshi Gopal: the statue that walked as a witness | Chatterbox (emotional, our Kokoro timbre) | comment "GOPAL" + share | Mixkit "Staring at the Night Sky" + per-word SFX | 2D storykit, ~35 s, looping last shot, question-chain script |
+| 103 | L #85 (KB-21/25): Why Krishna completes what we start for Him: Jayadeva | Chatterbox | comment "GOVINDA" + share | Mixkit "Piano Reflections" + SFX | 2D storykit, ~29 s, loop |
+| 104 | L #86 (KB-21/25): Why we keep Him in the heart: blind Bilvamangal | Chatterbox | comment "HEART" + share | Mixkit "Silent Descent" + SFX | 2D storykit, ~29 s, loop, new well prop |
+| 105 | L #87 (KB-21/25): Why humility wins: Ambarisha, Durvasa and the chakra | Chatterbox | comment "AMBARISHA" + share | Mixkit "Epical Drums 01" + SFX | 2D storykit, ~37 s, loop |
+| 106 | L #88 (KB-21/25): Why we never waste a single grain: Draupadi's one grain (Durvasa, Vana Parva) | Chatterbox | comment "ANNAM" + share | Mixkit "Spirit in the Woods" + SFX | 2D storykit, ~37 s, loop, new patra + grain props |

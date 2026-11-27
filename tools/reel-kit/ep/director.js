@@ -95,7 +95,7 @@ export function direct(cfg) {
     window.__T = t;
     let tc = t; for (const h of HITS) if (t >= h && t < h + 0.1) tc = h;           // hit-stop
     let imp = 0; for (const h of HITS) if (t >= h && t < h + 0.067) imp = 0.92; IMP.style.opacity = imp;
-    let sp = 0; if (cfg.speedlines) for (const c of CUTS) if (t >= c && t < c + 0.2) sp = 0.8 * (1 - (t - c) / 0.2); SPD.style.opacity = sp; SPD.style.transform = `rotate(${t * 40}deg)`;
+    let sp = 0; for (const c of CUTS) if ((cfg.speedlines || c < (cfg.whip || 0)) && t >= c && t < c + 0.2) sp = 0.8 * (1 - (t - c) / 0.2); SPD.style.opacity = sp; SPD.style.transform = `rotate(${t * 40}deg)`;
     const story = camAt(tc);
     (cfg.shakes || []).forEach((t0) => shake(camera, t, t0));
     if (cfg.mood) cfg.mood(t, story);

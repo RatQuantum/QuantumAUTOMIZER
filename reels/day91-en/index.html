@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      /* Why we float a diya on the river: Damodara */
+      @font-face {
+        font-family: "Nunito";
+        src: url("assets/fonts/Nunito.ttf");
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0b0710;
+      }
+      /* Blender river shots laid over the canvas (Day 91) */
+      .plate {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0b0710;
+      }
+      video.plate,
+      .plate img {
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+        display: block;
+      }
+      #root {
+        width: 100%;
+        height: 100%;
+      }
+      #gl {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+      .ov {
+        position: absolute;
+        left: 40px;
+        width: 1000px;
+        text-align: center;
+        font-family: "Nunito", sans-serif;
+        font-weight: 900;
+        color: #ffffff;
+        -webkit-text-stroke: 10px #16121c;
+        paint-order: stroke fill;
+        text-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+      }
+      /* KB-18: inside the profile-grid crop (y 240-1680) */
+      #title {
+        top: 290px;
+        font-size: 104px;
+        line-height: 1.02;
+        color: #ffd23a;
+      }
+      #series {
+        top: 1500px;
+        font-size: 30px;
+        letter-spacing: 3px;
+        -webkit-text-stroke: 6px #16121c;
+      }
+      #cap {
+        top: 1390px;
+        font-size: 84px;
+        line-height: 1.1;
+      }
+      #cap .y {
+        color: #ffd23a;
+      }
+      #vig {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(10, 5, 30, 0.38) 100%);
+      }
+      #loc {
+        top: 250px;
+        left: 60px;
+        width: 900px;
+        text-align: left;
+        font-size: 44px;
+        -webkit-text-stroke: 8px #16121c;
+      }
+      #q {
+        top: 360px;
+        left: 640px;
+        width: 300px;
+        font-size: 220px;
+        color: #ffd23a;
+      }
+      #cta {
+        top: 330px;
+        font-size: 92px;
+        line-height: 1.05;
+        color: #ffd23a;
+      }
+      #prog { position: absolute; top: 56px; left: 190px; width: 700px; display: flex; gap: 14px; }
+      #prog .seg { flex: 1; text-align: center; font-family: "Nunito", sans-serif; font-weight: 900; font-size: 26px; letter-spacing: 3px; color: #ffffff; -webkit-text-stroke: 5px #16121c; paint-order: stroke fill; }
+      #prog .bar { height: 10px; margin-top: 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.28); overflow: hidden; }
+      #prog .bar i { display: block; height: 100%; width: 0%; background: #ffd23a; border-radius: 6px; }
+      #pin { position: absolute; top: 1560px; left: 140px; width: 800px; padding: 18px 10px; border-radius: 40px; background: rgba(22, 18, 28, 0.78); border: 4px solid #ffd23a; text-align: center; font-family: "Nunito", sans-serif; font-weight: 900; font-size: 40px; color: #ffffff; }
+      #pin b { color: #ffd23a; }
+      #follow { position: absolute; top: 1580px; left: 90px; width: 900px; padding: 16px 10px; border-radius: 36px; background: #ffd23a; text-align: center; font-family: "Nunito", sans-serif; font-weight: 900; font-size: 38px; color: #16121c; letter-spacing: 1px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="47.97" data-width="1080" data-height="1920">
+      <!-- untimed full-frame container (it spans the whole reel), so the Blender <video> clips inside it carry their own timing -->
+      <div id="stage" style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden" data-layout-ignore>
+        <canvas id="gl" width="1080" height="1920"></canvas>
+        <video id="heroA" class="clip plate" src="assets/video/hero.mp4" muted playsinline data-start="0" data-duration="3" data-track-index="4"></video>
+        <div id="holdA" class="clip plate" data-start="3" data-duration="1.79" data-track-index="4"><img id="holdAimg" src="assets/img/hold_f72.jpg" alt="" /></div>
+        <video id="heroB" class="clip plate" src="assets/video/hero_rev.mp4" muted playsinline data-start="37.22" data-duration="3" data-track-index="4"></video>
+        <div id="holdB" class="clip plate" data-start="40.22" data-duration="7.75" data-track-index="4"><img id="holdBimg" src="assets/img/hold_f01.jpg" alt="" /></div>
+        <div id="vig"></div>
+        <div id="loc" class="ov" style="opacity: 0"></div>
+        <div id="title" class="ov">WHAT YOUR DIYA<br>TELLS KRISHNA</div>
+        <div id="q" class="ov" style="opacity: 0">?</div>
+        <div id="cap" class="ov"></div>
+        <div id="prog"><div class="seg">STORY<div class="bar"><i></i></div></div><div class="seg">WHY<div class="bar"><i></i></div></div><div class="seg">TODAY<div class="bar"><i></i></div></div></div>
+        <div id="pin" style="opacity: 0">💬 Comment <b>“DIYA”</b> and send this to someone who lights a lamp every evening</div>
+        <div id="follow" style="opacity: 0">DAY 91 · FOLLOW FOR TOMORROW'S STORY</div>
+        <div id="cta" class="ov" style="opacity: 0">Comment<br>“DIYA” 🪔</div>
+      </div>
+      <div id="series" class="clip ov" data-start="0" data-duration="5" data-track-index="1">WHY WE DO WHAT WE DO · #73</div>
+      <audio id="vo" class="clip" src="assets/audio/voice.wav" data-start="0" data-duration="47.371" data-volume="1" data-track-index="2"></audio>
+      <audio id="bed" class="clip" src="assets/audio/bed.wav" data-start="0" data-duration="47.97" data-volume="1" data-track-index="3"></audio>
+    </div>
+    <script>
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.scene = new Promise((res) => (window.__sceneReady = res));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+      // slow pushes on the held Blender frames: the hook keeps moving after the 3 s crane (KB-16), the ending keeps breathing
+      window.__timelines["main"].fromTo("#holdAimg", { scale: 1 }, { scale: 1.07, duration: 1.79, ease: "none" }, 3);
+      window.__timelines["main"].fromTo("#holdBimg", { scale: 1 }, { scale: 1.08, duration: 7.75, ease: "none" }, 40.22);
+    </script>
+    <script type="module" src="assets/main.js"></script>
+  </body>
+</html>

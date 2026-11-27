@@ -1,0 +1,81 @@
+{
+  "out": "D:/QuantumReels/opentoonz/day101/stills",
+  "krishna": "1boy, solo, (male focus:1.2), Krishna, hindu god, divine, holy, (serene peaceful expression:1.2), (soft calm eyes:1.2), large gentle eyes, (gentle kind smile:1.2), compassionate gaze, (handsome young man, 19 years old:1.2), defined jawline, clean-shaven, (neat flowing wavy black hair:1.2), broad shoulders, V-tapered athletic body, (vivid bright blue skin:1.2), luminous blue skin, soft divine glow, halo of light, peacock feather in hair, tall golden lotus-flame crown, golden sun halo behind his head, white tilaka on forehead, bare chest, yellow silk shawl over one shoulder, yellow silk dhoti, gold armlets, flower garland",
+  "look": "anime screencap, scenery, painterly background, detailed sky, huge sunlit cumulus clouds, deep blue sky, golden hour light, vibrant colors, cinematic lighting, wind, masterpiece, high score, great score, absurdres",
+  "neg": "lowres, worst quality, low quality, bad anatomy, bad hands, extra fingers, deformed, blurry, text, watermark, signature, (1girl:1.2), female, feminine, breasts, makeup, (evil:1.2), (smirk:1.2), sly smile, narrow eyes, glaring, angry, menacing, white hair, dark skin, purple skin, two flutes, multiple boys, washed out, grey sky, staff, spear, stick, sword, white robe",
+  "stills": [
+    {
+      "id": "kface",
+      "k": true,
+      "seeds": 4,
+      "p": "portrait, upper body, front view, looking at viewer, holding a bamboo flute near his chest, warm golden sunset light on the face, petals, big soft clouds behind"
+    },
+    {
+      "id": "s01",
+      "k": true,
+      "seeds": 2,
+      "p": "wide shot, full body, the young man sitting on a grassy hilltop (playing a bamboo flute held horizontally at his lips:1.2), enormous cumulonimbus clouds towering over him, white cows grazing on the slope below, wildflowers, light rays, from side"
+    },
+    {
+      "id": "s02",
+      "p": "no humans, aerial view of an ancient Indian village of small stone temples among green forest, a wide blue river winding through, sunset, towering clouds lit gold, birds"
+    },
+    {
+      "id": "s03",
+      "k": true,
+      "p": "(wide shot:1.2), from behind, 1boy, solo, male focus, Krishna, hindu god, handsome young man, serene, (vivid bright blue skin:1.2), long wavy black hair, peacock feather in hair, small golden crown, bare chest, yellow silk shawl, yellow silk dhoti, flower garland, walking on a forest path, (herd of white cows walking beside him:1.3), tall green trees, sunbeams through leaves, dappled light, anime screencap, painterly background, golden hour light, vibrant colors, detailed, masterpiece, high score, great score, absurdres",
+      "seeds": 1,
+      "raw": true
+    },
+    {
+      "id": "s04",
+      "k": true,
+      "seeds": 1,
+      "p": "upper body, profile, the young man sitting on a hill raising a bamboo flute to his lips, wind blowing hair, petals in the air, blue sky with big clouds behind"
+    },
+    {
+      "id": "s05",
+      "k": true,
+      "seeds": 1,
+      "p": "cowboy shot, the young man (playing a bamboo flute held horizontally at his lips:1.2), eyes gently closed, peaceful smile, soft golden glow around him, flower petals swirling, glowing light, clouds behind"
+    },
+    {
+      "id": "s06",
+      "p": "no humans, a wide calm river perfectly still like a mirror, reflecting huge clouds and blue sky, pink lotus flowers, green riverbank, reeds, golden light"
+    },
+    {
+      "id": "s07",
+      "p": "no humans, (two peacocks dancing:1.3), (peacock tail feathers fully spread like a fan:1.3), blue and green iridescent feathers, flower meadow, (a spotted deer standing still:1.1), soft sunset light, anime screencap, painterly background, golden hour light, vibrant colors, detailed, masterpiece, high score, great score, absurdres",
+      "raw": true,
+      "seeds": 1
+    },
+    {
+      "id": "s08",
+      "p": "no humans, (herd of white Indian cows:1.3), close-up of cows standing still in a green meadow, (grass in their mouths:1.2), ears raised, looking toward a distant hill, golden hour, anime screencap, painterly background, golden hour light, vibrant colors, detailed, masterpiece, high score, great score, absurdres",
+      "raw": true,
+      "seeds": 1
+    },
+    {
+      "id": "s09",
+      "k": true,
+      "p": "very wide shot, enormous clouds curving over a hill like a giant umbrella, the boy tiny on the hilltop playing a flute, light rays breaking through the clouds, green valley"
+    },
+    {
+      "id": "s10",
+      "p": "no humans, sparkling light rain falling in sunshine over a field of flowers, raindrops glowing like petals, rainbow, bright clouds, blue sky"
+    },
+    {
+      "id": "s11",
+      "k": true,
+      "seeds": 2,
+      "p": "portrait, upper body, the boy smiling warmly holding a bamboo flute, looking at viewer, warm sunset light, peacock feather, petals, big clouds behind"
+    },
+    {
+      "id": "s12",
+      "k": true,
+      "seeds": 1,
+      "p": "(wide shot:1.2), from behind, 1boy, solo, male focus, Krishna, hindu god, handsome young man, serene, (vivid bright blue skin:1.2), long wavy black hair, peacock feather in hair, small golden crown, bare chest, yellow silk shawl, yellow silk dhoti, flower garland, standing on a hilltop holding a bamboo flute, facing a vast golden sunset sky, glowing butterflies around him, wind in hair, anime screencap, painterly background, golden hour light, vibrant colors, detailed, masterpiece, high score, great score, absurdres",
+      "raw": true
+    }
+  ]
+}

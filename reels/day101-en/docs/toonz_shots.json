@@ -1,0 +1,170 @@
+{
+ "stills": "D:/QuantumReels/opentoonz/day101/stills",
+ "shots": [
+  {
+   "img": "s11",
+   "at": 0,
+   "move": "punch",
+   "fx": [
+    "petals"
+   ],
+   "glow": 1.2,
+   "face": true
+  },
+  {
+   "img": "s01_b",
+   "at": [
+    "clouds",
+    1
+   ],
+   "move": "rise",
+   "fx": [
+    "petals"
+   ],
+   "cam": "crane"
+  },
+  {
+   "img": "s06",
+   "at": [
+    "something",
+    1
+   ],
+   "move": "panr",
+   "fx": [
+    "motes"
+   ],
+   "cam": "drift"
+  },
+  {
+   "img": "s03",
+   "at": [
+    "as",
+    1
+   ],
+   "move": "push",
+   "fx": [
+    "motes"
+   ],
+   "cam": "push"
+  },
+  {
+   "img": "s04",
+   "at": [
+    "sat",
+    1
+   ],
+   "move": "push",
+   "fx": [
+    "petals"
+   ],
+   "cam": "orbitr"
+  },
+  {
+   "img": "s05",
+   "at": [
+    "but",
+    2
+   ],
+   "move": "pull",
+   "fx": [
+    "petals",
+    "fireflies"
+   ],
+   "glow": 1.4,
+   "face": true,
+   "mood": "closed",
+   "crop": "0.05,0.5"
+  },
+  {
+   "img": "s02",
+   "at": [
+    "river",
+    1
+   ],
+   "move": "push",
+   "fx": [
+    "motes"
+   ],
+   "sway": false,
+   "cam": "push",
+   "amp": 1.0
+  },
+  {
+   "img": "s07",
+   "at": [
+    "peacocks",
+    1
+   ],
+   "move": "panl",
+   "fx": [
+    "petals"
+   ],
+   "cam": "orbitl"
+  },
+  {
+   "img": "s08",
+   "at": [
+    "the",
+    9
+   ],
+   "move": "push",
+   "fx": [
+    "motes"
+   ],
+   "cam": "push"
+  },
+  {
+   "img": "s09",
+   "at": [
+    "wait",
+    1
+   ],
+   "move": "rise",
+   "fx": [
+    "motes"
+   ],
+   "glow": 1.3,
+   "cam": "crane",
+   "amp": 1.5
+  },
+  {
+   "img": "s10",
+   "at": [
+    "rained",
+    1
+   ],
+   "move": "sink",
+   "fx": [
+    "drops"
+   ],
+   "cam": "sink"
+  },
+  {
+   "img": "s01",
+   "at": [
+    "that's",
+    1
+   ],
+   "move": "push",
+   "fx": [
+    "fireflies"
+   ],
+   "cam": "orbitl"
+  },
+  {
+   "img": "s12",
+   "at": [
+    "empty",
+    1
+   ],
+   "move": "pull",
+   "fx": [
+    "butterflies",
+    "motes"
+   ],
+   "glow": 1.2,
+   "cam": "crane",
+   "amp": 1.5
+  }
+ ]
+}

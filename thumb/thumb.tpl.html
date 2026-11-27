@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1280" height="720"></canvas>
+<script>
+const W=1280,H=720,c=document.getElementById('c'),x=c.getContext('2d');
+const img=new Image();
+img.onload=()=>{
+  // --- background ---
+  let g=x.createRadialGradient(960,300,20,960,300,900);
+  g.addColorStop(0,'#fff27a');g.addColorStop(.18,'#ffb000');g.addColorStop(.42,'#ff3d00');g.addColorStop(.7,'#7a00d6');g.addColorStop(1,'#14003a');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.save();x.translate(960,300);
+  for(let i=0;i<28;i++){x.rotate(Math.PI*2/28);if(i%2)continue;x.beginPath();x.moveTo(0,0);x.lineTo(1500,-80);x.lineTo(1500,80);x.closePath();x.fillStyle='rgba(255,255,255,.10)';x.fill();}
+  x.restore();
+  let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<70;i++){x.beginPath();x.arc(r()*W,r()*H,1+r()*4,0,7);x.fillStyle=`rgba(255,${200+r()*55|0},120,${.4+r()*.6})`;x.shadowColor='#ffd000';x.shadowBlur=12;x.fill();}
+  x.shadowBlur=0;
+  // --- cutout: flood-fill white background from the edges ---
+  const ins=14,iw=img.width-ins*2,ih=img.height-ins*2;
+  const t=document.createElement('canvas');t.width=iw;t.height=ih;const tx=t.getContext('2d');
+  tx.drawImage(img,ins,ins,iw,ih,0,0,iw,ih);
+  const d=tx.getImageData(0,0,iw,ih),p=d.data,seen=new Uint8Array(iw*ih),q=[];
+  const bg=i=>{const a=p[i*4],b=p[i*4+1],e=p[i*4+2],mn=Math.min(a,b,e),mx=Math.max(a,b,e);return mn>185&&mx-mn<40;};
+  for(let X=0;X<iw;X++){q.push(X,(ih-1)*iw+X);} for(let Y=0;Y<ih;Y++){q.push(Y*iw,Y*iw+iw-1);}
+  while(q.length){const i=q.pop();if(seen[i]||!bg(i))continue;seen[i]=1;const X=i%iw,Y=i/iw|0;
+    if(X>0)q.push(i-1);if(X<iw-1)q.push(i+1);if(Y>0)q.push(i-iw);if(Y<ih-1)q.push(i+iw);}
+  for(let i=0;i<iw*ih;i++){ if(seen[i]) p[i*4+3]=0; else { // soften fringe
+      const X=i%iw,Y=i/iw|0;let n=0;for(const o of[-1,1,-iw,iw])if(seen[i+o])n++; if(n)p[i*4+3]=150;}}
+  tx.putImageData(d,0,0);
+  // --- person, big on the right, white outline + glow ---
+  const sc=820/ih,pw=iw*sc,ph=ih*sc,px=W-pw+40,py=-40;
+  const sil=document.createElement('canvas');sil.width=W;sil.height=H;const sx=sil.getContext('2d');
+  sx.drawImage(t,px,py,pw,ph);sx.globalCompositeOperation='source-in';sx.fillStyle='#fff';sx.fillRect(0,0,W,H);
+  x.save();x.shadowColor='#ffe600';x.shadowBlur=40;
+  for(let a=0;a<Math.PI*2;a+=Math.PI/12)x.drawImage(sil,Math.cos(a)*11,Math.sin(a)*11);
+  x.restore();
+  x.filter='contrast(1.18) saturate(1.35) brightness(1.08)';x.drawImage(t,px,py,pw,ph);x.filter='none';
+  // --- text ---
+  const txt=(str,X,Y,size,fill,rot)=>{x.save();x.translate(X,Y);x.rotate(rot);x.font=`${size}px Impact, "Arial Black", sans-serif`;
+    x.lineJoin='round';x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=0;x.shadowOffsetX=8;x.shadowOffsetY=10;
+    x.lineWidth=size*.16;x.strokeStyle='#000';x.strokeText(str,0,0);x.shadowColor='transparent';x.fillStyle=fill;x.fillText(str,0,0);x.restore();};
+  const yg=x.createLinearGradient(0,170,0,330);yg.addColorStop(0,'#fff45c');yg.addColorStop(1,'#ffb300');
+  txt('MYTHIC',48,300,190,yg,-.06);
+  txt('IN 24 HOURS?!',58,440,108,'#ffffff',-.06);
+  // red arrow toward face
+  x.save();x.translate(560,520);x.rotate(-.5);x.beginPath();
+  x.moveTo(0,-22);x.lineTo(130,-22);x.lineTo(130,-58);x.lineTo(210,0);x.lineTo(130,58);x.lineTo(130,22);x.lineTo(0,22);x.closePath();
+  x.lineWidth=12;x.lineJoin='round';x.strokeStyle='#fff';x.stroke();x.fillStyle='#ff1e1e';x.fill();x.restore();
+  // channel tag
+  x.save();x.font='bold 40px "Arial Black", Arial';const tw=x.measureText('@frostratg').width;
+  x.fillStyle='#ff1e1e';x.strokeStyle='#fff';x.lineWidth=6;x.beginPath();x.roundRect(48,590,tw+44,70,35);x.fill();x.stroke();
+  x.fillStyle='#fff';x.fillText('@frostratg',70,640);x.restore();
+  document.title='done';
+};
+img.src='data:image/jpeg;base64,__B64__';
+</script></body></html>
