@@ -1,11 +1,11 @@
 """Instagram + Facebook Page through Meta's Graph API (one Page access token covers both).
 
-Env: META_PAGE_TOKEN (long-lived Page token), IG_USER_ID (the Instagram professional account id), FB_PAGE_ID."""
-import os
+Env, one set per brand (suffix = brand key, e.g. _TEMPLE): META_PAGE_TOKEN_<BRAND> (long-lived Page token),
+IG_USER_ID_<BRAND> (the Instagram professional account id), FB_PAGE_ID_<BRAND>. meta_token.py sets them."""
 import time
 from pathlib import Path
 
-from common import ApiError, config, http, log, secret
+from common import ApiError, MissingSecret, accounts, brand_secret, config, http, log
 
 GRAPH = "https://graph.facebook.com"
 RUPLOAD = "https://rupload.facebook.com"
@@ -16,12 +16,25 @@ IG_METRICS = ["views", "reach", "likes", "comments", "shares", "saved", "total_i
 
 
 class Meta:
-    def __init__(self, session=None):
+    def __init__(self, brand="temple", session=None):
+        self.brand = brand
         self.v = config()["graph_version"]
-        self.token = secret("META_PAGE_TOKEN")
-        self.ig = os.environ.get("IG_USER_ID", "").strip()
-        self.page = os.environ.get("FB_PAGE_ID", "").strip()
+        self.token = brand_secret(brand, "META_PAGE_TOKEN")
+        self.ig = brand_secret(brand, "IG_USER_ID", False)
+        self.page = brand_secret(brand, "FB_PAGE_ID", False)
         self.s = session
+
+    @classmethod
+    def any_connected(cls, session=None):
+        """Business Discovery works from any of our connected Instagram accounts."""
+        for key in accounts():
+            try:
+                m = cls(key, session)
+                if m.ig:
+                    return m
+            except MissingSecret:
+                continue
+        raise MissingSecret("META_PAGE_TOKEN_<BRAND> (no brand is connected to Meta yet)")
 
     # ---- low level ----
     def _url(self, path):
@@ -51,12 +64,12 @@ class Meta:
 
     def need_ig(self):
         if not self.ig:
-            raise ApiError("IG_USER_ID is not set (see SETUP.md)")
+            raise ApiError(f"IG_USER_ID_{self.brand.upper()} is not set (run meta_token.py {self.brand})")
         return self.ig
 
     def need_page(self):
         if not self.page:
-            raise ApiError("FB_PAGE_ID is not set (see SETUP.md)")
+            raise ApiError(f"FB_PAGE_ID_{self.brand.upper()} is not set (run meta_token.py {self.brand})")
         return self.page
 
     # ---- Instagram ----

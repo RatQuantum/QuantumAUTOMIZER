@@ -6,10 +6,9 @@ import math
 import time
 from pathlib import Path
 
-from common import PRIVATE, ApiError, config, http, load_json, now, save_json, secret
+from common import PRIVATE, ApiError, MissingSecret, http, load_json, now, save_json, secret
 
 API = "https://open.tiktokapis.com"
-TOKEN_FILE = PRIVATE / "tiktok_token.json"
 MIN_CHUNK, MAX_CHUNK = 5 * 1024 * 1024, 64 * 1024 * 1024
 
 
@@ -22,13 +21,13 @@ def chunk_plan(size, chunk=10 * 1024 * 1024):
 
 
 class TikTok:
-    def __init__(self, session=None):
-        self.s = session
+    def __init__(self, brand="temple", session=None):
+        self.s, self.brand = session, brand
         self.key = secret("TIKTOK_CLIENT_KEY")
         self.secret = secret("TIKTOK_CLIENT_SECRET")
-        self.tok = load_json(TOKEN_FILE, None)
+        self.tok = load_json(token_file(brand), None)
         if not self.tok:
-            raise ApiError("no TikTok login yet: run tools/autopilot/tiktok_login.py once (see SETUP.md)")
+            raise MissingSecret(f"TikTok login for {brand} (run tiktok_login.py {brand})")
 
     # ---- auth ----
     def _access(self):
@@ -40,7 +39,7 @@ class TikTok:
             if "access_token" not in body:
                 raise ApiError(f"TikTok token refresh failed: {body.get('error_description') or body}"
                                " (run tiktok_login.py again)")
-            self.tok = store_token(body)
+            self.tok = store_token(body, self.brand)
         return self.tok["access_token"]
 
     def call(self, path, json=None, params=None):
@@ -120,12 +119,16 @@ class TikTok:
         return out
 
 
-def store_token(body):
+def token_file(brand):
+    return PRIVATE / f"tiktok_{brand}.json"
+
+
+def store_token(body, brand):
     tok = {"access_token": body["access_token"], "refresh_token": body["refresh_token"],
            "open_id": body.get("open_id"), "scope": body.get("scope"),
            "expires_at": int(now().timestamp()) + int(body.get("expires_in", 86400)),
            "refresh_expires_at": int(now().timestamp()) + int(body.get("refresh_expires_in", 0))}
-    save_json(TOKEN_FILE, tok)
+    save_json(token_file(brand), tok)
     return tok
 
 
@@ -134,7 +137,3 @@ def tiktok_metrics(v):
             "comments": v.get("comment_count"), "shares": v.get("share_count"), "saves": None,
             "follows": None, "avg_watch_s": None}
 
-
-def mode_and_privacy():
-    c = config()
-    return c["tiktok_mode"], c["tiktok_privacy"]

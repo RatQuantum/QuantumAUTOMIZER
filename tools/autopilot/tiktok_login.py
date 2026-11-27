@@ -12,7 +12,7 @@ import urllib.parse
 import webbrowser
 
 sys.path.insert(0, __import__("os").path.dirname(__file__))
-from common import http as http_call, secret  # noqa: E402
+from common import brand, http as http_call, secret  # noqa: E402
 from tiktok_api import API, store_token  # noqa: E402
 
 PORT = 8723
@@ -21,6 +21,9 @@ SCOPES = "user.info.basic,video.upload,video.publish,video.list"
 
 
 def main():
+    if len(sys.argv) != 2:
+        raise SystemExit("usage: tiktok_login.py <brand>  (temple, indane or clinic)")
+    b = brand(sys.argv[1])["key"]
     key, sec = secret("TIKTOK_CLIENT_KEY"), secret("TIKTOK_CLIENT_SECRET")
     verifier = secrets.token_urlsafe(64)[:64]
     challenge = hashlib.sha256(verifier.encode()).hexdigest()   # TikTok desktop PKCE uses the hex digest
@@ -58,8 +61,8 @@ def main():
     if "access_token" not in body:
         print("TikTok token exchange failed:", body.get("error_description") or body)
         return 1
-    tok = store_token(body)
-    print("TikTok login saved. Scopes:", tok.get("scope"))
+    tok = store_token(body, b)
+    print(f"TikTok login saved for {b}. Scopes:", tok.get("scope"))
     return 0
 
 

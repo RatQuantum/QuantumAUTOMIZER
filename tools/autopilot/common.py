@@ -71,11 +71,46 @@ def config():
     return cfg
 
 
+def accounts():
+    """The brands we run, from content/autopilot/accounts.json (key -> profile)."""
+    return load_json(DATA / "accounts.json", {})
+
+
+def brand(key):
+    b = accounts().get(key)
+    if not b:
+        raise KeyError(f"unknown brand '{key}' (see content/autopilot/accounts.json)")
+    return {"key": key, **b}
+
+
+def brand_dir(key):
+    d = DATA / key
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def brand_secret(key, name, required=True):
+    """Per-brand secrets live in env vars with the brand as suffix, e.g. META_PAGE_TOKEN_TEMPLE."""
+    return secret(f"{name}_{key.upper()}", required)
+
+
 def secret(name, required=True):
-    v = os.environ.get(name, "").strip()
+    v = (os.environ.get(name) or _user_env(name) or "").strip()
     if required and not v:
         raise MissingSecret(name)
     return v
+
+
+def _user_env(name):
+    """Values saved with setx reach new processes only; read the registry so a long-running shell sees them too."""
+    if os.name != "nt":
+        return None
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as k:
+            return winreg.QueryValueEx(k, name)[0]
+    except OSError:
+        return None
 
 
 class MissingSecret(RuntimeError):

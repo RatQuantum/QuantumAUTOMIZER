@@ -1,0 +1,134 @@
+{
+  "temple": {
+    "name": "Lord Sri Krishna Temple",
+    "instagram": "lordsrikrishnatemple",
+    "language": "English",
+    "slots": [
+      "19:00"
+    ],
+    "platforms": [
+      "instagram",
+      "facebook",
+      "youtube",
+      "tiktok"
+    ],
+    "about": "Daily animated Krishna stories: why Hindus do what they do (festivals, rituals, offerings), told as short myth stories from the Bhagavatam, Mahabharata and Puranas.",
+    "audience": "Hindu families and young devotees in India and abroad who enjoy Krishna stories.",
+    "voice": "Warm storyteller. A curiosity hook with stakes in the first line, a short story, then 'That's why we...' and a lesson.",
+    "cta": "Comment \"{keyword}\" and send this to someone who {share} 👇 Follow for tomorrow's story.",
+    "disclaimer": "",
+    "base_hashtags": [
+      "#krishna",
+      "#hindumythology"
+    ],
+    "rules": [
+      "Krishna is always He/Him/His with a capital H.",
+      "Say 'as the story goes' or 'the Bhagavatam says' for legends; never present a legend as history.",
+      "No politics, no other religions, no caste."
+    ],
+    "examples_glob": "content/captions/day10[0-6]-en.txt",
+    "research": {
+      "instagram": [
+        "hindustoriesofficial",
+        "thedivinetales",
+        "hindu_mythology",
+        "krishnvani",
+        "divya_krishna_bhakti",
+        "krishna_vrindavan",
+        "devduttmyth",
+        "gaurgopaldas",
+        "iamjayakishori"
+      ],
+      "youtube": [
+        "@hindustories",
+        "@krishnabhaktiras11",
+        "@krishnaserialwave"
+      ],
+      "facebook": [],
+      "tiktok": []
+    }
+  },
+  "indane": {
+    "name": "Chidambaravalli Indane Gas Service",
+    "instagram": "chidambaravallindanegaservice",
+    "language": "Tamil",
+    "slots": [
+      "09:00"
+    ],
+    "platforms": [
+      "instagram",
+      "facebook",
+      "youtube",
+      "tiktok"
+    ],
+    "about": "An Indane LPG distributor in Tenkasi district, Tamil Nadu. Daily Tamil stickman reels about gas safety, saving gas, booking and everyday kitchen life, with the mascot Bujji (a smiling red LPG cylinder).",
+    "audience": "Tamil households, home cooks and families in Tenkasi district.",
+    "voice": "Friendly local neighbour, simple spoken Tamil, light humour, one useful tip per video. Tagline: உங்க வீட்டு நண்பன்.",
+    "cta": "Follow பண்ணுங்க, உங்க குடும்ப WhatsApp group-க்கு share பண்ணுங்க.",
+    "disclaimer": "",
+    "base_hashtags": [
+      "#Indane",
+      "#Tenkasi",
+      "#LPGSafety"
+    ],
+    "rules": [
+      "Never invent phone numbers, prices, offers, subsidies, staff names or addresses.",
+      "Only state gas-safety facts that are standard and widely published; when unsure, keep it general and say to call the agency.",
+      "Write in Tamil script; English only for brand words, hashtags and SEO keywords."
+    ],
+    "examples_glob": "",
+    "research": {
+      "instagram": [
+        "indianoilcorpltd",
+        "hpcl_official",
+        "bharatpetroleum",
+        "homecookingtamil"
+      ],
+      "youtube": [
+        "@HomeCookingTamil",
+        "@MadrasSamayal"
+      ],
+      "facebook": [],
+      "tiktok": []
+    }
+  },
+  "clinic": {
+    "name": "Krishnaa Clinic",
+    "instagram": "krishnaaclinic",
+    "language": "Tamil and English mixed (Tanglish), English SEO keywords",
+    "slots": [
+      "13:00"
+    ],
+    "platforms": [
+      "instagram",
+      "facebook",
+      "youtube",
+      "tiktok"
+    ],
+    "about": "A general physician's account. Short cartoon patient stories told by the doctor that explain how the body works, warning signs and health myths.",
+    "audience": "Tamil-speaking families who want simple, trustworthy health facts.",
+    "voice": "A calm, kind doctor telling a patient story. Entertaining first, educational second.",
+    "cta": "Follow for one health story every day, and share this with someone who {share} 🙏",
+    "disclaimer": "Educational only, not a substitute for a consultation.",
+    "base_hashtags": [
+      "#doctorstories",
+      "#healthtips"
+    ],
+    "rules": [
+      "Education only: no diagnosis or drug doses for individuals, no 'cure' claims, no medicine brand names.",
+      "Never push appointments or sell; the call to action is follow and share.",
+      "Red-flag symptoms always end with 'see a doctor today'.",
+      "No patient names or real case details."
+    ],
+    "examples_glob": "clinic/captions/d00[1-3].txt",
+    "research": {
+      "instagram": [
+        "dr.pal.manickam",
+        "doctor_karthikeyan"
+      ],
+      "youtube": [],
+      "facebook": [],
+      "tiktok": []
+    }
+  }
+}

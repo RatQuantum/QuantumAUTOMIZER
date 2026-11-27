@@ -1,19 +1,18 @@
-"""The analytics agent: snapshot every recent reel's numbers on Instagram, Facebook and TikTok.
+"""The analytics agent: snapshot every brand's recent posts on Instagram, Facebook, YouTube and TikTok.
 
-  python tools/autopilot/analytics.py
+  python tools/autopilot/analytics.py            (all brands)
+  python tools/autopilot/analytics.py temple
 
-It lists our own recent posts on each platform (so reels posted by hand count too), takes a snapshot of views,
-reach, likes, comments, shares, saves, follows and average watch time, and keeps one snapshot a day for each post
-for `analytics_days` days. A platform without keys is skipped. Writes content/autopilot/metrics.json, then runs
-lessons.py."""
+It lists each brand's own recent posts on each platform (so videos posted by hand count too), records views, reach,
+likes, comments, shares, saves, follows and average watch time where the platform gives them, and keeps one
+snapshot a day per post for `analytics_days` days. A platform that is not connected yet is skipped.
+Writes content/autopilot/<brand>/metrics.json, then runs lessons.py for that brand."""
 import datetime as dt
 import sys
 
 sys.path.insert(0, __import__("os").path.dirname(__file__))
-from common import (DATA, ApiError, MissingSecret, config, iso, load_json, log, now, parse_caption,  # noqa: E402
-                    parse_time, reel_id_for_day, save_json)
-
-METRICS = DATA / "metrics.json"
+from common import (ApiError, MissingSecret, accounts, brand, brand_dir, config, iso, load_json, log, now,  # noqa
+                    parse_caption, parse_time, reel_id_for_day, save_json)
 
 
 def record(db, platform, media_id, caption, posted_at, permalink, numbers, t=None):
@@ -40,75 +39,86 @@ def due(db, key, posted_at, days):
     return age_d <= days or not db.get(key, {}).get("snapshots")
 
 
-def run(meta=None, tiktok=None):
+def run_brand(key, clients=None):
+    clients = clients or {}
     cfg = config()
     days = cfg["analytics_days"]
-    db = load_json(METRICS, {})
+    b = brand(key)
+    path = brand_dir(key) / "metrics.json"
+    db = load_json(path, {})
     done = {}
 
-    try:
-        if meta is None:
-            from meta_api import Meta
-            meta = Meta()
-    except MissingSecret as e:
-        log(f"analytics: Instagram/Facebook skipped, {e}")
-        meta = None
-    if meta is not None:
-        if "instagram" in cfg["platforms"]:
-            n = 0
-            try:
+    def client(name):
+        if name not in clients:
+            if name == "meta":
+                from meta_api import Meta
+                clients[name] = Meta(key)
+            elif name == "youtube":
+                from youtube_api import YouTube
+                clients[name] = YouTube(key)
+            else:
+                from tiktok_api import TikTok
+                clients[name] = TikTok(key)
+        return clients[name]
+
+    for p in b["platforms"]:
+        n = 0
+        try:
+            if p == "instagram":
+                meta = client("meta")
                 for m in meta.ig_media():
                     if m.get("media_product_type") not in ("REELS", None) and m.get("media_type") != "VIDEO":
                         continue
-                    if not due(db, f"instagram:{m['id']}", m.get("timestamp"), days):
-                        continue
-                    record(db, "instagram", m["id"], m.get("caption", ""), m.get("timestamp"), m.get("permalink"),
-                           meta.ig_insights(m["id"]))
-                    n += 1
-            except ApiError as e:
-                log(f"analytics: instagram error: {e}")
-            done["instagram"] = n
-        if "facebook" in cfg["platforms"]:
-            n = 0
-            try:
+                    if due(db, f"instagram:{m['id']}", m.get("timestamp"), days):
+                        record(db, "instagram", m["id"], m.get("caption", ""), m.get("timestamp"),
+                               m.get("permalink"), meta.ig_insights(m["id"]))
+                        n += 1
+            elif p == "facebook":
+                meta = client("meta")
                 for v in meta.fb_reels():
-                    if not due(db, f"facebook:{v['id']}", v.get("created_time"), days):
-                        continue
-                    link = v.get("permalink_url")
-                    if link and link.startswith("/"):
-                        link = "https://www.facebook.com" + link
-                    record(db, "facebook", v["id"], v.get("description", ""), v.get("created_time"), link,
-                           meta.fb_insights(v["id"]))
-                    n += 1
-            except ApiError as e:
-                log(f"analytics: facebook error: {e}")
-            done["facebook"] = n
-
-    if "tiktok" in cfg["platforms"]:
-        try:
-            from tiktok_api import TikTok, tiktok_metrics
-            tiktok = tiktok or TikTok()
-            n = 0
-            for v in tiktok.videos():
-                posted = iso(dt.datetime.fromtimestamp(v["create_time"], dt.timezone.utc))
-                if not due(db, f"tiktok:{v['id']}", posted, days):
-                    continue
-                cap = v.get("video_description") or v.get("title") or ""
-                record(db, "tiktok", v["id"], cap, posted, v.get("share_url"), tiktok_metrics(v))
-                n += 1
-            done["tiktok"] = n
-        except (MissingSecret, ApiError) as e:
-            log(f"analytics: tiktok skipped, {e}")
-
-    save_json(METRICS, db)
-    log("analytics: snapshots " + (", ".join(f"{k} {v}" for k, v in done.items()) or "none (no keys set yet)"))
+                    if due(db, f"facebook:{v['id']}", v.get("created_time"), days):
+                        link = v.get("permalink_url")
+                        if link and link.startswith("/"):
+                            link = "https://www.facebook.com" + link
+                        record(db, "facebook", v["id"], v.get("description", ""), v.get("created_time"), link,
+                               meta.fb_insights(v["id"]))
+                        n += 1
+            elif p == "youtube":
+                from youtube_api import video_metrics
+                for v in client("youtube").my_videos():
+                    sn = v.get("snippet", {})
+                    if due(db, f"youtube:{v['id']}", sn.get("publishedAt"), days):
+                        cap = (sn.get("title", "") + "\n\n" + sn.get("description", "")).strip()
+                        record(db, "youtube", v["id"], cap, sn.get("publishedAt"),
+                               f"https://www.youtube.com/shorts/{v['id']}", video_metrics(v))
+                        n += 1
+            elif p == "tiktok":
+                from tiktok_api import tiktok_metrics
+                for v in client("tiktok").videos():
+                    posted = iso(dt.datetime.fromtimestamp(v["create_time"], dt.timezone.utc))
+                    if due(db, f"tiktok:{v['id']}", posted, days):
+                        cap = v.get("video_description") or v.get("title") or ""
+                        record(db, "tiktok", v["id"], cap, posted, v.get("share_url"), tiktok_metrics(v))
+                        n += 1
+            done[p] = n
+        except MissingSecret:
+            done[p] = "not connected"
+        except ApiError as e:
+            log(f"analytics {key}: {p} error: {e}")
+            done[p] = "error"
+    save_json(path, db)
+    log(f"analytics {key}: " + ", ".join(f"{p} {v}" for p, v in done.items()))
     import lessons
-    lessons.run()
+    lessons.run(key)
     return done
 
 
+def run(keys=None):
+    return {k: run_brand(k) for k in (keys or accounts())}
+
+
 def main():
-    run()
+    run(sys.argv[1:] or None)
     return 0
 
 

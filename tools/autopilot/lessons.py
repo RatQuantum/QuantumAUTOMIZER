@@ -13,15 +13,16 @@ import datetime as dt
 import sys
 
 sys.path.insert(0, __import__("os").path.dirname(__file__))
-from common import (DATA, IST, REELS, config, load_json, log, median, parse_time, save_json,  # noqa: E402
-                    video_seconds)
+from common import (IST, REELS, accounts, brand_dir, config, load_json, log, median, parse_time,  # noqa: E402
+                    save_json, video_seconds)
 
-METRICS = DATA / "metrics.json"
-OUT = DATA / "lessons.md"
-LOG = DATA / "lessons-log.md"
-JUDGED = DATA / "judged.json"
-DURATIONS = DATA / "durations.json"
-PLATFORM_NAME = {"instagram": "Instagram", "facebook": "Facebook", "tiktok": "TikTok"}
+PLATFORM_NAME = {"instagram": "Instagram", "facebook": "Facebook", "youtube": "YouTube", "tiktok": "TikTok"}
+
+
+def paths(key):
+    d = brand_dir(key)
+    return {"metrics": d / "metrics.json", "out": d / "lessons.md", "log": d / "lessons-log.md",
+            "judged": d / "judged.json", "durations": d / "durations.json"}
 BASELINE_N = 15
 
 
@@ -60,8 +61,8 @@ def traits(r):
     return {k: v for k, v in t.items() if v}
 
 
-def build_rows(db, cfg):
-    cache = load_json(DURATIONS, {})
+def build_rows(db, cfg, durations_file):
+    cache = load_json(durations_file, {})
     by_platform = {}
     for key, e in db.items():
         snap, final = judged_snapshot(e, cfg["judge_after_hours"])
@@ -73,7 +74,7 @@ def build_rows(db, cfg):
                                                          "follows", "avg_watch_s", "age_h")}}
         r["duration"] = duration_of(r["reel_id"], cache)
         by_platform.setdefault(e["platform"], []).append(r)
-    save_json(DURATIONS, cache)
+    save_json(durations_file, cache)
     for rows in by_platform.values():
         rows.sort(key=lambda r: parse_time(r["posted_at"]))
         finals = [r for r in rows if r["final"]]
@@ -152,20 +153,24 @@ def fmt(n):
     return f"{n / 1000:.1f}K" if n >= 1000 else (f"{n:g}" if isinstance(n, float) else str(n))
 
 
-def run():
+def run(key=None):
+    if key is None:
+        return {k: run(k) for k in accounts()}
+    P = paths(key)
     cfg = config()
-    db = load_json(METRICS, {})
-    by_platform = build_rows(db, cfg)
+    db = load_json(P["metrics"], {})
+    by_platform = build_rows(db, cfg, P["durations"])
     stamp = dt.datetime.now(IST).strftime("%Y-%m-%d %H:%M IST")
-    lines = ["# Lessons (rebuilt automatically by tools/autopilot/lessons.py; do not edit by hand)", "",
+    lines = [f"# Lessons for {accounts()[key]['name']} (rebuilt automatically by tools/autopilot/lessons.py; "
+             "do not edit by hand)", "",
              f"Last run {stamp}. Each reel is judged at {cfg['judge_after_hours']} h against the median of our "
              f"previous {BASELINE_N} reels on the same platform. Hit ≥ {cfg['hit_multiple']}×, flop ≤ "
              f"{cfg['flop_multiple']}×. Read this before planning the next reel; our own data beats any reference.", ""]
     if not by_platform:
         lines += ["No numbers yet: analytics.py has not pulled any posts (keys not set up, or nothing posted)."]
-    judged = set(load_json(JUDGED, []))
+    judged = set(load_json(P["judged"], []))
     new_log = []
-    for platform in ("instagram", "facebook", "tiktok"):
+    for platform in ("instagram", "facebook", "youtube", "tiktok"):
         rows = by_platform.get(platform)
         if not rows:
             continue
@@ -198,15 +203,14 @@ def run():
                 else:
                     new_log.append(f"- {dt.date.today()} · {name} · normal · {label(r)} {r['ratio']}× "
                                    f"({fmt(r['views'])} views)")
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    P["out"].write_text("\n".join(lines) + "\n", encoding="utf-8")
     if new_log:
         head = "# Lessons log: one line per reel when it is judged at 72 h (newest first, never rewritten)\n\n"
-        old = LOG.read_text(encoding="utf-8") if LOG.exists() else head
+        old = P["log"].read_text(encoding="utf-8") if P["log"].exists() else head
         body = old[len(head):] if old.startswith(head) else old
-        LOG.write_text(head + "\n".join(new_log) + "\n" + body, encoding="utf-8")
-    save_json(JUDGED, sorted(judged))
-    log(f"lessons: {sum(len(v) for v in by_platform.values())} reels, {len(new_log)} newly judged -> lessons.md")
+        P["log"].write_text(head + "\n".join(new_log) + "\n" + body, encoding="utf-8")
+    save_json(P["judged"], sorted(judged))
+    log(f"lessons {key}: {sum(len(v) for v in by_platform.values())} reels, {len(new_log)} newly judged -> lessons.md")
     return by_platform
 
 
