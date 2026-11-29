@@ -81,3 +81,6 @@ tools/reel-kit/vendor/node_modules/
 
 # Thumbnail face photo: a real person, never in this public repo
 thumb/face*.jpg
+
+# FrostRatG account kit shows the owner's face: never in this public repo
+content/accounts/frostratg/
