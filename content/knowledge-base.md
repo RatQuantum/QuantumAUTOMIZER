@@ -6,6 +6,156 @@ Newest first. When a new lesson contradicts an old one, our own data wins over a
 
 ---
 
+## KB-30 · "Rich vs Poor, Part 1" (owner sent, Nov 29): a serial that ends on a cliffhanger
+
+A 79.8 s Roblox-style story, first person, 334 words at **4.3 words/s**, voice from frame 0 to 77.1 s, then a 3 s
+"PART 2" card. Measured shape:
+- **0-4 s, rule + in medias res:** "In this town, if anyone climbs the wall, the whole town starves." / "And right now,
+  I'm halfway up." A forbidden act with a cost to everyone, and the narrator already doing it.
+- **4-26 s, the world's rules in one-fact lines:** who lives where, who carries goods, who holds the only key. One
+  character is planted with three "harmless" facts: Mr. Jeffrey has the only key, he is the poorest, he begs everyone
+  not to climb. (He is the answer to the final question.)
+- **27-47 s, motive and obstacles:** the 18th birthday, "I wanted to be rich", tools cost more than the house, stolen
+  carrots as spikes, the town pointing, a carrot snaps, "I almost fell".
+- **48-73 s, a ladder of reveals,** each answer opening a bigger question (KB-26): the rich side looks the same as ours
+  -> a kid there points at OUR side as "rich" -> "So where was all the money going?" -> a golden staircase above the
+  clouds -> a golden house -> on the TV screen is the narrator himself, watched.
+- **74-77 s, the cliffhanger is withheld identity, not danger:** "The chair started to turn, and it was someone I
+  knew." The face is never shown. "Follow for part two." The planted clue lets viewers guess (comments) but not be sure
+  (follow).
+- **Picture:** colour carries the story: grey stone and blue sky for the poor town, pink sky at the turn, everything
+  gold at the reveal. A wall shot recurs as the spine of the story. A word-by-word white caption, small and centred.
+- **Sound:** one steady, heavily compressed bed under the voice (LRA 1.9 LU, every 4 s window within 2.5 dB; quiet
+  overall at -20 LUFS). No drops. On the last line the low end falls away (bass/mid 0.40 -> 0.14 in the final
+  window): the music thins out under "someone I knew" and leaves the voice exposed.
+
+**→ For us: a new serial format, "Krishna serials" (Part 1 / 2 / 3...):**
+1. First person ("I"), told by someone inside the story (a servant, a cowherd boy, a guard), never by "Krishna".
+2. Line 1 = the rule of the world + the forbidden act. Line 2 = "And right now, I'm..." (in medias res).
+3. Plant the answer early in plain sight: one character gets 2-3 innocent facts in the setup.
+4. 60-80 s at about 4 words/s; a reveal ladder in the second half where every answer asks a bigger question.
+5. End on withheld identity or a withheld choice, mid-gesture (a chair turning, a door opening, a face in shadow).
+   Last words: "Follow for part two." Then a 2-3 s PART 2 card. No "Comment X" CTA on a cliffhanger part. The comment
+   bait is the guess ("Who was it?").
+6. Music: one steady bed with no drops, thinning out to almost nothing under the final line.
+7. Colour script per part: an everyday palette that turns to one strong colour at the reveal.
+8. Part 2 opens with the frame Part 1 ended on ("Last time, the chair turned...") so new viewers catch up in 3 s.
+**Build notes (Day 116 = Syamantaka Part 1):** `story.ts` sets `END_CARD = B(<last line>, "follow")`, `CTA_LABEL =
+"FOLLOW FOR"`, `CTA_WORD = "PART 2"`, `TOTAL = VOICE_END + 75` (the card holds 2.5 s); `overlays.tsx` reads `CTA_LABEL`.
+Sound: the music swell steps down from "and" on the last real line to about -30 dB under "Follow for part two"
+(KB-30 #6). Caption ends with a guessing question ("Who do you think is in the cave?") + "Follow for Part 2", no keyword CTA.
+Serial order (owner, Nov 29): Syamantaka (4 parts) -> Barbarik -> Jarasandha.
+
+---
+
+## KB-31 · Reverse-engineered: the parachute-hole short (owner sent, Nov 28; @whothefukboris, 720x1280 60 fps, 55.5 s)
+
+This is the house style `cartoon-3d-short` was built from (our `cast.ts` still carries the template's title, "Stopped by
+Thin Air"). Measured from the file (frames every 1 s, Whisper word times, frame-difference motion, EBU R128):
+- **Story (25 lines, 255 words):** odd act as fact ("He cut a hole in the top of his own parachute.", 1.8 s) → "You see,"
+  context + stakes (first parachute ever, jumps tomorrow) → rival copies it → night test fails ("swings wider and wider until
+  it slams into the ground") → can't cancel, cuts a fist-sized hole → "Will it work? He has no idea." → rival spies, rips the
+  hole "as wide as a wagon wheel" → the jump: the rival's perfect parachute opens, the hero sees the giant hole, "But it's too
+  late." → second "You see," with an everyday analogy (a full bucket slops side to side; a parachute is that bucket upside
+  down, full of air) → payoff: the sabotage made his hole just right; the rival swings "wider and wider, just like the
+  dummy" (the last line calls back to the test: the loop). Exactly KB-29's formula, with the twist that the villain's act saves the hero.
+- **Voice:** 4.6 words/s (~275 wpm), pauses between lines 0.1-0.3 s. Only 6.8 s of the 55.5 s has no speech.
+- **Camera:** only 3 hard cuts. Instead the camera is moving in 70 % of frames (median frame change 16/255), and the framing
+  changes about every 1.2 s (45 big jumps): a **snap push-in or pull-back over ~4 frames that lands on a new expression**
+  (worried → eyes shut → sly), whips between sets, overheads of the crowd, inside-the-canopy looks up at the hole.
+- **Sets:** dense and lived-in. Workshop at night with lamps, a city street of lit windows, a square with **hundreds of
+  instanced townsfolk**, balloons over a valley at dawn, a cathedral square at noon. Warm bloom on every light; deep saturated
+  skies; one strong colour motif (red/white stripes for the hero, purple/yellow for the rival) so we always know whose parachute it is.
+- **Cast:** the same round-head card people we use, one clear prop/costume each (goggles + leather apron; tricorn, monocle,
+  moustache). Expressions swap on the beat with a small pop.
+- **Captions:** one word at a time, small (~5 % of frame height), white with a soft shadow, a little below the centre.
+- **Sound:** -17.3 LUFS, LRA 2.4 (very compressed). In the pauses the bed sits only ~7 dB under the voice, bass-heavy:
+  music + ambience are loud and constant, with SFX on actions.
+**→ For us (both accounts; Indane uses the same studio):**
+1. **Beat punches:** add a "punch" key to `story.ts` cameras: on chosen words the lens dollies 25-40 % closer (or back) over
+   4 frames and the face swaps expression on the same frame. Target a framing change every ~1.5 s, not one per shot.
+   Our Day 6 has 8 shots on slow rails: about one change every 5 s.
+2. **Fill the sets:** instanced crowds (dozens to hundreds of simple card people) in every outdoor wide; lamps and lit windows
+   with bloom in night scenes; nothing empty in frame (Day 6's sand lots and box-town are the weak frames).
+3. **A colour per character's key object** (hero vs rival) carried through the whole story.
+4. **Tighter voice:** keep the gap between lines at 0.1-0.3 s. Temple: TIGHT=1 already; Indane: trim the IndicF5 line gaps
+   in the join step.
+5. **The callback ending:** the last line repeats a phrase from the middle (the dummy, "wider and wider") so the loop lands.
+6. Keep our captions bigger for Tamil (readability on phones won over size in KB-18); everything else above applies.
+
+---
+
+## KB-30 · "Steal my Claude prompt to break 1K views": a hook check before posting (owner sent, Nov 28; @minolee.mp4, 11 likes at 2 h)
+
+27 s. Face-to-camera hook in front of a city window ("Steal my Claude prompt to break 1K views", title pinned at the top), then a
+white stick figure on black pressing a stack of labelled buttons that grows one per line, each new button lit red: CLEAR HOOK →
+3RD GRADE WORDS → NAMES + NUMBERS (or emotional) → BEST LINE FIRST → CUT THE FLUFF → PAYOFF LATE, then a close-up of the
+figure frowning: "and make no mistakes". CTA in the caption: comment CLASS for a free live class. Too new to prove anything by
+its numbers; the same creator's method is already the source of `IndaneReels/content/hook-bank.md`.
+The six tests, as he runs them on a script before posting (Claude rewrites the hook when one fails):
+1. **Clear hook:** plain, direct words; no setup before the point.
+2. **3rd-grade words:** a 9-year-old understands every line.
+3. **Names + numbers, or emotion:** a specific name or number, or a felt emotion, in the hook.
+4. **Best line first:** the strongest line is not hiding after the first 10 s.
+5. **Cut the fluff:** every line earns its place.
+6. **Payoff late:** the hook, title card and thumbnail don't give away the answer.
+Format note: the growing button stack is a cheap, readable way to show a list; each item lands on its word with a lit state.
+**→ For us (both accounts):**
+1. A hook-check gate before any voice is recorded: run `content/hook-check.md` (the prompt, in both repos) on the script and fix
+   every FAIL. It does not replace checklist 4 and 14; it is the pass that checks them.
+2. Test 6 applies to the **title card** too. Indane Day 6 broke it: the 0-3 s title says "உங்க வீட்டு நண்பன்", the line
+   the reel pays off at 44 s. From Day 7 the title asks; the last line answers.
+3. For Indane, "3rd-grade" means spoken Tamil a paati and a schoolchild both follow: no English jargon a customer wouldn't use.
+4. The button-stack visual is a candidate for Indane list reels ("5 checks when the cylinder arrives"): each check lights up on its word.
+
+---
+
+## KB-29 · Owner: "install claude-shorts-skills and redo the animation and story with the 3D skill" (Nov 27)
+
+Installed github.com/fahniazz/claude-shorts-skills (MIT) into `.claude/skills/` (cartoon-3d-short, captions, minecraft-shorts,
+minecraft-story). Day 106 rebuilt with `cartoon-3d-short` in a new Remotion + three.js project `studio/` (copied from the Indane
+studio, the same pinned deps: three 0.170.0, postprocessing 6.36.6, @react-three/postprocessing 3.0.4; `npm ls postprocessing`
+must show one copy). Code-drawn 2D cast cards in a lit 3D world with ink lines, lens blur, bloom, grade and camera rails.
+- Story: the skill's formula on top of KB-26: paradox hook as fact -> setting -> escalation -> stakes ("One curse from him could
+  burn them all") -> "Wait." mystery -> **"You see,"** pivot with the real mechanism ("Krishna lives in every heart. When He is
+  full, the whole world is full") -> payoff + CTA that loops into the hook. 34.8 s at TIGHT=1 HYPE=1.
+- Picture: 11 shots over three sets (forest hermitage with the copper pot, river bank, a toy-model forest for the "You see" beat);
+  KB-27 kept: 4 framings in the hook, lens kicks + radial zoom blur on impacts, one-word captions with red keys, gold CTA pill.
+- Sound: 34 cues (one whoosh/hit per hard cut, magic sweeps into Krishna and the explainer, fire on "curse", campfire bed).
+**→ For us (default from Day 107):**
+1. Make a day: copy `studio/src/videos/day106/` to `dayNNN/`, edit `layout.ts` (sets), `home.ts` (geometry), `indfx.ts`
+   (cast outfits: Krishna = blue skin, `hat: "crown"`, `plume` = peacock feather, `build: "tall"`), `story.ts` (shots keyed
+   to words), `cast.ts` (who stands where per shot); register it in `studio/src/Root.tsx`.
+2. Voice as before (`day_build.py N --stages voice`, TIGHT=1 HYPE=1), then `python -X utf8 studio/scripts/words_temple.py N`,
+   then `tools/sound/sfx_mix.py N`, mix voice + bed with loudnorm -14 to `studio/out/dayNNN/mix.wav`.
+3. In `studio/`: `$env:COMP="DayNNN"; $env:REMOTION_TMP=...; node scripts/bridge-stills.mjs out/stills/x_ <frames> 0.4`
+   → contact sheet → fix → `node scripts/render_draft.mjs DayNNN out/dayNNN/x.mp4 out/dayNNN/mix.wav --scale 1 --concurrency 2`.
+   From Day 107 the template is `day107/`: `home.ts` returns `{ update(id, f, shot, night) }` for its own moving parts
+   (world.ts no longer changes per day), `story.ts` exports `CTA_WORD` and `KEY_WORDS` (the gold pill and red captions),
+   and `cast.ts` `stand()` takes `cardRoll` (someone lying down / fallen). Day 110 adds a `goblet` prop in its toon.ts.
+   Stills + contact sheet in one step: `python -X utf8 studio/scripts/temple_stills.py N v1 "1:word:offset ..."`.
+   Before rendering, check every word story.ts pins to exists in the real words.json (Whisper drops words: Day 110 lost
+   "Comment"; patch both studio/stories/dayNNN/words.json and the reel's assets/data.js + words.json).
+   **Faster day builds (Days 111+):** write the events/shots/marks block and the camera block as two files, then
+   `python studio/scripts/splice_story.py N mid.ts cams.ts "<title>" "<layout imports>" CTA "kw,..." "KICKS" "zoom" "{quoted}"`
+   splices them into the copied template's story.ts. Sound: `python -X utf8 studio/scripts/sound_plan.py spec.json`
+   (cues keyed to [line, word prefix, k, offset] resolved to seconds from the real take; writes sound.json, runs
+   sfx_mix and the -14 LUFS mix). Check every cue's sound id exists in D:\QuantumReels\sfx\mixkit first.
+   **From Day 111 (owner, Nov 28: "use it for the next 5 videos"; 107-110 stay as rendered):** add the atmosphere with
+   `python studio/scripts/add_atmos.py NNN` after copying the template day. It copies `studio/templates/atmos/atmos.ts`
+   (3D toon clouds marched in the sky shader + instanced particle layers: pollen, golden motes, fireflies, tumbling
+   petals, embers; technique from MengTo/Skills `ride-particles-and-clouds` + `3d-falling-leaves`, MIT) and a starter
+   `atmoscfg.ts`; edit `atmosFor()` per shot (e.g. petals on the divine moment). First use: check stills for particle
+   size/density and cloud bands before the full render (the module is typechecked by its first day, not yet rendered).
+4. Traps found on Day 106: macro shots closer than ~1 m to the pot fill the frame with a blurred rim (keep the lens 1 m+ away,
+   narrow fov ~17-20, cInf ≤ 2); ray bursts at macro scale must be ~0.2 m; a camera under ~5.5 m from a two-shot crops both
+   people on 9:16; the stills script may not exit after the last still (stop it once all files exist).
+   Days 107-110: no pale additive glow spheres round props (a lotus halo washed out the shot, as in KB-27); a cave must be
+   an open dome with DoubleSide walls or the lens sees solid rock; a ribbon/cloth needs emissive colour or it renders
+   brown under golden light; a figure "in the sky" needs the lens to look up at it (Krishna above the hall was cropped).
+
+---
+
 ## KB-28 · "Steal my $10,000/month Instagram content agent" (owner sent, Nov 27; @shanepduggan, 1.3K likes, 2.2K comments, 1.4K shares in 17 h)
 
 A 77 s explainer: one fixed two-line title ("STEAL MY $10,000/MONTH / INSTAGRAM CONTENT AGENT", orange + white) over a dark
@@ -407,3 +557,5 @@ Dolly zoom, crane, pull-back, landing.
 15. **Emotional voice and sound** (KB-25, KB-24): Chatterbox takes at each line's mood, bed under the voice, mix about -14 LUFS;
     no commercial song in the file (the trending sound is added in the app at posting).
 16. **Short and looping** (KB-21): aim for ~30-37 s, the last line or shot flows into shot 0; ship `content/captions/dayN-en.alt.txt` with every reel.
+17. **Hook check before voice** (KB-30): run `content/hook-check.md` on the script: clear hook, 3rd-grade words, a name/number
+    or emotion, best line first, no fluff, payoff late (the title card included). Every FAIL is fixed before recording.

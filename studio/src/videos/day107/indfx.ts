@@ -1,0 +1,78 @@
+// Day 106 cast (our own, code-drawn) and the story effects: speech pops, the curse fire, Krishna's arrival burst, the
+// grain glint, the "full belly" pops over the sages, and the "?" pop. Krishna is clearly masculine (memory rule):
+// blue skin, a gold crown with a peacock feather, a yellow dhoti, a moustache-free young man's face, broad build.
+import { Pen, Outfit, INK } from "./toon";
+
+export const KRISHNA: Outfit = { jacket: "#f2b830", pants: "#f2b830", boots: "#3a6ad8", jarik: "#f2c030", jarikPlain: true, jarikShort: true, sash: "#c8262a", hat: "crown", plume: "#2aa05a",
+  skin: "#4a7ae0", pearls: true, build: "kid" };
+export const YASHODA: Outfit = { jacket: "#2a8a5a", pants: "#2a8a5a", boots: "#7a3a20", dress: "#2f9a5a", sash: "#f2b630", hat: "hair", hair: "#1a1418", hairdo: "bun", skin: "#e8b08a", pearls: true };
+export const NANDA: Outfit = { jacket: "#f6f3ea", pants: "#f6f3ea", boots: "#5a3a2a", jarik: "#f6f3ea", jarikPlain: true, sash: "#e8742a", hat: "hair", hair: "#e8e8e4", moustache: "#e8e8e4", beard: "#e8e8e4", skin: "#d8a070", build: "stout" };
+/** the cowherd boys: short dhotis, bright tops */
+export const BOY = (v: number): Outfit => ({ jacket: ["#e8452c", "#3a7ad8", "#e8b030", "#7a4ac8"][v % 4], pants: "#f6f3ea", boots: "#5a3a2a", jarik: "#f6f3ea", jarikPlain: true, jarikShort: true,
+  hat: "hair", hair: "#1a1418", skin: ["#d8a070", "#c8905a", "#e0a878", "#c89060"][v % 4], build: "kid" });
+/** Kaliya's wives (Naga women): green and teal saris, a cobra-hood crown */
+export const WIFE = (v: number): Outfit => ({ jacket: ["#1f8a6a", "#2a6a9a", "#3aa86a", "#1a7a8a"][v % 4], pants: "#1f6a5a", boots: "#1a3a30", dress: ["#2a9a7a", "#2a7ab0", "#4ab87a", "#2a8a9a"][v % 4],
+  sash: "#e8c048", hat: "diadem", hair: "#1a1418", hairdo: "bun", skin: ["#9ac8a8", "#a8c8b8", "#90b8a0", "#a0c0b0"][v % 4] });
+const rr = (p: Pen, x: number, y: number, w: number, h: number, r: number, fill: string, ol = 6) => {
+  const g = p.g; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+  g.fillStyle = fill; g.fill(); if (ol) { g.lineWidth = ol; g.strokeStyle = INK; g.stroke(); }
+};
+const FONT = "'Arial Black', 'Segoe UI Black', Arial, sans-serif";
+const text = (p: Pen, s: string, x: number, y: number, size: number, col: string) => {
+  const g = p.g; g.font = `900 ${size}px ${FONT}`; g.fillStyle = col; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(s, x, y);
+};
+/** a speech pop: rounded bubble with a tail, 600 x 260 canvas */
+export const fxSay = (p: Pen, s: string, col = "#ffffff", ink = "#1c1a22") => {
+  rr(p, 16, 16, 568, 180, 60, col, 8);
+  p.poly([[110, 190], [80, 250], [170, 192]], col, 8);
+  p.g.fillStyle = col; p.g.fillRect(100, 180, 80, 14);
+  text(p, s, 300, 106, s.length > 11 ? 54 : 72, ink);
+};
+/** an angry jagged shout pop (Durvasa), 600 x 300 */
+export const fxShout = (p: Pen, s: string) => {
+  const pts: [number, number][] = [];
+  for (let i = 0; i < 22; i++) { const a = (i / 22) * Math.PI * 2, r = i % 2 ? 1 : 0.8; pts.push([300 + Math.cos(a) * 280 * r, 140 + Math.sin(a) * 125 * r]); }
+  p.poly(pts, "#ffe14a", 8);
+  text(p, s, 300, 140, s.length > 10 ? 56 : 74, "#c8121a");
+};
+/** a burst of gold rays (Krishna's arrival, the grain), k 0..1 over its life, 400 x 400 */
+export const fxRays = (p: Pen, k: number, col = "#ffe27a") => {
+  const g = p.g;
+  for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2 + k * 0.6, r0 = 50 + 60 * k, r1 = r0 + 130 * (1 - k * 0.6);
+    g.globalAlpha = Math.max(0, 1 - k); p.stroke([[200 + Math.cos(a) * r0, 200 + Math.sin(a) * r0], [200 + Math.cos(a) * r1, 200 + Math.sin(a) * r1]], i % 2 ? 10 : 18, col); }
+  g.globalAlpha = 1;
+};
+/** a curse flame (red-orange tongues), phase t, 300 x 400 */
+export const fxCurse = (p: Pen, t: number) => {
+  const g = p.g;
+  for (let k = 0; k < 3; k++) {
+    const col = ["#c8121a", "#f05a1a", "#ffd23a"][k], s = 1 - k * 0.27;
+    g.beginPath(); g.moveTo(150 - 110 * s, 390);
+    for (let i = 0; i <= 8; i++) { const x = 150 - 110 * s + (i / 8) * 220 * s, y = 390 - (i % 2 ? 300 : 170) * s - 25 * Math.sin(t * 9 + i * 1.7 + k); g.lineTo(x, y); }
+    g.lineTo(150 + 110 * s, 390); g.closePath(); g.fillStyle = col; g.fill();
+  }
+};
+/** a "full!" belly pop: a round tummy with a happy curve, 200 x 200 */
+export const fxFull = (p: Pen) => {
+  p.g.beginPath(); p.g.arc(100, 100, 80, 0, 7); p.g.fillStyle = "#fff3c4"; p.g.fill(); p.g.lineWidth = 7; p.g.strokeStyle = INK; p.g.stroke();
+  p.arc(100, 92, 40, 26, 20, 160, 9);
+  text(p, "FULL", 100, 150, 30, "#c8121a");
+};
+/** a big "?" pop over a head, 200 x 260 */
+export const fxAsk = (p: Pen) => { text(p, "?", 100, 130, 220, "#ffe27a"); p.g.lineWidth = 8; p.g.strokeStyle = INK; p.g.strokeText("?", 100, 130); };
+/** speed lines (sages running), 400 x 200 */
+export const fxSpeed = (p: Pen) => { for (let i = 0; i < 7; i++) { const y = 20 + i * 26, x0 = 20 + (i % 3) * 40; p.stroke([[x0, y], [x0 + 260 - (i % 2) * 70, y]], 7, "#ffffff"); } };
+/** a big water splash (white crown of drops), k 0..1 over its life, 400 x 400 */
+export const fxSplash = (p: Pen, k: number) => {
+  const g = p.g; g.globalAlpha = Math.max(0, 1 - k * k);
+  for (let i = 0; i < 11; i++) { const a = Math.PI * (0.08 + 0.84 * (i / 10)), r = 60 + 150 * k, x = 200 - Math.cos(a) * r, y = 360 - Math.sin(a) * r * (1.3 - 0.4 * k);
+    g.beginPath(); g.ellipse(x, y, 16 - 8 * k, 26 - 10 * k, -a + Math.PI / 2, 0, 7); g.fillStyle = "#ffffff"; g.fill(); g.lineWidth = 4; g.strokeStyle = "#2a6a9a"; g.stroke(); }
+  g.beginPath(); g.ellipse(200, 370, 120 + 60 * k, 26, 0, 0, 7); g.fillStyle = "rgba(255,255,255,0.85)"; g.fill();
+  g.globalAlpha = 1;
+};
+/** poison bubbles rising (violet-green), phase t, 300 x 300 */
+export const fxBubbles = (p: Pen, t: number) => {
+  for (let i = 0; i < 7; i++) { const u = (t * 0.7 + i / 7) % 1, x = 40 + ((i * 97) % 220), y = 280 - u * 240, r = 8 + (i % 3) * 6;
+    p.g.globalAlpha = 1 - u; p.ell(x, y, r, r, i % 2 ? "#8a4ac8" : "#5ab04a", 4); }
+  p.g.globalAlpha = 1;
+};

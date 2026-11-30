@@ -29,7 +29,9 @@ def main():
     from telethon import TelegramClient
     os.makedirs(SESSION_DIR, exist_ok=True)
     session = os.path.join(SESSION_DIR, "owner")
-    client = TelegramClient(session, int(api_id), api_hash)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "autopilot"))
+    from telegram_bridge import tg_proxy   # WARP SOCKS proxy: this network blocks Telegram
+    client = TelegramClient(session, int(api_id), api_hash, proxy=tg_proxy())
     if a.login:
         client.start()   # prompts for phone, code and 2FA password in this terminal
         me = client.loop.run_until_complete(client.get_me())

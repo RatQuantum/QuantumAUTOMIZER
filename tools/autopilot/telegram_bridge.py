@@ -27,7 +27,23 @@ def _client():
     if not api_id or not api_hash or not os.path.exists(session + ".session"):
         raise TelegramUnavailable("Telegram is not set up (TG_API_ID/TG_API_HASH + send_telegram.py --login)")
     from telethon import TelegramClient
-    return TelegramClient(session, int(api_id), api_hash)
+    return TelegramClient(session, int(api_id), api_hash, proxy=tg_proxy())
+
+
+def tg_proxy():
+    """This network blocks Telegram's servers, so go through Cloudflare WARP's local SOCKS proxy
+    when it is listening. TG_PROXY overrides it (e.g. socks5://127.0.0.1:40000, or 'off')."""
+    import socket
+    p = os.environ.get("TG_PROXY", "socks5://127.0.0.1:40000")
+    if p.lower() in ("", "off", "none"):
+        return None
+    scheme, rest = p.split("://", 1)
+    host, port = rest.rsplit(":", 1)
+    try:
+        socket.create_connection((host, int(port)), timeout=1).close()
+    except OSError:
+        return None
+    return (scheme, host, int(port))
 
 
 def channel_id(brand):

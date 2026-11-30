@@ -5,7 +5,7 @@
 # Run once in PowerShell:  powershell -ExecutionPolicy Bypass -File tools\autopilot\install_tasks.ps1
 # Remove later:            Get-ScheduledTask -TaskName "Autopilot *" | Unregister-ScheduledTask -Confirm:$false
 $ErrorActionPreference = "Stop"
-$py   = "D:\QuantumReels\venv\Scripts\python.exe"
+$py   = "D:\QuantumReels\venv\Scripts\pythonw.exe"   # pythonw: no console window popping up (e.g. mid-stream)
 $repo = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $dir  = Join-Path $repo "tools\autopilot"
 

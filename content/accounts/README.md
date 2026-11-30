@@ -5,14 +5,18 @@ Everything to fill in when creating the new accounts. Images are next to this fi
 
 | # | Account | Status |
 |---|---|---|
-| 1 | Facebook Page: Chidambaravalli Indane | needs the owner's Facebook login, then I create the Page |
+| 1 | Facebook Page: Chidambaravalli Indane | **created 29 Nov**: facebook.com/profile.php?id=61597202664798 (category Gas station, bio, city Tenkasi). To do: pictures, phone, username, link Instagram |
 | 2 | YouTube channel: Chidambaravalli Indane | needs a Google login, then I create the channel |
 | 3 | TikTok: Chidambaravalli Indane | **not possible from India** (TikTok is banned here; tiktok.com/signup redirects to /in/about) |
-| 4 | Facebook Page: Lord Sri Krishna Temple | needs the owner's Facebook login |
+| 4 | Facebook Page: Lord Sri Krishna Temple | **created 29 Nov**: facebook.com/profile.php?id=61597143627516 (category Hindu temple, bio, city Tenkasi). To do: pictures, username, link Instagram |
 | 5 | YouTube channel: Lord Sri Krishna Temple | needs a Google login |
 | 6 | TikTok: Lord Sri Krishna Temple | **not possible from India** |
-| 7 | Facebook Page: FrostRatG | needs the owner's Facebook login |
+| 7 | Facebook Page: FrostRatG | **created 29 Nov** as "Frostratg" (Facebook refused the mixed capitals): facebook.com/profile.php?id=61596988714263 (category Gaming video creator, bio). To do: pictures, username |
 | 8 | Instagram: @frostratg (handle is free) | new account: email/phone code + password by the owner |
+
+All three Pages are owned by the owner's personal Facebook account. No friends were invited, nothing was shared to the
+personal timeline, and Facebook does not show Page admins' names publicly (only their country, under Page transparency).
+Keep it that way: never press "Invite friends", and don't share Page posts from the personal profile.
 
 YouTube handles checked free on 29 Nov: `@lordsrikrishnatemple`, `@chidambaravalliindane`. `@frostratg` is already the owner's YouTube channel ("Rat").
 
