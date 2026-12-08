@@ -25,6 +25,16 @@ The owner asked for this: account B's weekly limit is at 90%. Continue on the la
 - Laptop: temple new render + clinic004 + the leftovers below. Indane is PC-only.
 - Voices for Indane 17-20 are already made (reels/day0NN/voice, cta/voice). Scripts: reels/day0NN/script.md.
 
+## Progress on the PC (B, 8 Dec ~15:30)
+- Day 18: framing fixed, snd.py D[18] added (cue word "1906", not "1906." or "1906-க்கு"), caption.txt written.
+  Rendering via `.cache/indane/d18fin.sh` (log d18fin.log). After it: check the ship_check line + final_sheet.jpg,
+  then `poster.py add day018 --brand indane` and send to Telegram with caption.txt.
+- Day 19: parts written in `.cache/indane/19/` (hose bend card fxHose, Durai/Ganesan(SEKAR)/Selvi). `d19.sh` builds it
+  and shoots stills after day 18 (log d19.log, sheet studio/out/day019/stills_sheet.jpg). Then the snd.py D[19] map,
+  sound.sh 19, fin.sh 019, caption, queue.
+- Day 20: parts written in `.cache/indane/20/` (Kumar=ARUN outfit, Divya, Essaki Muthu; flare card, lighter string
+  prop). `d20.sh` builds it + stills after day 19 (log d20.log). Then snd.py D[20], sound, fin, caption, queue.
+
 ## Next
 1. Indane days 18-20: the pipeline is only on the PC (D:\QuantumReels\IndaneReels has no git remote, and the per-day
    parts are in D:\QuantumReels\.cache\indane). On the laptop, skip this unless those folders were copied over.
