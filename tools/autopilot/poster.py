@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, __import__("os").path.dirname(__file__))
-from common import (DATA, IST, PRIVATE, ApiError, Lock, MissingSecret, accounts, brand, config, find_reel,  # noqa
+from common import (DATA, IST, PRIVATE, ROOT, ApiError, Lock, MissingSecret, accounts, brand, config, find_reel,  # noqa
                     iso, load_json, log, now, parse_time, save_json)
 
 QUEUE = DATA / "queue.json"
@@ -35,6 +35,10 @@ def load():
 
 
 def save(q):
+    # a long posting run holds an old copy: keep items another process (daily.py add) queued meanwhile (lost 4 reels 8 Dec)
+    # shortcut: only new ids are merged; a status change made elsewhere during a run is still overwritten
+    have = {i["id"] for i in q}
+    q.extend(i for i in load() if i["id"] not in have)
     save_json(QUEUE, q)
 
 
@@ -140,6 +144,50 @@ def schedule(q):
     return n
 
 
+# owner 4 Dec: old reels fill the slots new ones leave empty (Facebook + YouTube only; Instagram already had them)
+BACKCAT = {"temple": (ROOT / "content" / "social" / "backcat-queue.md", Path(r"D:\QuantumReels\.cache\backcat"))}
+
+
+def backcat_entries(md):
+    """[(reel_id, youtube_title, caption)] in queue order from backcat-queue.md."""
+    out = []
+    for block in re.split(r"^## ", md, flags=re.M)[1:]:
+        rid = block.split("\n", 1)[0].strip()
+        title = re.search(r"^- YouTube title: (.+)$", block, re.M)
+        cap = re.search(r"Caption:\s*```\n(.*?)\n```", block, re.S)
+        if title and cap:
+            out.append((rid, title.group(1).strip(), cap.group(1).strip()))
+    return out
+
+
+assert backcat_entries("## d2\n\n- YouTube title: T #Shorts\n\nCaption:\n\n```\nhi\nthere\n```\n## d3\nx") == [
+    ("d2", "T #Shorts", "hi\nthere")]
+
+
+def fill(q, hours=24):
+    """Put the next back-catalogue reels into this brand's free slots in the next `hours`."""
+    n = 0
+    for key, (md, folder) in BACKCAT.items():
+        if not md.exists():
+            continue
+        queued = {i["id"] for i in q}
+        todo = [e for e in backcat_entries(md.read_text(encoding="utf-8"))
+                if f"{key}-bc-{e[0]}" not in queued and (folder / f"{e[0]}.mp4").exists()]
+        while todo:
+            t = next_slot(q, key)
+            if t > now() + dt.timedelta(hours=hours):
+                break
+            rid, title, cap = todo.pop(0)
+            q.append({"id": f"{key}-bc-{rid}", "brand": key, "source": "backcat", "video": str(folder / f"{rid}.mp4"),
+                      "note": "", "status": "scheduled", "approved": True, "queued_at": iso(now()), "post_at": iso(t),
+                      "captions": {"instagram": {"caption": cap}, "facebook": {"caption": cap}, "tiktok": {"caption": cap},
+                                   "youtube": {"title": title[:100], "description": cap, "tags": []}},
+                      "results": {"instagram": {"skipped": "back catalogue: already on Instagram"}},
+                      "errors": {}, "attempts": 0, "tg_msg": None})
+            n += 1
+    return n
+
+
 # ---------- 4. replies ----------
 CMD = re.compile(r"^\s*(skip|no|stop|post now|now|ok|yes|approve|time)\b\s*(\d{1,2}[:.]\d{2})?\s*$", re.I)
 
@@ -204,12 +252,32 @@ def client_for(platform, brand_key, clients):
     return clients[k]
 
 
-def post_one(item, cfg, clients):
+# shortcut: observed, not documented (7 Dec: Indane hit the limit after 1 upload while temple had ~11; all 3 channels
+# share one Google login). Temple stops at YT_CAP - YT_RESERVE uploads a day so Indane and clinic always get theirs.
+YT_CAP, YT_RESERVE = 25, 3   # 8 Dec: temple + FrostRatG passed video verification (higher limits); the Later handler still catches the real limit
+
+
+def yt_uploads_24h(q):
+    since = now() - dt.timedelta(hours=24)
+    return sum(1 for e in q if (e.get("results") or {}).get("youtube", {}).get("at")
+               and parse_time(e["results"]["youtube"]["at"]) > since)
+
+
+def post_one(item, cfg, clients, hold=()):
     b = brand(item["brand"])
     caps = item["captions"]
+    slot = parse_time(item["post_at"]).astimezone(IST).strftime("%H:%M")
     for p in b["platforms"]:
         if p in item["results"]:
             continue   # done (or skipped) on that platform: never post twice
+        if p in hold:
+            item["later"] = f"{p}: temple used its share of the daily upload limit"
+            log(f"poster: {item['id']} -> {p} later: {item['later']}")
+            continue
+        only = b.get("only_at", {}).get(p)
+        if only and slot in b["slots"] and slot not in only:   # a hand-picked time ("now", "time 20:30") posts everywhere
+            item["results"][p] = {"skipped": f"{p} posts only at {', '.join(only)}"}
+            continue
         if not cfg["live"]:
             item["results"][p] = {"dry_run": True, "at": iso(now())}
             log(f"poster: DRY RUN {item['id']} -> {p}")
@@ -230,9 +298,29 @@ def post_one(item, cfg, clients):
             item["results"][p] = {**res, "at": iso(now())}
             item["errors"].pop(p, None)
             log(f"poster: posted {item['id']} to {p}: {res.get('permalink') or res.get('id')}")
-        except MissingSecret as e:
-            item["results"][p] = {"skipped": f"not connected ({e.name})", "at": iso(now())}
-            log(f"poster: {item['id']} -> {p} skipped, not connected")
+        except MissingSecret:
+            # no API token: the browser bot posts instead; if it isn't logged in yet, leave the platform open (retry later)
+            import socialbot
+            try:
+                res = socialbot.post(p, item)
+            except socialbot.Offline as e:
+                item["waiting"] = str(e)[:200]
+                continue
+            except socialbot.Later as e:
+                item["later"] = str(e)[:200]
+                log(f"poster: {item['id']} -> {p} later: {e}")
+                continue
+            except socialbot.NotReady as e:   # e.g. not logged in for this brand: skip it, don't hold the queue
+                item["results"][p] = {"skipped": str(e)[:200]}
+                log(f"poster: {item['id']} -> {p} skipped: {e}")
+                continue
+            except Exception as e:
+                item["errors"][p] = f"browser: {e}"[:500]
+                log(f"poster: {item['id']} -> {p} browser failed: {e}")
+                continue
+            item["results"][p] = {**res, "at": iso(now()), "via": "browser"}
+            item["errors"].pop(p, None)
+            log(f"poster: posted {item['id']} to {p} via browser: {res.get('permalink') or res.get('id')}")
         except (ApiError, OSError) as e:
             item["errors"][p] = str(e)[:500]
             log(f"poster: {item['id']} -> {p} failed: {e}")
@@ -246,6 +334,8 @@ def report(item, live):
             lines.append(f"{p}: skipped, {r['skipped']}")
         elif r.get("dry_run"):
             lines.append(f"{p}: dry run")
+        elif r.get("unverified"):
+            lines.append(f"{p}: ⚠ NOT CONFIRMED LIVE, check by hand ({r['unverified']})")
         else:
             lines.append(f"{p}: {r.get('permalink') or r.get('status') or r.get('id')}")
     return ("Posted" if live else "Dry run done (nothing posted)") + ":\n" + "\n".join(lines)
@@ -256,9 +346,24 @@ def post_due(q, cfg, clients):
     for item in q:
         if item["status"] != "scheduled" or parse_time(item["post_at"]) > now():
             continue
+        if not item["results"] and parse_time(item["post_at"]) < now() - dt.timedelta(hours=2):
+            item.pop("post_at")   # missed its slot while the bot was down: take a new slot, so no burst of posts
+            item["post_at"] = iso(next_slot(q, item["brand"]))
+            continue
         item["status"], item["attempts"] = "posting", item["attempts"] + 1
         save(q)
-        missing = post_one(item, cfg, clients)
+        item.pop("waiting", None)
+        hold = ("youtube",) if item["brand"] == "temple" and yt_uploads_24h(q) >= YT_CAP - YT_RESERVE else ()
+        missing = post_one(item, cfg, clients, hold)
+        if missing and item.pop("later", None) and not item["errors"]:   # e.g. YouTube upload limit: try in 3 h
+            item["status"], item["attempts"] = "scheduled", item["attempts"] - 1
+            item["post_at"] = iso(now() + dt.timedelta(hours=3))
+            save(q)
+            continue
+        if missing and item.get("waiting") and not item["errors"]:
+            item["status"], item["attempts"] = "scheduled", item["attempts"] - 1   # bot not ready: not a failed try
+            save(q)
+            break   # later items wait too; keeps their order
         if not missing:
             item["status"] = "posted" if cfg["live"] else "dry_run_done"
             item["posted_at"] = iso(now())
@@ -290,6 +395,7 @@ def run(clients=None, telegram=True):
         if telegram:
             listen(q)
         schedule(q)
+        fill(q)
         save(q)
         post_due(q, cfg, clients)
         save(q)
@@ -305,18 +411,19 @@ def add(reel_id, brand_key, telegram=True):
     if old and old["status"] not in ("skipped", "failed"):
         raise SystemExit(f"{iid} is already queued ({old['status']})")
     item = {"id": iid, "brand": brand_key, "source": "pipeline", "video": str(mp4), "note": "",
-            "caption_file": str(cap), "status": "new", "approved": False, "queued_at": iso(now()),
+            "caption_file": str(cap), "status": "new", "approved": True, "queued_at": iso(now()),  # owner 4 Dec: no ok needed
             "results": {}, "errors": {}, "attempts": 0, "tg_msg": None}
     if telegram:
         try:
-            ids = tg().send(brand_key, f"{reel_id} from the pipeline. Reply 'ok' to this video to post it at the "
-                                       f"next slot, or 'skip'.", files=[mp4])
+            ids = tg().send(brand_key, f"{reel_id} from the pipeline. It posts at the next slot by itself; reply "
+                                       f"'skip' to this video to stop it.\n\n" + cap.read_text(encoding="utf-8"),
+                            files=[mp4])  # memory rule: every Telegram send carries its caption
             item["tg_msg"] = ids[0] if ids else None
         except Exception as e:
             log(f"telegram: {e}")
     q.append(item)
     save(q)
-    log(f"poster: queued {iid}; waiting for 'ok' in the {brand_key} channel (or `poster.py ok {iid}`)")
+    log(f"poster: queued {iid}, posts at the next slot")
     return item
 
 
@@ -360,7 +467,13 @@ def main():
     if args.cmd == "add":
         add(args.reel_id, args.brand, not args.no_telegram)
     elif args.cmd == "run":
-        run()
+        import time
+        for _ in range(12):   # frostrat starts on the same 5-minute mark and holds the lock for its live check
+            try:
+                run()
+                break
+            except SystemExit:
+                time.sleep(15)
     elif args.cmd == "status":
         status()
     else:
