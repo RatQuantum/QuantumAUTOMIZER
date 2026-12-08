@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      /* clinic003-en : signs engine (KB-39) */
+      @font-face { font-family: "Nunito"; src: url("assets/fonts/Nunito.ttf"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #25131f; }
+      #root { width: 100%; height: 100%; }
+      #stage2 { position: absolute; inset: 0; }
+      .beat { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 1000px; }
+      .beat svg { display: block; }
+      .beat [data-i], .beat [data-fx] { transform-box: fill-box; transform-origin: center; }
+      #cap { position: absolute; top: 250px; left: 60px; width: 960px; text-align: center; font: 900 64px/1.15 "Nunito", sans-serif; color: #fff;
+        -webkit-text-stroke: 10px #2b1e27; paint-order: stroke fill; text-shadow: 0 6px 0 rgba(0, 0, 0, 0.3); }
+      #cap b { color: #f0c878; }
+      #pill { position: absolute; top: 1300px; left: 50%; transform: translateX(-50%); padding: 12px 34px; border-radius: 40px; background: #2b1e27; border: 4px solid #e8c27a;
+        font: 900 40px "Nunito"; letter-spacing: 3px; color: #fff; white-space: nowrap; opacity: 0; }
+      #coins { position: absolute; top: 1420px; left: 0; width: 1080px; display: flex; justify-content: center; gap: 26px; opacity: 0; }
+      #coins i { display: flex; align-items: center; justify-content: center; width: 78px; height: 78px; border-radius: 50%; font: 900 38px "Nunito"; font-style: normal;
+        background: #2b1e27; color: #e8c27a; border: 5px solid #e8c27a; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35); }
+      #coins i.done, #coins i.cur { background: radial-gradient(circle at 35% 30%, #fbe3a8, #d9a952); color: #3a2420; border-color: #f6dfa4; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="54.62" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="54.62" data-track-index="0">
+        <div id="stage2"></div>
+        <div id="pill"></div>
+        <div id="coins"></div>
+        <div id="cap"></div>
+      </div>
+      <audio id="vo" class="clip" src="assets/audio/voice.wav" data-start="0" data-duration="53.421" data-volume="1" data-track-index="2"></audio>
+      <audio id="bed" class="clip" src="assets/audio/bed.wav" data-start="0" data-duration="54.62" data-volume="1" data-track-index="3"></audio>
+    </div>
+    <script>
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.scene = new Promise((res) => (window.__sceneReady = res));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+    <script type="module" src="assets/main.js"></script>
+  </body>
+</html>
