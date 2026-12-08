@@ -19,6 +19,12 @@ The owner asked for this: account B's weekly limit is at 90%. Continue on the la
 
   Send nothing until the file says yes.
 
+## Split (owner, 8 Dec 14:55: "maximise both accounts, don't let the system stop")
+- PC, account B now: Indane day 18 (scene parts in .cache/indane/18, then build/sound/fin/queue). Then 19, 20.
+- When B runs out: account A in the desktop app on this PC types /resume and carries on with Indane 19-20.
+- Laptop: temple new render + clinic004 + the leftovers below. Indane is PC-only.
+- Voices for Indane 17-20 are already made (reels/day0NN/voice, cta/voice). Scripts: reels/day0NN/script.md.
+
 ## Next
 1. Indane days 18-20: the pipeline is only on the PC (D:\QuantumReels\IndaneReels has no git remote, and the per-day
    parts are in D:\QuantumReels\.cache\indane). On the laptop, skip this unless those folders were copied over.
