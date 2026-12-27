@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Clock, Zap, Users, Calendar } from 'lucide-react';
 
 const Hero = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
-    const handleMouseMove = (e) => {
+    const handleMouseMove = (e: MouseEvent) => {
       setMousePosition({ x: e.clientX, y: e.clientY });
     };
     window.addEventListener('mousemove', handleMouseMove);
@@ -43,7 +43,7 @@ const Hero = () => {
         </div>
       </div>
 
-      <div className="max-w-8xl mx-auto px-8 text-center relative z-10">
+      <div className="max-w-8xl mx-auto px-5 md:px-8 py-32 text-center relative z-10">
         {/* Animated Badge */}
         <div className="inline-flex items-center space-x-3 border border-white/20 bg-black/50 backdrop-blur-xl px-6 py-4 mb-12 transform hover:scale-105 transition-all duration-700 shadow-2xl shadow-black/50">
           <div className="w-3 h-3 bg-white rounded-full animate-pulse"></div>
@@ -114,7 +114,7 @@ const Hero = () => {
         </div>
 
         {/* Urgency Section with Enhanced Styling */}
-        <div className="border border-white/20 bg-black/40 backdrop-blur-xl p-12 mb-16 max-w-6xl mx-auto shadow-2xl shadow-black/50 animate-fade-in-up" style={{ animationDelay: '2s' }}>
+        <div className="border border-white/20 bg-black/40 backdrop-blur-xl p-6 md:p-12 mb-16 max-w-6xl mx-auto shadow-2xl shadow-black/50 animate-fade-in-up" style={{ animationDelay: '2s' }}>
           <h3 className="text-3xl font-light mb-10 text-white tracking-wide">Why Act Now:</h3>
           <div className="grid md:grid-cols-2 gap-8 text-left">
             {[
@@ -138,16 +138,16 @@ const Hero = () => {
 
         {/* Enhanced CTA Buttons */}
         <div className="mb-12 animate-fade-in-up" style={{ animationDelay: '2.2s' }}>
-          <button className="bg-white text-black px-16 py-6 font-medium text-xl hover:bg-white/90 transition-all duration-700 transform hover:scale-110 hover:shadow-2xl hover:shadow-white/30 focus:outline-none focus:ring-4 focus:ring-white/20 mb-6 tracking-wide">
+          <a href="#enquiry" className="inline-block text-center bg-white text-black px-8 md:px-16 py-6 font-medium text-xl hover:bg-white/90 transition-all duration-700 transform hover:scale-110 hover:shadow-2xl hover:shadow-white/30 focus:outline-none focus:ring-4 focus:ring-white/20 mb-6 tracking-wide">
             <span>🔥 Secure Your 72-Hour Build Slot</span>
-          </button>
+          </a>
           <p className="text-white/60 mt-6 text-lg font-light tracking-wide">[Only 10 Spots Available]</p>
         </div>
 
         {/* Secondary CTA */}
-        <button className="border border-white/30 text-white/90 px-10 py-5 font-light hover:border-white hover:bg-white/5 transition-all duration-700 transform hover:scale-105 backdrop-blur-xl tracking-wide animate-fade-in-up" style={{ animationDelay: '2.4s' }}>
+        <a href="#services" className="inline-block text-center border border-white/30 text-white/90 px-10 py-5 font-light hover:border-white hover:bg-white/5 transition-all duration-700 transform hover:scale-105 backdrop-blur-xl tracking-wide animate-fade-in-up" style={{ animationDelay: '2.4s' }}>
           See What's Included
-        </button>
+        </a>
       </div>
 
       {/* Subtle Vignette Effect */}

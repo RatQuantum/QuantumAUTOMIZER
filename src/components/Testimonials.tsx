@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Star, Clock, TrendingUp, Users } from 'lucide-react';
 
 const Testimonials = () => {
@@ -79,11 +79,11 @@ const Testimonials = () => {
         <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-white/3 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
       </div>
 
-      <div className="max-w-8xl mx-auto px-8 relative z-10">
+      <div className="max-w-8xl mx-auto px-5 md:px-8 relative z-10">
         {/* Dramatic Header */}
         <div className="text-center mb-24">
           <div className="w-1 h-20 bg-white mx-auto mb-8 opacity-80"></div>
-          <h2 className="text-7xl md:text-8xl font-thin mb-8 tracking-tight text-white">
+          <h2 className="text-5xl sm:text-7xl md:text-8xl font-thin mb-8 tracking-tight text-white">
             Real Results in <span className="text-white/70 font-extralight">72 Hours</span>
           </h2>
           <p className="text-xl text-white/70 max-w-5xl mx-auto font-light leading-relaxed">
@@ -144,7 +144,7 @@ const Testimonials = () => {
 
         {/* Dramatic Final CTA */}
         <div className="text-center">
-          <div className="bg-black/40 backdrop-blur-xl border border-white/20 p-16 max-w-6xl mx-auto shadow-2xl shadow-black/50 rounded-3xl relative overflow-hidden">
+          <div className="bg-black/40 backdrop-blur-xl border border-white/20 p-6 md:p-16 max-w-6xl mx-auto shadow-2xl shadow-black/50 rounded-3xl relative overflow-hidden">
             {/* Floating Elements */}
             <div className="absolute top-8 left-8 w-2 h-2 bg-white/30 rounded-full animate-pulse"></div>
             <div className="absolute top-16 right-12 w-1 h-1 bg-white/40 rounded-full animate-pulse" style={{ animationDelay: '1s' }}></div>
@@ -156,9 +156,9 @@ const Testimonials = () => {
               <p className="text-xl text-white/70 mb-12 font-light leading-relaxed">
                 Don't wait months for results. Start automating your business in 72 hours.
               </p>
-              <button className="bg-white text-black px-16 py-6 font-light text-xl hover:bg-white/90 transition-all duration-700 transform hover:scale-110 hover:shadow-2xl hover:shadow-white/30 focus:outline-none focus:ring-4 focus:ring-white/20 mb-6 tracking-wide rounded-xl">
+              <a href="#enquiry" className="inline-block text-center bg-white text-black px-8 md:px-16 py-6 font-light text-xl hover:bg-white/90 transition-all duration-700 transform hover:scale-110 hover:shadow-2xl hover:shadow-white/30 focus:outline-none focus:ring-4 focus:ring-white/20 mb-6 tracking-wide rounded-xl">
                 🔥 Secure Your 72-Hour Build Slot
-              </button>
+              </a>
               <p className="text-white/60 text-lg font-light tracking-wide">[Only 10 Spots Available This Month]</p>
             </div>
           </div>

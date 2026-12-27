@@ -1,4 +1,3 @@
-import React from 'react';
 import { Zap, Clock, Shield, TrendingUp, Bot, Globe } from 'lucide-react';
 
 const Features = () => {
@@ -43,11 +42,11 @@ const Features = () => {
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-white/5 rounded-full blur-3xl"></div>
       </div>
 
-      <div className="max-w-8xl mx-auto px-8 relative z-10">
+      <div className="max-w-8xl mx-auto px-5 md:px-8 relative z-10">
         {/* Header */}
         <div className="text-center mb-24">
           <div className="w-1 h-16 bg-white mx-auto mb-8"></div>
-          <h2 className="text-6xl md:text-7xl font-thin mb-8 tracking-tight">
+          <h2 className="text-5xl sm:text-6xl md:text-7xl font-thin mb-8 tracking-tight">
             Why Choose Our <span className="text-white/70">72-Hour</span> Service
           </h2>
           <p className="text-xl text-white/70 max-w-5xl mx-auto font-light leading-relaxed">
@@ -77,8 +76,8 @@ const Features = () => {
         </div>
 
         {/* Comparison Section */}
-        <div className="border border-white/20 bg-black/40 backdrop-blur-xl p-16 shadow-2xl shadow-black/50">
-          <h3 className="text-4xl font-light text-center mb-16 tracking-wide">Traditional Web Development vs. Our 72-Hour Service</h3>
+        <div className="border border-white/20 bg-black/40 backdrop-blur-xl p-6 md:p-16 shadow-2xl shadow-black/50">
+          <h3 className="text-3xl md:text-4xl font-light text-center mb-12 md:mb-16 tracking-wide">Traditional Web Development vs. Our 72-Hour Service</h3>
           
           <div className="grid md:grid-cols-2 gap-16">
             {/* Traditional */}

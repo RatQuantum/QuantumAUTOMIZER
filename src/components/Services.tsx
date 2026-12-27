@@ -1,4 +1,3 @@
-import React from 'react';
 import { Globe, Bot, Zap, Headphones, Calendar, Shield } from 'lucide-react';
 
 const Services = () => {
@@ -44,11 +43,11 @@ const Services = () => {
         <div className="absolute bottom-1/3 right-1/3 w-96 h-96 bg-white/3 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '3s' }}></div>
       </div>
 
-      <div className="max-w-8xl mx-auto px-8 relative z-10">
+      <div className="max-w-8xl mx-auto px-5 md:px-8 relative z-10">
         {/* Dramatic Header */}
         <div className="text-center mb-24">
           <div className="w-1 h-20 bg-white mx-auto mb-8 opacity-80"></div>
-          <h2 className="text-7xl md:text-8xl font-thin mb-8 tracking-tight text-white">
+          <h2 className="text-5xl sm:text-7xl md:text-8xl font-thin mb-8 tracking-tight text-white">
             Your Investment <span className="text-white/70 font-extralight">Includes</span>
           </h2>
           <p className="text-xl text-white/70 max-w-5xl mx-auto font-light leading-relaxed">
@@ -78,7 +77,7 @@ const Services = () => {
         </div>
 
         {/* Enhanced Value Proposition */}
-        <div className="text-center bg-black/40 backdrop-blur-xl border border-white/20 p-16 mb-24 shadow-2xl shadow-black/50 rounded-3xl relative overflow-hidden">
+        <div className="text-center bg-black/40 backdrop-blur-xl border border-white/20 p-6 md:p-16 mb-24 shadow-2xl shadow-black/50 rounded-3xl relative overflow-hidden">
           {/* Subtle Background Pattern */}
           <div className="absolute inset-0 opacity-5">
             <div className="absolute inset-0" style={{
@@ -111,7 +110,7 @@ const Services = () => {
 
         {/* Dramatic CTA Section */}
         <div className="text-center">
-          <div className="bg-black/60 backdrop-blur-xl border border-white/20 p-16 max-w-6xl mx-auto shadow-2xl shadow-black/50 rounded-3xl relative overflow-hidden">
+          <div className="bg-black/60 backdrop-blur-xl border border-white/20 p-6 md:p-16 max-w-6xl mx-auto shadow-2xl shadow-black/50 rounded-3xl relative overflow-hidden">
             {/* Floating Elements */}
             <div className="absolute top-8 left-8 w-2 h-2 bg-white/30 rounded-full animate-pulse"></div>
             <div className="absolute bottom-8 right-8 w-2 h-2 bg-white/30 rounded-full animate-pulse" style={{ animationDelay: '1s' }}></div>
@@ -122,9 +121,9 @@ const Services = () => {
               <p className="text-xl text-white/70 mb-12 font-light leading-relaxed">
                 Join the businesses already using AI to work smarter, not harder.
               </p>
-              <button className="bg-white text-black px-16 py-6 font-light text-xl hover:bg-white/90 transition-all duration-700 transform hover:scale-110 hover:shadow-2xl hover:shadow-white/30 focus:outline-none focus:ring-4 focus:ring-white/20 mb-6 tracking-wide rounded-xl">
+              <a href="#enquiry" className="inline-block text-center bg-white text-black px-8 md:px-16 py-6 font-light text-xl hover:bg-white/90 transition-all duration-700 transform hover:scale-110 hover:shadow-2xl hover:shadow-white/30 focus:outline-none focus:ring-4 focus:ring-white/20 mb-6 tracking-wide rounded-xl">
                 🔥 Secure Your 72-Hour Build Slot
-              </button>
+              </a>
               <p className="text-white/60 text-lg font-light tracking-wide">[Only 10 Spots Available This Month]</p>
             </div>
           </div>

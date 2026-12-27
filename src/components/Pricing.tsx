@@ -1,7 +1,11 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Check, Crown, Diamond, Gem } from 'lucide-react';
 
-const Pricing = () => {
+interface PricingProps {
+  onChoose: (plan: string) => void;
+}
+
+const Pricing = ({ onChoose }: PricingProps) => {
   const [isAnnual, setIsAnnual] = useState(false);
 
   const plans = [
@@ -74,7 +78,9 @@ const Pricing = () => {
     }
   ];
 
-  const getPrice = (plan) => {
+  type Plan = (typeof plans)[number];
+
+  const getPrice = (plan: Plan) => {
     return isAnnual ? `$${plan.annualPrice.toLocaleString()}` : `$${plan.monthlyPrice.toLocaleString()}`;
   };
 
@@ -82,7 +88,7 @@ const Pricing = () => {
     return isAnnual ? '/year' : '/month';
   };
 
-  const getSavings = (plan) => {
+  const getSavings = (plan: Plan) => {
     if (!isAnnual) return '';
     const monthlyCost = plan.monthlyPrice * 12;
     const savings = monthlyCost - plan.annualPrice;
@@ -92,7 +98,7 @@ const Pricing = () => {
 
   return (
     <section id="pricing" className="py-32 bg-black min-h-screen">
-      <div className="max-w-8xl mx-auto px-8">
+      <div className="max-w-8xl mx-auto px-5 md:px-8">
         {/* Luxury Header */}
         <div className="text-center mb-24">
           <div className="inline-block mb-8">
@@ -102,7 +108,7 @@ const Pricing = () => {
             </div>
           </div>
           
-          <h2 className="text-7xl md:text-8xl font-thin mb-8 text-white tracking-tight">
+          <h2 className="text-6xl sm:text-7xl md:text-8xl font-thin mb-8 text-white tracking-tight">
             Midnight
             <span className="block font-extralight text-white/80">Prestige</span>
           </h2>
@@ -114,11 +120,15 @@ const Pricing = () => {
           </p>
 
           {/* Premium Billing Toggle */}
-          <div className="flex items-center justify-center space-x-8 mb-20">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 md:gap-x-8 gap-y-4 mb-20">
             <span className={`text-lg font-light tracking-wide ${!isAnnual ? 'text-white' : 'text-white/50'}`}>
               Monthly Investment
             </span>
             <button
+              type="button"
+              role="switch"
+              aria-checked={isAnnual}
+              aria-label="Pay yearly"
               onClick={() => setIsAnnual(!isAnnual)}
               className={`relative inline-flex h-10 w-20 items-center rounded-full transition-all duration-500 focus:outline-none focus:ring-2 focus:ring-white/30 focus:ring-offset-2 focus:ring-offset-black ${
                 isAnnual ? 'bg-white' : 'bg-white/20 backdrop-blur-sm'
@@ -146,7 +156,7 @@ const Pricing = () => {
           {plans.map((plan, index) => (
             <div
               key={index}
-              className={`relative bg-gradient-to-b from-black to-gray-900 border rounded-3xl p-12 transition-all duration-700 hover:scale-105 hover:shadow-2xl hover:shadow-white/10 ${
+              className={`relative bg-gradient-to-b from-black to-gray-900 border rounded-3xl p-6 md:p-12 transition-all duration-700 hover:scale-105 hover:shadow-2xl hover:shadow-white/10 ${
                 plan.popular
                   ? 'border-white shadow-2xl shadow-white/20 bg-gradient-to-b from-gray-900 to-black'
                   : 'border-white/20 hover:border-white/40'
@@ -182,9 +192,9 @@ const Pricing = () => {
                 <div className="text-white/60 text-sm font-light tracking-[0.2em] uppercase mb-2">{plan.material}</div>
                 <p className="text-white/70 mb-10 font-light">{plan.description}</p>
                 
-                <div className="mb-8">
+                <div className="mb-8 flex flex-wrap items-baseline justify-center gap-x-3">
                   <span className="text-6xl font-thin text-white">{getPrice(plan)}</span>
-                  <span className="text-xl text-white/60 ml-3 font-light">{getPeriod()}</span>
+                  <span className="text-xl text-white/60 font-light">{getPeriod()}</span>
                 </div>
                 
                 {getSavings(plan) && (
@@ -229,15 +239,17 @@ const Pricing = () => {
               </ul>
 
               {/* Luxury CTA Button */}
-              <button
-                className={`w-full py-6 font-light text-lg rounded-2xl transition-all duration-500 transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-white/20 tracking-wide ${
+              <a
+                href="#enquiry"
+                onClick={() => onChoose(`${plan.name}, ${getPrice(plan)}${getPeriod()}`)}
+                className={`block text-center w-full py-6 font-light text-lg rounded-2xl transition-all duration-500 transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-white/20 tracking-wide ${
                   plan.popular
                     ? 'bg-white text-black hover:bg-white/90 shadow-2xl shadow-white/20'
                     : 'bg-transparent text-white border-2 border-white/30 hover:bg-white hover:text-black hover:border-white backdrop-blur-sm'
                 }`}
               >
                 {plan.cta}
-              </button>
+              </a>
 
               {/* Luxury Guarantee */}
               <div className="text-center mt-8">
@@ -249,23 +261,23 @@ const Pricing = () => {
 
         {/* Ultra-Premium Bottom Section */}
         <div className="text-center mt-24">
-          <div className="bg-gradient-to-r from-black via-gray-900 to-black border border-white/20 p-16 max-w-6xl mx-auto rounded-3xl backdrop-blur-sm">
+          <div className="bg-gradient-to-r from-black via-gray-900 to-black border border-white/20 p-6 md:p-16 max-w-6xl mx-auto rounded-3xl backdrop-blur-sm">
             <div className="w-1 h-12 bg-white mx-auto mb-8"></div>
             <h3 className="text-4xl font-thin mb-8 text-white tracking-wide">Bespoke Creations</h3>
             <p className="text-xl text-white/70 mb-12 max-w-4xl mx-auto font-light leading-relaxed">
               For connoisseurs seeking the ultimate in personalization, our master craftsmen 
               create one-of-a-kind solutions that transcend conventional luxury.
             </p>
-            <button className="bg-white text-black px-12 py-5 font-light text-lg rounded-2xl hover:bg-white/90 transition-all duration-500 transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-white/20 tracking-wide">
+            <a href="#enquiry" onClick={() => onChoose('Private consultation')} className="inline-block text-center bg-white text-black px-8 md:px-12 py-5 font-light text-lg rounded-2xl hover:bg-white/90 transition-all duration-500 transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-white/20 tracking-wide">
               Request Private Consultation
-            </button>
+            </a>
             <div className="text-white/50 text-sm font-light mt-6 tracking-wide">By appointment only</div>
           </div>
         </div>
 
         {/* Luxury Footer Elements */}
         <div className="text-center mt-20">
-          <div className="flex justify-center items-center space-x-8 text-white/40 text-sm font-light tracking-[0.2em]">
+          <div className="flex justify-center items-center space-x-3 md:space-x-8 text-white/40 text-xs md:text-sm font-light tracking-[0.1em] md:tracking-[0.2em]">
             <span>HANDCRAFTED</span>
             <div className="w-1 h-1 bg-white/40 rounded-full"></div>
             <span>EXCLUSIVE</span>
