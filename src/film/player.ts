@@ -122,7 +122,7 @@ export async function player(canvas: HTMLCanvasElement, box: Element, reel: Reel
   const sharp = new Map<string, { pic: ImageBitmap; water: ImageBitmap }>();
   const sharpen = async (name: string) => {
     if (sharp.has(name)) return;
-    const [pic, water] = await Promise.all([picture(`./view/${name}-${shape}.avif`), picture(`./view/${name}-${shape}-water.webp`)]);
+    const [pic, water] = await Promise.all([picture(`./view/${name}-${shape}.avif?v=${__PICTURES__}`), picture(`./view/${name}-${shape}-water.webp?v=${__PICTURES__}`)]);
     sharp.set(name, { pic, water });
   };
 

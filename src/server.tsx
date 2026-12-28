@@ -8,6 +8,7 @@ import { USDT, WALLET } from './pay/tron';
 
 // Used only while the site is built: turns the pages into finished HTML, so that it can be read without JavaScript.
 export { NAME, SITE, USDT, WALLET, pages };
+export const PICTURES = __PICTURES__;
 export const home = () => renderToString(<StrictMode><App /></StrictMode>);
 export const paper = (path: string) => renderToStaticMarkup(<Paper page={pages.find((p) => p.path === path)!} />);
 

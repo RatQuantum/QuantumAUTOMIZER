@@ -1,7 +1,7 @@
 // Runs after the build: writes every page as finished HTML and adds what search engines and share previews need.
 import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { facts, home, NAME, pages, paper, SITE, USDT, WALLET } from '../.server/server.js';
+import { facts, home, NAME, pages, paper, PICTURES, SITE, USDT, WALLET } from '../.server/server.js';
 
 // One wrong letter would send money to nowhere: stop the build unless both addresses carry a correct checksum.
 for (const address of [WALLET, USDT]) {
@@ -14,6 +14,8 @@ for (const address of [WALLET, USDT]) {
 const shell = readFileSync('dist/index.html', 'utf8');
 const css = shell.match(/<link rel="stylesheet"[^>]*>/)[0].replace(' crossorigin', '');
 const font = readdirSync('dist/assets').find((f) => f.startsWith('unbounded') && f.endsWith('.woff2'));
+// Cloudflare names every upload. With that address the preview picture works from the first day, even before the domain does.
+const here = process.env.CF_PAGES_URL || SITE;
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
 const head = ({ path, title, description, view, up }) => {
@@ -21,12 +23,12 @@ const head = ({ path, title, description, view, up }) => {
   return [
     `<link rel="canonical" href="${url}" />`,
     `<link rel="apple-touch-icon" href="${up}icon-180.png" />`,
-    `<link rel="preload" as="image" type="image/avif" href="${up}view/${view}-tall.avif" media="not all and (min-aspect-ratio: 6/5)" fetchpriority="high" />`,
-    `<link rel="preload" as="image" type="image/avif" href="${up}view/${view}-wide.avif" media="(min-aspect-ratio: 6/5)" fetchpriority="high" />`,
+    `<link rel="preload" as="image" type="image/avif" href="${up}view/${view}-tall.avif?v=${PICTURES}" media="not all and (min-aspect-ratio: 6/5)" fetchpriority="high" />`,
+    `<link rel="preload" as="image" type="image/avif" href="${up}view/${view}-wide.avif?v=${PICTURES}" media="(min-aspect-ratio: 6/5)" fetchpriority="high" />`,
     `<link rel="preload" as="font" type="font/woff2" href="${up}assets/${font}" crossorigin />`,
     `<meta property="og:type" content="website" /><meta property="og:site_name" content="${NAME}" />`,
     `<meta property="og:title" content="${escape(title)}" /><meta property="og:description" content="${escape(description)}" />`,
-    `<meta property="og:url" content="${url}" /><meta property="og:image" content="${SITE}/share.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />`,
+    `<meta property="og:url" content="${url}" /><meta property="og:image" content="${here}/share.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />`,
     `<meta property="og:image:alt" content="Mount Fuji at dawn behind a shrine gate of clear glass, with the words Made clear standing in the lake" /><meta name="twitter:card" content="summary_large_image" />`,
   ].join('\n    ');
 };
@@ -58,7 +60,7 @@ for (const p of pages) {
   writeFileSync(`dist/${p.path}/index.html`, page(p, '../', paper(p.path), head({ ...p, up: '../' })));
 }
 const lost = { title: `Page not found | ${NAME}`, description: 'This page does not exist.' };
-writeFileSync('dist/404.html', page(lost, '/', '<div class="page"><main><div class="cover"><picture class="view"><source media="(min-aspect-ratio: 6/5)" type="image/avif" srcset="/view/hello-wide.avif"><source media="(min-aspect-ratio: 6/5)" type="image/webp" srcset="/view/hello-wide.webp"><source type="image/avif" srcset="/view/hello-tall.avif"><img src="/view/hello-tall.webp" alt="" width="1080" height="2340"></picture><div class="open"><h1>Nothing but water here</h1><p>This page does not exist, or it has moved.</p><a class="solid" href="/">Back to the shore</a></div></div></main></div>', '<meta name="robots" content="noindex" />'));
+writeFileSync('dist/404.html', page(lost, '/', `<div class="page"><main><div class="cover"><picture class="view"><source media="(min-aspect-ratio: 6/5)" type="image/avif" srcset="/view/hello-wide.avif?v=${PICTURES}"><source media="(min-aspect-ratio: 6/5)" type="image/webp" srcset="/view/hello-wide.webp?v=${PICTURES}"><source type="image/avif" srcset="/view/hello-tall.avif?v=${PICTURES}"><img src="/view/hello-tall.webp?v=${PICTURES}" alt="" width="1080" height="2340"></picture><div class="open"><h1>Nothing but water here</h1><p>This page does not exist, or it has moved.</p><a class="solid" href="/">Back to the shore</a></div></div></main></div>`, '<meta name="robots" content="noindex" />'));
 
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...pages.map((p) => `${p.path}/`)].map((u) => `  <url><loc>${SITE}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);

@@ -163,8 +163,9 @@ soft=[light('AREA',(-1.5,-.5,12),(0,7,1),shape='RECTANGLE',size=9.*wx,size_y=1.6
 warm=light('AREA',(0,L2-.9,.10),(0,L2+.4,.4),shape='RECTANGLE',size=5.6 if WIDE else 2.2,size_y=.1,color=(1,.52,.20))
 k=bpy.data.cameras.new('c'); cam=bpy.data.objects.new('c',k); sc.collection.objects.link(cam); sc.camera=cam; cam.rotation_euler=(math.pi/2,0,0); k.sensor_fit='VERTICAL'; k.sensor_height=36; k.lens=LENS; k.shift_y=.075; k.clip_end=3000; k.dof.use_dof=True; k.dof.aperture_fstop=5.
 FOC=[(0,7.),(12,6.6),(30,9.),(50,20.),(Y[5][0],16.),(Y[6][0],6.6),(HOLD['agent'][0]-34,7.),(HOLD['agent'][0]-14,8.),(HOLD['agent'][0],6.6),(HOLD['agent'][1],6.6),(HOLD['hello'][0]-12,12.),(HOLD['hello'][0],16.)]
+NOW=None   # an hour, to draw another time of day than the story asks for
 def pose(f,paintit=False):
-    h=track(H,f); y,x,z=track(Y,f),track(X,f),track(Z,f); cam.location=(x,y,z); k.dof.focus_distance=track(FOC,f); rig.location=(x,y,0); tt=min(h,2.9999)
+    h=track(H,f) if NOW is None else NOW; y,x,z=track(Y,f),track(X,f),track(Z,f); cam.location=(x,y,z); k.dof.focus_distance=track(FOC,f); rig.location=(x,y,0); tt=min(h,2.9999)
     ws=tod(WLD,tt); [setattr(q,'color',(*c,1)) for q,c in zip(sorted(rp.color_ramp.elements,key=lambda q:q.position),ws)]
     sx,sz=[v*PS for v in track(SUN,h,False)]; mxx,mz=[v for v in track(MOON,h)]; day=max(0,min(1,(2.45-h)/.3)); ngt=max(0,min(1,(h-2.25)/.5)); la=tod(LMP,tt)
     sc3=la[3]; paintit and backdrop(tt,tod(SKY,tt),la,day,ngt)
@@ -195,6 +196,12 @@ json.dump(info,open(D+f'out/{NAME}.json','w'),separators=(',',':'))
 if 'bare' in A: [setattr(q,'hide_render',True) for o in slabs for q in (o,*o.children)]
 r.use_border='crop' in A
 if r.use_border: r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=[float(q) for q in A['crop'].split(',')]
+if 'strips' in A:   # the same view at eight times of day, one strip each: python film.py wide=1 pc=150 spp=48 th=.025 bp=28 strips=1 to=str-
+    HOURS=[0.,.3,.7,1.,1.6,2.,2.45,3.]; n=len(HOURS); r.use_border=True; SUN0,MOON0=SUN,MOON; [setattr(q,'hide_render',True) for o in slabs for q in (o,*o.children)]
+    for i,NOW in enumerate(HOURS):
+        SUN=[(0,(-40.6,7.4)),(3.,(-40.6,7.4))] if i==0 else SUN0; MOON=[(0,(54.,15.5)),(3.,(54.,15.5))] if i==n-1 else MOON0   # sun in the first strip, moon in the last
+        r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=max(0,i/n-.012),min(1,(i+1)/n+.012),0,1; pose(66,True); r.filepath=OUT+f'{i}.exr'; bpy.ops.render.render(write_still=True); grade(r.filepath,OUT+f'{i}.png',grain=0); os.remove(r.filepath); [bpy.data.images.remove(q) for q in list(bpy.data.images) if q.filepath.endswith('.exr')]; print('strip',i,flush=True)
+    sys.exit()
 todo=[int(q) for q in A['only'].split(',')] if 'only' in A else []
 if not todo:
     s=64

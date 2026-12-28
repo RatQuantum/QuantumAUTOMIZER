@@ -19,8 +19,8 @@ export interface Page {
 const Shot = ({ name, w, h, alt, says }: { name: string; w: number; h: number; alt: string; says?: string }) => (
   <figure>
     <picture>
-      <source type="image/avif" srcSet={`../view/${name}.avif`} />
-      <img src={`../view/${name}.webp`} width={w} height={h} alt={alt} loading="lazy" decoding="async" />
+      <source type="image/avif" srcSet={`../view/${name}.avif?v=${__PICTURES__}`} />
+      <img src={`../view/${name}.webp?v=${__PICTURES__}`} width={w} height={h} alt={alt} loading="lazy" decoding="async" />
     </picture>
     {says && <figcaption>{says}</figcaption>}
   </figure>
