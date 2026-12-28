@@ -26,18 +26,18 @@ export const pages: Page[] = [
     head: 'Websites for crypto projects',
     open: 'Someone who has never heard of your project should understand it, check it and know what to do next.',
     parts: [
-      ['What we build', <p>We write, design and build the site with you. It can be quiet, or it can move like our own front page, a lake you cross by scrolling. Visitors can connect a wallet and pay in crypto.</p>],
+      ['What we build', <p>We write, design and build the site with you. It can be quiet, or it can move like our own front page. Visitors can connect a wallet and pay in crypto.</p>],
       ['What a visitor looks for', (
         <ul>
-          <li>One sentence that says what the project does</li>
+          <li>What the project does, in one sentence</li>
           <li>Who is behind it</li>
-          <li>The contract address, with a link to a block explorer</li>
-          <li>Audits, if there are any, linked to the full report</li>
+          <li>The contract address, linked to a block explorer</li>
+          <li>Audits, linked to the full report</li>
           <li>The risks, in plain words</li>
           <li>One clear next step</li>
         </ul>
       )],
-      ['What we leave out', <p>Price predictions, countdowns that start again, counters nobody can check, and partners who never agreed to be named. They cost you the visitors who look twice.</p>],
+      ['What we leave out', <p>Price predictions, countdowns that start again, counters nobody can check and partners who never agreed to be named.</p>],
       ['What we need from you', <p>Your documents, your logo if you have one, your contract addresses and thirty minutes for a call.</p>],
     ],
   },
@@ -49,16 +49,16 @@ export const pages: Page[] = [
     head: 'An AI agent for your community',
     open: 'The same questions come in at three in the morning, and your team answers them again at nine.',
     parts: [
-      ['What it does', <p>The agent lives on your website. We give it your documents, and it answers from them. It takes enquiries and books calls, so that a person can carry on later.</p>],
+      ['What it does', <p>It lives on your website, reads your documents and answers from them. It takes enquiries and books calls, so that a person can carry on later.</p>],
       ['Where it stops', (
         <ul>
           <li>It never asks for a seed phrase or a private key</li>
           <li>It gives no advice on buying or selling</li>
-          <li>When the answer is not in your documents, it says so and passes the question to your team</li>
+          <li>If the answer is not in your documents, it says so and asks your team</li>
         </ul>
       )],
       ['When it is wrong', <p>AI can get things wrong. Read its answers in the first weeks and tell us what to correct.</p>],
-      ['What we need from you', <p>Your white paper or product documents, the questions you hear most often, and the name of the person who takes over when the agent stops.</p>],
+      ['What we need from you', <p>Your documents, the questions you hear most often and the person who takes over when the agent stops.</p>],
     ],
   },
   {
@@ -70,12 +70,12 @@ export const pages: Page[] = [
     open: 'What it costs, how you pay and what happens after that.',
     parts: [
       ['What does it cost?', <ul>{plans.map((p) => <li key={p.name}>{p.name}: ${money(p.month)} a month, or ${money(p.year)} a year</li>)}</ul>],
-      ['How do I pay?', <p>In USDT on the Tron network, also called TRC-20. Choose a plan and you see the amount and our wallet address. You can pay from a wallet such as TronLink or straight from an exchange.</p>],
-      ['Does a plan renew by itself?', <p>No. Nobody can take crypto out of your wallet without your approval. You pay for a month or a year, and you decide again when it ends.</p>],
-      ['Can a payment be taken back?', <p>Not by the network. Once it is confirmed it stays where it is, so talk to us before you pay if anything is unclear.</p>],
+      ['How do I pay?', <p>In USDT on the Tron network (TRC-20). Choose a plan and you see the amount and our wallet address. Pay from a wallet such as TronLink or from an exchange.</p>],
+      ['Does a plan renew by itself?', <p>No. You pay for a month or a year, and you decide again when it ends.</p>],
+      ['Can a payment be taken back?', <p>Not by the network. A confirmed payment stays where it is, so ask us first if anything is unclear.</p>],
       ['Can I pay in another way?', <p>Ask us. Write to <a href={emailLink()}>{EMAIL}</a> or on <a href={whatsappLink('Hello, can I pay in another way?')}>WhatsApp</a>.</p>],
-      ['Will you ask for my seed phrase?', <p>No. This website never asks for a seed phrase or a private key. Anyone who does so in our name is trying to rob you.</p>],
-      ['Is that a real place?', <p>Mount Fuji and the cherry blossoms are photographs. The glass gate, the letters, the panels and the water are 3D. We drew the whole day picture by picture, and your scrolling plays it.</p>],
+      ['Will you ask for my seed phrase?', <p>No, and we never need a private key. Anyone who asks for them in our name is trying to rob you.</p>],
+      ['Is that a real place?', <p>Mount Fuji and the cherry blossoms are photographs. The glass, the letters and the water are 3D. We drew the whole day picture by picture, and your scrolling plays it.</p>],
     ],
   },
   {
