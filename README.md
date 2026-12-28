@@ -9,7 +9,8 @@ A website that is one day at one lake. Scrolling plays a film from dawn to night
 | Words, plan names, prices | `src/content.ts` |
 | Wallet address for payments | `src/pay/tron.ts` (the build stops if the address has a typo) |
 | WhatsApp number and email | `src/contact.ts` |
-| Reading pages: crypto websites, AI agents, questions, privacy | `src/pages.tsx` |
+| Reading pages: crypto websites, AI agents, how we made it, questions, terms, privacy | `src/pages.tsx` |
+| What the assistant knows and says | `src/ask/answers.ts` |
 | Colours and sizes | `src/index.css` |
 | MADE CLEAR and DAY AND NIGHT | They are glass inside the pictures and need a new drawing: `film/README.md` |
 
@@ -31,6 +32,18 @@ npm run dev
 5. Save and deploy. Afterwards add your own address under **Custom domains**.
 
 Every later change on that branch goes online by itself.
+
+## Switch the assistant's AI on
+
+Without a key the assistant shows its eight questions with our own answers, and sends everything else to WhatsApp and email. With a key, visitors can also write their own questions, and Claude answers from `src/ask/answers.ts` and from nothing else.
+
+1. Make a key at platform.claude.com and set a monthly spending limit there first. Anyone can write to the assistant, so this limit is what protects you.
+2. In Cloudflare, open the project, then **Settings**, then **Variables and Secrets**.
+3. Add `ANTHROPIC_API_KEY` with your key and choose **Encrypt**. Type the key only there, never into this repository or a chat.
+4. Add `AGENT_MODEL` with the name of a current Claude model.
+5. Open **Deployments** and deploy once more. Now the assistant has a field to write in.
+
+The server part is `functions/api/ask.ts`. It answers only questions from this website, at most eight a minute from one connection. When the AI does not answer, the visitor is sent to a person.
 
 ## How it is made
 

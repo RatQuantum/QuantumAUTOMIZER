@@ -85,7 +85,7 @@ export default function Sheet({ plan, onClose }: { plan: Plan | null; onClose: (
               <div className="address"><code>{WALLET.slice(0, 17)}<wbr />{WALLET.slice(17)}</code><button type="button" onClick={copy}>{copied ? <Check size={18} /> : <Copy size={18} />}{copied ? 'Copied' : 'Copy'}</button></div>
               {wallet() && <button type="button" className="solid" onClick={send} disabled={busy}>{busy ? 'Waiting for your wallet' : 'Pay from your wallet'}</button>}
               <p role="alert" className="trouble">{trouble && troubles[trouble]}</p>
-              <p className="care">A crypto payment can’t be taken back. Send only USDT, only on Tron, and check that the address ends in <code>{WALLET.slice(-5)}</code>.</p>
+              <p className="care">The network cannot undo a payment. Send only USDT, only on Tron, and check that the address ends in <code>{WALLET.slice(-5)}</code>. <a href="./terms/" target="_blank">When you get money back</a></p>
             </>
           )}
 

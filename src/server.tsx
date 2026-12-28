@@ -22,6 +22,7 @@ export const facts = {
       serviceType: 'Crypto website design',
       provider: { '@id': `${SITE}/#us` },
       areaServed: 'Worldwide',
+      termsOfService: `${SITE}/terms/`,
       offers: plans.map((p) => ({ '@type': 'Offer', name: p.name, description: p.line, priceSpecification: { '@type': 'UnitPriceSpecification', price: p.month, priceCurrency: 'USD', unitText: 'MONTH' } })),
     },
   ],

@@ -1,5 +1,5 @@
 import { ChevronDown } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ComponentType } from 'react';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import View from './components/View';
@@ -12,6 +12,8 @@ const Lines = ({ of }: { of: string[] }) => <>{of.map((l) => <span className="ro
 export default function App() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [plan, setPlan] = useState<Plan | null>(null);
+  const [Ask, setAsk] = useState<ComponentType<{ onClose: () => void }> | null>(null);
+  const ask = () => import('./ask/Ask').then((m) => setAsk(() => m.default), () => location.assign(whatsappLink('Hello, I have a question: '))); // no connection to our server: a person answers
 
   // The page is complete without this. The film comes on top of it, and if anything goes wrong the still pictures stay.
   useEffect(() => {
@@ -44,6 +46,7 @@ export default function App() {
           <div className="words" data-at="website">
             <h2 className="big"><Lines of={website.title} /></h2>
             <p>{website.text}</p>
+            <a className="outline" href="./how-we-made-this-website/">{website.more}</a>
           </div>
         </section>
 
@@ -66,6 +69,7 @@ export default function App() {
           <View name="agent" alt="The lake at night under a full moon, with the words Day and night glowing in the water" />
           <div className="words" data-at="agent">
             <h2><span className="hidden-words">{agent.glass}. </span><Lines of={agent.text} /></h2>
+            <button type="button" className="outline" onClick={ask} aria-haspopup="dialog">{agent.ask}</button>
           </div>
         </section>
 
@@ -83,6 +87,7 @@ export default function App() {
         </section>
       </main>
       <Sheet plan={plan} onClose={() => setPlan(null)} />
+      {Ask && <Ask onClose={() => setAsk(null)} />}
     </>
   );
 }

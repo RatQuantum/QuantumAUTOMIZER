@@ -4,8 +4,8 @@ export const SITE = 'https://quantumautomize.com';
 
 // "glass" words stand in the water as real glass letters, inside the pictures. Changing them here does not redraw them.
 export const top = { glass: 'Made clear', text: ['Websites and AI agents', 'for crypto and Web3 projects'] };
-export const website = { title: ['Yours can', 'move like this'], text: 'We tell the story of your project in plain words and one long scroll.' };
-export const agent = { glass: 'Day and night', text: ['Your AI agent answers', 'your community'] };
+export const website = { title: ['Yours can', 'move like this'], text: 'We tell the story of your project in plain words and one long scroll.', more: 'How we made it' };
+export const agent = { glass: 'Day and night', text: ['Your AI agent answers', 'your community'], ask: 'Ask a question' };
 export const hello = { title: 'Say hello', text: 'Tell us what you are building.' };
 
 export interface Plan {
@@ -29,7 +29,7 @@ export const plans: Plan[] = [
     line: 'Gate, and a person at your side',
     month: 4999,
     year: 49990,
-    gets: ['Everything in Gate', 'One specialist who knows your project', 'We set everything up', 'A review every three months'],
+    gets: ['Everything in Gate', 'One specialist who knows your project', 'Everything set up for you', 'A review every three months'],
   },
   {
     name: 'Summit',

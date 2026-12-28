@@ -17,7 +17,7 @@ function lay(w: number, h: number, [x0, y0, x1, y1, x2, y2, x3, y3]: number[]) {
 /** Ties the scroll to the film, the words and the plans. Returns a function that puts everything back. */
 export async function journey(canvas: HTMLCanvasElement): Promise<() => void> {
   const root = document.documentElement, wide = matchMedia('(min-aspect-ratio: 6/5)');
-  const box = document.querySelector('#top .view img')!, slabs = [...document.querySelectorAll<HTMLElement>('.slab')];
+  const box = document.querySelector('#top .view img')!, slabs = [...document.querySelectorAll<HTMLElement>('.slab')], words = [...document.querySelectorAll<HTMLElement>('.words')];
   const lenis = new Lenis({ anchors: { duration: 2.6, easing: (x: number) => (x < 0.5 ? 2 * x * x : 1 - (2 - 2 * x) ** 2 / 2) } });
   const raf = (t: number) => lenis.raf(t * 1000);
   lenis.on('scroll', ScrollTrigger.update);
@@ -44,7 +44,7 @@ export async function journey(canvas: HTMLCanvasElement): Promise<() => void> {
         if (i) line!.to(show, { frame: from, duration: y - before }, before);
         if (i < reel.stops.length - 1) line!.to(show, { frame: to, duration: HOLD * H }, y);
       });
-      document.querySelectorAll<HTMLElement>('.words').forEach((el) => {
+      words.forEach((el) => {
         const i = reel.stops.findIndex(([name]) => name === el.dataset.at), y = places[i];
         if (i) line!.fromTo(el, { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.34 * H }, y - 0.36 * H);
         if (i < reel.stops.length - 1) line!.to(el, { opacity: 0, y: -44, duration: 0.3 * H }, y + HOLD * H * 0.8);
@@ -80,7 +80,7 @@ export async function journey(canvas: HTMLCanvasElement): Promise<() => void> {
       if (Math.abs(aim - frame) < 0.03) frame = aim;
       odd = !odd;
       if (film.calm() && odd && frame === aim) return; // at rest, thirty pictures a second are enough
-      if (film.draw(frame, frame === aim ? stop : -1, seconds, hour(frame))) { root.classList.add('playing'); plans(); }
+      if (film.draw(frame, frame === aim ? stop : -1, seconds, hour(frame))) { root.classList.add('playing'); plans(); words.forEach((el) => el.classList.toggle('here', Number(el.style.opacity || 1) > 0.6)); }
     };
     gsap.ticker.add(tick);
 
@@ -97,10 +97,10 @@ export async function journey(canvas: HTMLCanvasElement): Promise<() => void> {
       trail = [e.clientX, e.clientY];
       film.touch((e.clientX - c.left) / c.width, (e.clientY - c.top) / c.height, 0.4);
     };
-    // someone who moves with the keyboard: bring the plan they reached into view
+    // someone who moves with the keyboard: bring the plan or the button they reached into view
     const focus = (e: FocusEvent) => {
-      const n = slabs.findIndex((el) => el.contains(e.target as Node));
-      if (n >= 0 && Number(slabs[n].style.opacity) < 0.9) lenis.scrollTo(places[reel.stops.findIndex(([name]) => name === `plan${n}` || name === 'plans')], { duration: 1 });
+      const n = slabs.findIndex((el) => el.contains(e.target as Node)), box = n < 0 ? words.find((el) => el.contains(e.target as Node)) : slabs[n];
+      if (box && Number(box.style.opacity || 1) < 0.9) lenis.scrollTo(places[reel.stops.findIndex(([name]) => (n < 0 ? name === box.dataset.at : name === `plan${n}` || name === 'plans'))], { duration: 1 });
     };
     let width = innerWidth, wait = 0;
     const resize = () => { if (innerWidth !== width) { width = innerWidth; clearTimeout(wait); wait = window.setTimeout(build, 200); } };
@@ -108,7 +108,7 @@ export async function journey(canvas: HTMLCanvasElement): Promise<() => void> {
     leave = () => {
       removeEventListener('pointerdown', press); removeEventListener('pointermove', glide); removeEventListener('resize', resize); document.removeEventListener('focusin', focus);
       clearTimeout(wait); gsap.ticker.remove(tick); line?.scrollTrigger?.kill(); line?.revert(); film.close();
-      slabs.forEach((el) => el.removeAttribute('style'));
+      slabs.forEach((el) => el.removeAttribute('style')); words.forEach((el) => el.classList.remove('here'));
     };
   };
 
