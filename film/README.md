@@ -1,0 +1,21 @@
+# The film workshop
+
+Everything that draws the lake. You need this only to change the glass words, the gate or the light. The website itself does not use this folder.
+
+You need Python with `bpy` (Blender), `numpy` and `Pillow` (with AVIF). A normal computer needs about two hours for everything.
+
+```
+python film.py wide=0 pc=100 spp=14 th=.05                                                    # phone film, 220 pictures
+python film.py wide=1 pc=100 spp=14 th=.05                                                    # computer film, 176 pictures
+python film.py wide=0 pc=150 spp=72 th=.02 bp=28 only=0,68,100,130,160,211 mask=1 to=still-    # sharp pictures for phones
+python film.py wide=1 pc=150 spp=72 th=.02 bp=28 only=0,66,110,168 mask=1 to=still-            # sharp pictures for computers
+python film.py wide=0 pc=150 spp=72 th=.02 bp=28 only=100 bare=1 to=bare-                      # the evening without panels
+python film.py wide=1 pc=150 spp=72 th=.02 bp=28 only=110 bare=1 to=bare-
+python pack.py tall && python pack.py wide && python stills.py tall && python stills.py wide   # puts it all into the website
+```
+
+- The glass words: search `film.py` for `MADE CLEAR` and `DAY AND NIGHT`.
+- Try one picture first: `python film.py wide=0 pc=50 spp=20 only=0 to=try-` writes `out/try-tall/000.png`.
+- Finished pictures are kept in `out`, so a drawing that was stopped goes on where it was.
+
+The scripts here use Blender's Python tools and are shared under the GNU General Public License, version 3 or later. The pictures they draw belong to you. `title.ttf` is cut from Unbounded (Open Font License). The mountain and the blossoms are cut out of two photographs from Unsplash.

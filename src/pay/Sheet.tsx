@@ -12,7 +12,7 @@ const troubles: Record<Trouble, string> = {
   unknown: 'Your wallet did not confirm the payment. Look at its history before you try again.',
 };
 
-/** One plan on a sheet of paper: first what it holds, then how to pay. */
+/** One plan on a pane of glass: first what it holds, then how to pay. */
 export default function Sheet({ plan, onClose }: { plan: Plan | null; onClose: () => void }) {
   const box = useRef<HTMLDialogElement>(null);
   const [yearly, setYearly] = useState(false);
@@ -70,10 +70,11 @@ export default function Sheet({ plan, onClose }: { plan: Plan | null; onClose: (
                   </label>
                 ))}
               </fieldset>
+              <p>{plan.line}.</p>
               <p className="amount">${money(amount)}{yearly && <small>the price of ten months</small>}</p>
               <ul className="gets">{plan.gets.map((g) => <li key={g}><Check size={18} aria-hidden="true" />{g}</li>)}</ul>
-              <button type="button" className="ink" onClick={() => setPaying(true)}>Pay with USDT</button>
-              <a className="line" href={whatsappLink(`Hello, I have a question about the plan "${plan.name}".`)} target="_blank" rel="noopener">Ask a question first</a>
+              <button type="button" className="solid" onClick={() => setPaying(true)}>Pay {money(amount)} USDT</button>
+              <a className="outline" href={whatsappLink(`Hello, I have a question about the plan "${plan.name}".`)} target="_blank" rel="noopener">Ask a question first</a>
             </>
           )}
 
@@ -81,8 +82,8 @@ export default function Sheet({ plan, onClose }: { plan: Plan | null; onClose: (
             <>
               <p>Send exactly <b>{money(amount)} USDT</b> on the <b>Tron</b> network (TRC-20) to this address.</p>
               <Qr text={WALLET} />
-              <div className="address"><code>{WALLET}</code><button type="button" onClick={copy}>{copied ? <Check size={18} /> : <Copy size={18} />}{copied ? 'Copied' : 'Copy'}</button></div>
-              {wallet() && <button type="button" className="ink" onClick={send} disabled={busy}>{busy ? 'Waiting for your wallet' : 'Pay from your wallet'}</button>}
+              <div className="address"><code>{WALLET.slice(0, 17)}<wbr />{WALLET.slice(17)}</code><button type="button" onClick={copy}>{copied ? <Check size={18} /> : <Copy size={18} />}{copied ? 'Copied' : 'Copy'}</button></div>
+              {wallet() && <button type="button" className="solid" onClick={send} disabled={busy}>{busy ? 'Waiting for your wallet' : 'Pay from your wallet'}</button>}
               <p role="alert" className="trouble">{trouble && troubles[trouble]}</p>
               <p className="care">A crypto payment can’t be taken back. Send only USDT, only on Tron, and check that the address ends in <code>{WALLET.slice(-5)}</code>.</p>
             </>
@@ -93,8 +94,8 @@ export default function Sheet({ plan, onClose }: { plan: Plan | null; onClose: (
               {proof ? <p>Your payment is on its way through the network. <a href={proofLink(proof)} target="_blank" rel="noopener">See the transaction</a></p> : <h3>After you have paid</h3>}
               <p>{proof ? 'Tell us it was you, so we can start.' : 'Send us the link to your transaction, so we know it was you.'}</p>
               <div className="pair">
-                <a className="line" href={whatsappLink(message)} target="_blank" rel="noopener">WhatsApp</a>
-                <a className="line" href={emailLink(`Payment for ${plan.name}`, message)}>Email</a>
+                <a className="outline" href={whatsappLink(message)} target="_blank" rel="noopener">WhatsApp</a>
+                <a className="outline" href={emailLink(`Payment for ${plan.name}`, message)}>Email</a>
               </div>
             </div>
           )}

@@ -13,8 +13,7 @@ for (const address of [WALLET, USDT]) {
 
 const shell = readFileSync('dist/index.html', 'utf8');
 const css = shell.match(/<link rel="stylesheet"[^>]*>/)[0].replace(' crossorigin', '');
-const font = (part) => readdirSync('dist/assets').find((f) => f.startsWith(part) && f.endsWith('.woff2'));
-const fonts = [font('title'), font('text')];
+const font = readdirSync('dist/assets').find((f) => f.startsWith('unbounded') && f.endsWith('.woff2'));
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
 const head = ({ path, title, description, view, up }) => {
@@ -22,20 +21,20 @@ const head = ({ path, title, description, view, up }) => {
   return [
     `<link rel="canonical" href="${url}" />`,
     `<link rel="apple-touch-icon" href="${up}icon-180.png" />`,
-    `<link rel="preload" as="image" type="image/webp" href="${up}view/${view}-tall.webp" media="(max-aspect-ratio: 95/100)" fetchpriority="high" />`,
-    `<link rel="preload" as="image" type="image/webp" href="${up}view/${view}-wide.webp" media="(min-aspect-ratio: 95/100)" fetchpriority="high" />`,
-    ...fonts.map((f) => `<link rel="preload" as="font" type="font/woff2" href="${up}assets/${f}" crossorigin />`),
+    `<link rel="preload" as="image" type="image/avif" href="${up}view/${view}-tall.avif" media="not all and (min-aspect-ratio: 6/5)" fetchpriority="high" />`,
+    `<link rel="preload" as="image" type="image/avif" href="${up}view/${view}-wide.avif" media="(min-aspect-ratio: 6/5)" fetchpriority="high" />`,
+    `<link rel="preload" as="font" type="font/woff2" href="${up}assets/${font}" crossorigin />`,
     `<meta property="og:type" content="website" /><meta property="og:site_name" content="${NAME}" />`,
     `<meta property="og:title" content="${escape(title)}" /><meta property="og:description" content="${escape(description)}" />`,
     `<meta property="og:url" content="${url}" /><meta property="og:image" content="${SITE}/share.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="A red gate in a still lake below Mount Fuji, with the words Be the mountain in clear glass" /><meta name="twitter:card" content="summary_large_image" />`,
+    `<meta property="og:image:alt" content="Mount Fuji at dawn behind a shrine gate of clear glass, with the words Made clear standing in the lake" /><meta name="twitter:card" content="summary_large_image" />`,
   ].join('\n    ');
 };
 
 // the front page
 const title = shell.match(/<title>(.*?)<\/title>/)[1], description = shell.match(/name="description" content="(.*?)"/)[1];
 writeFileSync('dist/index.html', shell
-  .replace('<!--head-->', () => `${head({ path: '', title, description, view: 'lake', up: './' })}\n    <script type="application/ld+json">${JSON.stringify(facts).replace(/</g, '\\u003c')}</script>`)
+  .replace('<!--head-->', () => `${head({ path: '', title, description, view: 'top', up: './' })}\n    <script type="application/ld+json">${JSON.stringify(facts).replace(/</g, '\\u003c')}</script>`)
   .replace('<div id="root"></div>', () => `<div id="root">${home()}</div>`));
 
 // the quiet pages, without any JavaScript
@@ -46,7 +45,7 @@ const page = (p, up, body, extra) => `<!doctype html>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>${escape(p.title)}</title>
     <meta name="description" content="${escape(p.description)}" />
-    <meta name="theme-color" content="#2f3a78" />
+    <meta name="theme-color" content="#0b1534" />
     <link rel="icon" type="image/svg+xml" href="${up}favicon.svg" />
     ${extra}
     ${css.replace('./assets', `${up}assets`)}
@@ -59,7 +58,7 @@ for (const p of pages) {
   writeFileSync(`dist/${p.path}/index.html`, page(p, '../', paper(p.path), head({ ...p, up: '../' })));
 }
 const lost = { title: `Page not found | ${NAME}`, description: 'This page does not exist.' };
-writeFileSync('dist/404.html', page(lost, '/', '<div class="page"><main><article><h1>The path ends here</h1><p>This page does not exist, or it has moved.</p><a class="ink" href="/">Back to the beginning</a></article></main></div>', '<meta name="robots" content="noindex" />'));
+writeFileSync('dist/404.html', page(lost, '/', '<div class="page"><main><article><h1>Nothing but water here</h1><p>This page does not exist, or it has moved.</p><a class="solid" href="/">Back to the shore</a></article></main></div>', '<meta name="robots" content="noindex" />'));
 
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...pages.map((p) => `${p.path}/`)].map((u) => `  <url><loc>${SITE}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);

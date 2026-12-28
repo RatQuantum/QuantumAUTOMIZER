@@ -1,18 +1,19 @@
 import type { ReactNode } from 'react';
 import Footer from './components/Footer';
+import Mark from './components/Mark';
 import View from './components/View';
 import { EMAIL, emailLink, PHONE, phoneLink, whatsappLink } from './contact';
 import { money, NAME, plans } from './content';
 
 export interface Page { path: string; view: string; title: string; description: string; body: ReactNode }
 
-const Plans = () => <a className="ink" href="../#plans">See the plans</a>;
+const Plans = () => <a className="solid" href="../#plans">See the plans</a>;
 
 // Pages for people, and search engines, who want to read more. They need no JavaScript.
 export const pages: Page[] = [
   {
     path: 'crypto-website-design',
-    view: 'steps',
+    view: 'website',
     title: `Crypto Website Design for Web3 Projects | ${NAME}`,
     description: 'What a crypto website needs so that a stranger understands your project, and what we leave out.',
     body: (
@@ -20,7 +21,7 @@ export const pages: Page[] = [
         <h1>Websites for crypto projects</h1>
         <p>A crypto website has one job. Someone who has never heard of your project should understand it, check it and know what to do next.</p>
         <h2>What we build</h2>
-        <p>We write, design and build the site with you. It can be quiet, or it can move like our own front page, which is a landscape you walk through by scrolling. It can connect a visitor’s wallet and take payments in crypto.</p>
+        <p>We write, design and build the site with you. It can be quiet, or it can move like our own front page, which is a lake you cross by scrolling. It can connect a visitor’s wallet and take payments in crypto.</p>
         <h2>What a visitor looks for</h2>
         <ul>
           <li>One sentence that says what the project does</li>
@@ -40,7 +41,7 @@ export const pages: Page[] = [
   },
   {
     path: 'ai-agent-for-crypto',
-    view: 'shrine',
+    view: 'agent',
     title: `AI Agent for Crypto Projects and Communities | ${NAME}`,
     description: 'An AI agent for your website that has read your documents, answers questions at any hour and knows when to fetch a person.',
     body: (
@@ -64,14 +65,14 @@ export const pages: Page[] = [
   },
   {
     path: 'questions',
-    view: 'lake',
+    view: 'top',
     title: `Questions About Plans and Paying in USDT | ${NAME}`,
     description: 'How to pay in USDT on the Tron network, what happens after one month, and what we need from you.',
     body: (
       <>
         <h1>Questions</h1>
         <h2>What does it cost?</h2>
-        <ul>{plans.map((p) => <li key={p.name}>{p.name}: ${money(p.month)} a month, or ${money(p.year)} a year</li>)}</ul>
+        <ul>{plans.map((p) => <li key={p.name}>{p.name}: ${money(p.month)} a month, or ${money(p.year)} a year. {p.line}.</li>)}</ul>
         <h2>How do I pay?</h2>
         <p>In USDT on the Tron network, also called TRC-20. Choose a plan and you see the amount and our wallet address. You can pay from a wallet such as TronLink or straight from an exchange.</p>
         <h2>Does a plan renew by itself?</h2>
@@ -82,15 +83,15 @@ export const pages: Page[] = [
         <p>Ask us. Write to <a href={emailLink()}>{EMAIL}</a> or on <a href={whatsappLink('Hello, can I pay in another way?')}>WhatsApp</a>.</p>
         <h2>Will you ask for my seed phrase?</h2>
         <p>No. This website never asks for a seed phrase or a private key. Anyone who does so in our name is trying to rob you.</p>
-        <h2>Is that a real landscape?</h2>
-        <p>It is a 3D scene we made for this site: the gates, the trees, the samurai and the mountain. Your browser draws the clouds, the water and the glass letters while you look at them, with the open-source library three.js.</p>
+        <h2>Is that a real place?</h2>
+        <p>Mount Fuji and the cherry blossoms are photographs. The glass gate, the letters, the panels and the water are 3D. We drew the whole day frame by frame, and your scrolling plays it.</p>
         <Plans />
       </>
     ),
   },
   {
     path: 'privacy',
-    view: 'summit',
+    view: 'evening',
     title: `Privacy | ${NAME}`,
     description: 'What this website does and does not do with your information.',
     body: (
@@ -115,9 +116,9 @@ export const pages: Page[] = [
 /** The frame around such a page. */
 export const Paper = ({ page }: { page: Page }) => (
   <div className="page">
-    <header className={`band ${page.view}`}>
+    <header className="band">
       <View name={page.view} first up="../" />
-      <div className="top"><a className="brand" href="../"><img src="../favicon.svg" alt="" width={34} height={34} />{NAME}</a></div>
+      <div className="bar"><Mark href="../" /><a className="pill" href="../#plans">See plans</a></div>
     </header>
     <main><article>{page.body}</article></main>
     <Footer up="../" />

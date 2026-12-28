@@ -1,5 +1,5 @@
 // Payments go straight to this wallet on the Tron network. Nobody holds the money in between.
-export const WALLET = '';
+export const WALLET = 'TGkKXXfcTMHNefdGMwnNwGmArANynuw3Pg';
 // The official USDT contract on Tron. It has six decimals.
 export const USDT = 'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t';
 const MAINNET = '0x2b6653dc';

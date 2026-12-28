@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 .env
 .server
+
+film/out
+film/__pycache__

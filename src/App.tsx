@@ -1,72 +1,82 @@
-import { ArrowRight } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import Footer from './components/Footer';
 import Header from './components/Header';
-import Title from './components/Title';
 import View from './components/View';
 import { emailLink, whatsappLink } from './contact';
-import { hello, money, places, plans, summit, type Plan } from './content';
+import { agent, hello, money, plans, top, website, type Plan } from './content';
 import Sheet from './pay/Sheet';
+
+const Lines = ({ of }: { of: string[] }) => <>{of.map((l) => <span className="row" key={l}>{l} </span>)}</>;
 
 export default function App() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [plan, setPlan] = useState<Plan | null>(null);
 
-  // The page is complete without this. The living landscape comes once the browser has nothing more urgent to do.
+  // The page is complete without this. The film comes on top of it, and if anything goes wrong the still pictures stay.
   useEffect(() => {
     const root = document.documentElement;
-    if (!root.classList.contains('walk')) return;
+    if (!root.classList.contains('film')) return;
     let stop = () => {}, gone = false;
-    const wake = () => import('./journey').then((m) => (gone ? undefined : m.journey(canvas.current!))).then((s) => { if (s) { if (gone) s(); else stop = s; } }).catch(() => root.classList.remove('walk', 'live'));
-    const timer = window.setTimeout(wake, 250);
-    return () => { gone = true; clearTimeout(timer); stop(); };
+    import('./film/journey')
+      .then((m) => (gone ? undefined : m.journey(canvas.current!)))
+      .then((s) => { if (s) { if (gone) s(); else stop = s; } })
+      .catch(() => root.classList.remove('film'));
+    return () => { gone = true; stop(); };
   }, []);
 
   return (
     <>
       <a className="skip" href="#plans">Go to the plans</a>
-      <canvas ref={canvas} className="world" aria-hidden="true" />
+      <canvas ref={canvas} className="lake" aria-hidden="true" />
       <Header />
       <main>
-        {places.map((p, i) => (
-          <section key={p.id} id={p.id} className={`place ${p.view}`} data-place={i}>
-            <div className="stage">
-              <View name={p.view} first={i === 0} />
-              <Title as={i ? 'h2' : 'h1'} lines={p.title} />
-              <div className="words">
-                <p>{p.text}</p>
-                {p.hint && <p className="hint">{p.hint}</p>}
-              </div>
-            </div>
-          </section>
-        ))}
+        <section id="top" className="scene">
+          <View name="top" first alt="Mount Fuji at dawn behind a shrine gate of clear glass, with the words Made clear standing in the lake" />
+          <div className="words" data-at="top">
+            <h1><span className="hidden-words">{top.glass}. </span><Lines of={top.text} /></h1>
+            <ChevronDown className="more" size={22} aria-hidden="true" />
+          </div>
+        </section>
 
-        <section id="plans" className="summit" data-place={places.length}>
-          <View name="summit" />
-          <div className="look"><Title lines={summit.title} /></div>
-          <ul className="strips">
+        <section id="website" className="scene">
+          <View name="website" />
+          <div className="words" data-at="website">
+            <h2 className="big"><Lines of={website.title} /></h2>
+            <p>{website.text}</p>
+          </div>
+        </section>
+
+        <section id="plans" className="scene">
+          <View name="evening" />
+          <h2 className="hidden-words">Plans and prices</h2>
+          <ul className="slabs">
             {plans.map((p) => (
-              <li key={p.name}>
-                <button type="button" onClick={() => setPlan(p)} aria-haspopup="dialog">
-                  <span className="name">{p.name}</span>
-                  <span className="price">${money(p.month)} <small>a month</small></span>
-                  <ArrowRight size={22} aria-hidden="true" />
-                </button>
+              <li key={p.name} className="slab">
+                <h3>{p.name}</h3>
+                <p className="line">{p.line}</p>
+                <p className="price">${money(p.month)} <small>a month</small></p>
+                <button type="button" className="solid" onClick={() => setPlan(p)} aria-haspopup="dialog" aria-label={`Pay in USDT: ${p.name}`}>Pay in USDT</button>
               </li>
             ))}
           </ul>
-          <p className="note">{summit.note}</p>
-          <div id="hello" className="hello">
-            <Title lines={hello.title} />
-            <div className="words">
-              <p>{hello.text}</p>
-              <p className="ways">
-                <a href={whatsappLink('Hello, I am building ')} target="_blank" rel="noopener">WhatsApp</a>
-                <a href={emailLink('What we are building')}>Email</a>
-              </p>
-            </div>
-            <Footer />
+        </section>
+
+        <section id="agent" className="scene">
+          <View name="agent" alt="The lake at night under a full moon, with the words Day and night glowing in the water" />
+          <div className="words" data-at="agent">
+            <h2><span className="hidden-words">{agent.glass}. </span><Lines of={agent.text} /></h2>
           </div>
+        </section>
+
+        <section id="hello" className="hello">
+          <h2 className="big">{hello.title}</h2>
+          <p>{hello.text}</p>
+          <p className="ways">
+            <a className="solid" href={whatsappLink('Hello, I am building ')} target="_blank" rel="noopener">WhatsApp</a>
+            <a className="outline" href={emailLink('What we are building')}>Email</a>
+          </p>
+          <Footer />
         </section>
       </main>
       <Sheet plan={plan} onClose={() => setPlan(null)} />

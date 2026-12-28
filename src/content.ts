@@ -2,45 +2,15 @@
 export const NAME = 'QuantumAutomize';
 export const SITE = 'https://quantumautomize.com';
 
-export interface PlaceText {
-  id: string;
-  view: 'lake' | 'steps' | 'shrine' | 'summit';
-  title: string[]; // one entry per line on a phone
-  text: string;
-  hint?: string;
-}
-
-export const places: PlaceText[] = [
-  {
-    id: 'top',
-    view: 'lake',
-    title: ['Be the', 'mountain'],
-    text: 'Crypto is loud. We build websites and AI agents for Web3 projects that plan to stay.',
-    hint: 'Scroll to walk. Touch the water.',
-  },
-  {
-    id: 'website',
-    view: 'steps',
-    title: ['Show', 'the way'],
-    text: 'A website that explains your project in plain words. It can move like this one.',
-  },
-  {
-    id: 'agent',
-    view: 'shrine',
-    title: ['The light', 'stays on'],
-    text: 'An AI agent that has read your documents and answers your community, day and night.',
-  },
-];
-
-export const summit = {
-  title: ['Choose', 'your path'],
-  note: 'Pay in USDT, straight to our wallet. Or talk to us first.',
-};
-
-export const hello = { title: ['Say hello'], text: 'Tell us what you are building.' };
+// "glass" words stand in the water as real glass letters, inside the pictures. Changing them here does not redraw them.
+export const top = { glass: 'Made clear', text: ['Websites and AI agents', 'for crypto and Web3 projects'] };
+export const website = { title: ['Yours can', 'move like this'], text: 'We tell the story of your project in plain words and one long scroll.' };
+export const agent = { glass: 'Day and night', text: ['Your AI agent answers', 'your community'] };
+export const hello = { title: 'Say hello', text: 'Tell us what you are building.' };
 
 export interface Plan {
   name: string;
+  line: string;
   month: number; // in US dollars, the same number in USDT
   year: number;
   gets: string[];
@@ -48,22 +18,25 @@ export interface Plan {
 
 export const plans: Plan[] = [
   {
-    name: 'Website and AI agent',
+    name: 'Gate',
+    line: 'A site like this one, with an AI agent at the door',
     month: 2499,
     year: 24990,
-    gets: ['Your own website', 'An AI agent trained on your documents', 'Enquiries and bookings', 'Hosting and security', '30 days of priority support'],
+    gets: ['A site that moves and explains', 'An AI agent that has read your documents', 'Enquiries and bookings', 'Hosting and security', '30 days of priority support'],
   },
   {
-    name: 'With your own specialist',
+    name: 'Guide',
+    line: 'Everything in Gate, and one person who walks with you',
     month: 4999,
     year: 49990,
-    gets: ['Everything in the first plan', 'One specialist who works with you', 'We set everything up', 'A review every three months'],
+    gets: ['Everything in Gate', 'One specialist who knows your project', 'We set everything up', 'A review every three months'],
   },
   {
-    name: 'Custom AI',
+    name: 'Summit',
+    line: 'Everything in Guide, and AI tools made only for you',
     month: 9999,
     year: 99990,
-    gets: ['Everything in the second plan', 'AI tools built only for your project', 'New ideas, planned and tested together'],
+    gets: ['Everything in Guide', 'AI tools built only for your project', 'New ideas, planned and tested together'],
   },
 ];
 
