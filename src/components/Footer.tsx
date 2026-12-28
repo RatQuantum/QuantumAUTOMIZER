@@ -1,20 +1,15 @@
-import { EMAIL, PHONE, emailLink, phoneLink, whatsappLink } from '../contact';
-import { Logo } from './Header';
+import { NAME } from '../content';
 
-const Footer = () => (
-  <footer className="footer">
-    <div>
-      <a className="logo" href="#top"><Logo />QuantumAutomize</a>
-      <p>Websites with an AI assistant inside, live in 72 hours.</p>
-    </div>
-    <nav aria-label="Contact and legal">
-      <a href={whatsappLink('Hi QuantumAutomize, I have a question: ')} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-      <a href={phoneLink}>{PHONE}</a>
-      <a href={emailLink()}>{EMAIL}</a>
-      <a href="privacy.html">Privacy and cookies</a>
-    </nav>
-    <p className="small">© {new Date().getFullYear()} QuantumAutomize</p>
-  </footer>
-);
-
-export default Footer;
+export default function Footer({ up = './' }: { up?: string }) {
+  return (
+    <footer className="foot">
+      <nav aria-label="More">
+        <a href={`${up}crypto-website-design/`}>Crypto website design</a>
+        <a href={`${up}ai-agent-for-crypto/`}>AI agents for crypto</a>
+        <a href={`${up}questions/`}>Questions</a>
+        <a href={`${up}privacy/`}>Privacy</a>
+      </nav>
+      <p>© 2026 {NAME}</p>
+    </footer>
+  );
+}
