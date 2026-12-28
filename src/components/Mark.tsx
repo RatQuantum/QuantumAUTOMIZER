@@ -4,9 +4,9 @@ import { NAME } from '../content';
 export default function Mark({ href }: { href: string }) {
   const [first, second] = NAME.split(/(?=Automize)/);
   return (
-    <a className="mark" href={href} aria-label={NAME}>
+    <a className="mark" href={href}>
       <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M2.5 6.2Q14 9.6 25.5 6.2M5 13h18M8.6 9v16M19.4 9v16" /></svg>
-      <span aria-hidden="true">{first}<br />{second}</span>
+      <span>{first}<wbr /><span className="row">{second}</span></span>
     </a>
   );
 }

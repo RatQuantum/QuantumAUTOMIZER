@@ -42,7 +42,7 @@ export async function journey(canvas: HTMLCanvasElement): Promise<() => void> {
       reel.stops.forEach(([, from, to], i) => {
         const y = places[i], before = i ? places[i - 1] + HOLD * H : 0;
         if (i) line!.to(show, { frame: from, duration: y - before }, before);
-        line!.to(show, { frame: to, duration: HOLD * H }, y);
+        if (i < reel.stops.length - 1) line!.to(show, { frame: to, duration: HOLD * H }, y);
       });
       document.querySelectorAll<HTMLElement>('.words').forEach((el) => {
         const i = reel.stops.findIndex(([name]) => name === el.dataset.at), y = places[i];
@@ -70,7 +70,8 @@ export async function journey(canvas: HTMLCanvasElement): Promise<() => void> {
         if (on > 0) el.style.transform = lay(el.offsetWidth, el.offsetHeight, p.slice(0, 8).map((c, j) => (c + (q[j] - c) * k) * (j % 2 ? r.height : r.width) + (j % 2 ? r.top : r.left)));
       });
     };
-    const hour = (f: number) => { const m = reel.stops, n = m.findIndex(([, , to]) => to >= f); return ((n < 0 ? m.length - 1 : n) / (m.length - 1)) * 3; };
+    const night = reel.stops.findIndex(([name]) => name === 'agent'); // the last two stops are both in the night
+    const hour = (f: number) => { const n = reel.stops.findIndex(([, , to]) => to >= f); return ((n < 0 ? night : Math.min(n, night)) / night) * 3; };
     const tick = (seconds: number) => {
       if (show.frame !== was) { was = show.frame; moved = seconds; }
       const still = seconds - moved > 0.16, stop = still ? reel.stops.findIndex(([, from, to]) => show.frame >= from - 0.5 && show.frame <= to + 0.5) : -1;
@@ -79,13 +80,12 @@ export async function journey(canvas: HTMLCanvasElement): Promise<() => void> {
       if (Math.abs(aim - frame) < 0.03) frame = aim;
       odd = !odd;
       if (film.calm() && odd && frame === aim) return; // at rest, thirty pictures a second are enough
-      if (document.getElementById('hello')!.getBoundingClientRect().top < -40) return; // the film is covered
       if (film.draw(frame, frame === aim ? stop : -1, seconds, hour(frame))) { root.classList.add('playing'); plans(); }
     };
     gsap.ticker.add(tick);
 
     const press = (e: PointerEvent) => {
-      if ((e.target as Element).closest('a, button, dialog, .hello')) return;
+      if ((e.target as Element).closest('a, button, dialog')) return;
       const c = canvas.getBoundingClientRect();
       film.touch((e.clientX - c.left) / c.width, (e.clientY - c.top) / c.height);
     };

@@ -69,14 +69,17 @@ export default function App() {
           </div>
         </section>
 
-        <section id="hello" className="hello">
-          <h2 className="big">{hello.title}</h2>
-          <p>{hello.text}</p>
-          <p className="ways">
-            <a className="solid" href={whatsappLink('Hello, I am building ')} target="_blank" rel="noopener">WhatsApp</a>
-            <a className="outline" href={emailLink('What we are building')}>Email</a>
-          </p>
-          <Footer />
+        <section id="hello" className="scene">
+          <View name="hello" />
+          <div className="hello">
+            <h2 className="big">{hello.title}</h2>
+            <p>{hello.text}</p>
+            <p className="ways">
+              <a className="solid" href={whatsappLink('Hello, I am building ')} target="_blank" rel="noopener">WhatsApp</a>
+              <a className="outline" href={emailLink('What we are building')}>Email</a>
+            </p>
+            <Footer />
+          </div>
         </section>
       </main>
       <Sheet plan={plan} onClose={() => setPlan(null)} />

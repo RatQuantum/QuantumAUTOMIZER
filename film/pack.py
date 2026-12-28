@@ -2,8 +2,8 @@
 import sys, os, io, json, hashlib; from concurrent.futures import ThreadPoolExecutor; from PIL import Image; import numpy as np
 D=os.path.dirname(os.path.abspath(__file__))+'/'+'out/'; R=D+'../../'; name=sys.argv[1]; SRC=os.environ.get('SRC',name); Q=int(sys.argv[2]) if len(sys.argv)>2 else 52; WIDE=name=='wide'
 I=json.load(open(D+name+'.json')); N=I['frames']; H=I['hold']
-STOPS=[('top',0),('website',66),('plans',110),('agent',168)] if WIDE else [('top',0),('website',68),('plan0',100),('plan1',130),('plan2',160),('agent',211)]
-KEY=dict(top='top',website='what',plans='plans',agent='agent',plan0='plan0',plan1='plan1',plan2='plan2')
+STOPS=[('top',0),('website',66),('plans',110),('agent',168),('hello',217)] if WIDE else [('top',0),('website',68),('plan0',100),('plan1',130),('plan2',160),('agent',211),('hello',262)]
+KEY=dict(top='top',website='what',plans='plans',agent='agent',hello='hello',plan0='plan0',plan1='plan1',plan2='plan2')
 UP=[(78,100),(74,96),(82,104)] if WIDE else [(74,95),(79,97),(108,127)]
 ss=lambda a,b,x:(lambda k:k*k*(3-2*k))(min(1,max(0,(x-a)/(b-a))))
 plans=[{} for _ in range(3)]

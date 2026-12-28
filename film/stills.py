@@ -1,7 +1,7 @@
 # sharp pictures of the stops -> website pictures (AVIF + WebP) and the map of open water. python stills.py tall|wide [draft]
 import sys, os, numpy as np; from PIL import Image, ImageFilter
 D=os.path.dirname(os.path.abspath(__file__))+'/'+'out/'; V=D+'../../public/view/'; name=sys.argv[1]; SRC=os.environ.get('SRC',name); draft='draft' in sys.argv; WIDE=name=='wide'
-STOPS=dict(top=0,website=66,plans=110,agent=168) if WIDE else dict(top=0,website=68,plan0=100,plan1=130,plan2=160,agent=211)
+STOPS=dict(top=0,website=66,plans=110,agent=168,hello=217) if WIDE else dict(top=0,website=68,plan0=100,plan1=130,plan2=160,agent=211,hello=262)
 size=(1920,1080) if WIDE else (1080,2340); rng=np.random.default_rng(2); tot=0
 def near(f): h=[int(x[:3]) for x in os.listdir(D+SRC) if x.endswith('.png')]; return min(h,key=lambda x:abs(x-f))
 for k,f in list(STOPS.items())+([] if draft else [('evening',-1)]):

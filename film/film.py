@@ -48,13 +48,13 @@ def lamp(n,col,k):
     return mat(n,f)
 # ---- the story, in frames: camera y, x, z; hour of the day (0 dawn, 1 noon, 2 sunset, 3 night)
 if WIDE:
-    N=176; YS=[17.4,17.4,17.4]; XS=[-2.12,0.,2.12]; ROT=[.20,0.,-.20]; L2,G2,GY,GS=39.,49.,-2.5,1.2; Y=[(0,-15.9),(12,-15.1),(33,-8.8),(50,-1.),(62,3.2),(70,4.),(104,11.05),(116,11.4),(160,31.5),(175,32.)]; X=[(0,0.),(175,0.)]
-    H=[(0,0.),(12,.06),(33,.45),(50,1.),(70,1.2),(104,2.),(116,2.12),(140,2.7),(160,3.),(175,3.)]; UP=[(78,100),(74,96),(82,104)]; ON=(146,162); UP2=(118,146); HOLD=dict(top=(0,12),what=(62,70),plans=(104,116),agent=(160,175))
+    N=222; YS=[17.4,17.4,17.4]; XS=[-2.12,0.,2.12]; ROT=[.20,0.,-.20]; L2,G2,GY,GS=39.,49.,-2.5,1.2; Y=[(0,-15.9),(12,-15.1),(33,-8.8),(50,-1.),(62,3.2),(70,4.),(104,11.05),(116,11.4),(160,31.5),(175,32.),(213,53.5),(221,54.2)]; X=[(0,0.),(221,0.)]
+    H=[(0,0.),(12,.06),(33,.45),(50,1.),(70,1.2),(104,2.),(116,2.12),(140,2.7),(160,3.),(221,3.)]; UP=[(78,100),(74,96),(82,104)]; ON=(146,162); UP2=(118,146); HOLD=dict(top=(0,12),what=(62,70),plans=(104,116),agent=(160,175),hello=(213,221))
 else:
-    N=220; YS=[14.,18.7,23.4]; XS=[-.9,1.27,-.9]; ROT=[.15,-.15,.15]; L2,G2,GY,GS=37.4,46.4,0.,.94; Y=[(0,-15.1),(12,-14.75),(36,-8.8),(54,-1.),(64,3.),(72,3.8),(96,7.55),(104,7.9),(126,12.25),(134,12.6),(156,16.95),(164,17.3),(203,31.),(219,31.6)]
-    X=[(0,0.),(72,0.),(96,-.66),(104,-.66),(126,1.03),(134,1.03),(156,-.66),(164,-.66),(196,0.),(219,0.)]; H=[(0,0.),(12,.06),(36,.45),(54,1.),(72,1.2),(96,2.),(104,2.06),(126,2.2),(134,2.28),(156,2.5),(164,2.58),(203,3.),(219,3.)]
-    UP=[(74,95),(79,97),(108,127)]; ON=(186,204); UP2=(160,190); HOLD=dict(top=(0,12),what=(64,72),plan0=(96,104),plan1=(126,134),plan2=(156,164),agent=(203,219))
-Z=[(0,1.5),(16,1.52),(Y[2][0],1.98),(Y[3][0],1.7),(Y[4][0],1.5),(N,1.5)]
+    N=268; YS=[14.,18.7,23.4]; XS=[-.9,1.27,-.9]; ROT=[.15,-.15,.15]; L2,G2,GY,GS=37.4,46.4,0.,.94; Y=[(0,-15.1),(12,-14.75),(36,-8.8),(54,-1.),(64,3.),(72,3.8),(96,7.55),(104,7.9),(126,12.25),(134,12.6),(156,16.95),(164,17.3),(203,31.),(219,31.6),(258,50.5),(267,51.2)]
+    X=[(0,0.),(72,0.),(96,-.66),(104,-.66),(126,1.03),(134,1.03),(156,-.66),(164,-.66),(196,0.),(267,0.)]; H=[(0,0.),(12,.06),(36,.45),(54,1.),(72,1.2),(96,2.),(104,2.06),(126,2.2),(134,2.28),(156,2.5),(164,2.58),(203,3.),(267,3.)]
+    UP=[(74,95),(79,97),(108,127)]; ON=(186,204); UP2=(160,190); HOLD=dict(top=(0,12),what=(64,72),plan0=(96,104),plan1=(126,134),plan2=(156,164),agent=(203,219),hello=(258,267))
+Z=[(0,1.5),(16,1.52),(Y[2][0],1.98),(Y[3][0],1.7),(Y[4][0],1.5),(HOLD['agent'][1],1.5),(190 if WIDE else 233,1.98),(HOLD['hello'][0]-8,1.62),(HOLD['hello'][0],1.5),(N,1.5)]
 SKY=[[(1,.91,.82),(1,.86,.77),(.99,.80,.82),(.74,.75,.90),(.37,.56,.85),(.16,.36,.70)],[(.90,.95,.98),(.79,.89,.97),(.62,.80,.95),(.43,.68,.92),(.24,.52,.86),(.12,.36,.74)],[(1,.82,.60),(.99,.73,.53),(.90,.60,.56),(.62,.50,.62),(.30,.33,.56),(.13,.19,.40)],[(.17,.25,.39),(.125,.20,.35),(.070,.125,.27),(.045,.088,.21),(.030,.060,.165),(.012,.022,.075)]]
 WLD=[[(.95,.62,.50),(.82,.62,.68),(.28,.42,.70),(.05,.15,.38)],[(.80,.88,.97),(.55,.72,.93),(.22,.45,.80),(.06,.20,.52)],[(1.,.56,.34),(.80,.44,.44),(.26,.24,.44),(.04,.06,.18)],[(.050,.085,.18),(.035,.060,.14),(.014,.025,.075),(.006,.010,.035)]]
 LMP=[[3.,1500.,420.,(1,.80,.52),(.86,.94,1),1.05,1.],[4.,1500.,420.,(1,.96,.90),(1,1,1),1.05,1.],[3.4,900.,300.,(1,.66,.32),(1,.80,.74),.50,.6],[.35,190.,60.,(.86,.92,1),(.62,.76,1),.15,0.]]
@@ -150,8 +150,10 @@ for i,(f0,f1) in enumerate(stops):
     f=-1 if i%2 else 1; b=1.45 if WIDE else 1.; top=lambda d:.575*2*TV*d
     for m,w,h,x,d,t in ((BR,2.2,2.88,.36,4.7,-.1),(BL,1.9,2.66,-.92,5.3,.1)):
         xx=x if not WIDE else math.copysign(TH*d-w*b*.36,x); o=board('b',w*b,h*b,m,(0,0,0),t*f); o.scale=(f,1,1); twigs.append((o,f0,f1,f*xx,d,top(d)-h*b-.02,math.copysign(1,f*x)*(w*b*1.15),t*f))
-fire=[]; FF=lamp('fly',(1,.70,.26),11.)
-for _ in range(64): d=U(2.6,17); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=U(.006,.0115)); o=bpy.context.object; o.data.materials.append(FF); fire.append((o,U(-1.1,1.1)*TH*d,Y[-2][1]+d,abs(random.gauss(0,.9))+.14,U(0,6.3)))
+HOLD_Y=Y[-2][1]; fire=[]; FF=lamp('fly',(1,.70,.26),11.)
+for _ in range(64): d=U(2.6,17); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=U(.006,.0115)); o=bpy.context.object; o.data.materials.append(FF); fire.append((o,U(-1.1,1.1)*TH*d,(31.5 if WIDE else 31.)+d,abs(random.gauss(0,.9))+.14,U(0,6.3)))
+RR=random.Random(9)
+for _ in range(46): d=RR.uniform(3.,15); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=RR.uniform(.006,.0115)); o=bpy.context.object; o.data.materials.append(FF); fire.append((o,RR.uniform(-1.1,1.1)*TH*d,HOLD_Y+d,abs(RR.gauss(0,.8))+.12,RR.uniform(0,6.3)))
 # ---- light
 wd=bpy.data.worlds.new('w'); sc.world=wd; wd.use_nodes=True; t=wd.node_tree; t.nodes.clear(); NN=lambda k:t.nodes.new('ShaderNode'+k); L=t.links.new; co,sp,rp,bg,out,bk,mx=NN('TexCoord'),NN('SeparateXYZ'),NN('ValToRGB'),NN('Background'),NN('OutputWorld'),NN('MapRange'),NN('MixRGB'); L(co.outputs['Generated'],sp.inputs[0]); L(sp.outputs['Z'],rp.inputs[0]); e=rp.color_ramp.elements; e[0].position=0; e[1].position=.75; e.new(.16); e.new(.38); bk.inputs[1].default_value=-.6; bk.inputs[2].default_value=.35; bk.inputs[3].default_value=.10; bk.inputs[4].default_value=1.; L(sp.outputs['Y'],bk.inputs[0]); mx.blend_type='MULTIPLY'; mx.inputs[0].default_value=1.; L(rp.outputs[0],mx.inputs[1]); L(bk.outputs[0],mx.inputs[2]); L(mx.outputs[0],bg.inputs[0]); L(bg.outputs[0],out.inputs[0])
 def light(k,loc,to,**v): l=bpy.data.lights.new(k,k); [setattr(l,a,b) for a,b in v.items()]; o=bpy.data.objects.new(k,l); o.location=loc; aim(o,to); sc.collection.objects.link(o); return o
@@ -160,17 +162,19 @@ slamp=light('SUN',(0,0,9),(0,0,0),angle=.012); rig=bpy.data.objects.new('rig',No
 soft=[light('AREA',(-1.5,-.5,12),(0,7,1),shape='RECTANGLE',size=9.*wx,size_y=1.6),light('AREA',(6*wx,2,3),(0,6.4,.8),shape='RECTANGLE',size=.6,size_y=6.),light('AREA',(-6*wx,2,3),(0,6.4,.8),shape='RECTANGLE',size=.6,size_y=6.)]; [setattr(o,'parent',rig) for o in soft]
 warm=light('AREA',(0,L2-.9,.10),(0,L2+.4,.4),shape='RECTANGLE',size=5.6 if WIDE else 2.2,size_y=.1,color=(1,.52,.20))
 k=bpy.data.cameras.new('c'); cam=bpy.data.objects.new('c',k); sc.collection.objects.link(cam); sc.camera=cam; cam.rotation_euler=(math.pi/2,0,0); k.sensor_fit='VERTICAL'; k.sensor_height=36; k.lens=LENS; k.shift_y=.075; k.clip_end=3000; k.dof.use_dof=True; k.dof.aperture_fstop=5.
-FOC=[(0,7.),(12,6.6),(30,9.),(50,20.),(Y[5][0],16.),(Y[6][0],6.6),(HOLD['agent'][0]-34,7.),(HOLD['agent'][0]-14,8.),(HOLD['agent'][0],6.6)]
+FOC=[(0,7.),(12,6.6),(30,9.),(50,20.),(Y[5][0],16.),(Y[6][0],6.6),(HOLD['agent'][0]-34,7.),(HOLD['agent'][0]-14,8.),(HOLD['agent'][0],6.6),(HOLD['agent'][1],6.6),(HOLD['hello'][0]-12,12.),(HOLD['hello'][0],16.)]
 def pose(f,paintit=False):
     h=track(H,f); y,x,z=track(Y,f),track(X,f),track(Z,f); cam.location=(x,y,z); k.dof.focus_distance=track(FOC,f); rig.location=(x,y,0); tt=min(h,2.9999)
     ws=tod(WLD,tt); [setattr(q,'color',(*c,1)) for q,c in zip(sorted(rp.color_ramp.elements,key=lambda q:q.position),ws)]
     sx,sz=[v*PS for v in track(SUN,h,False)]; mxx,mz=[v for v in track(MOON,h)]; day=max(0,min(1,(2.45-h)/.3)); ngt=max(0,min(1,(h-2.25)/.5)); la=tod(LMP,tt)
     sc3=la[3]; paintit and backdrop(tt,tod(SKY,tt),la,day,ngt)
     slamp.data.energy=la[0]*(1 if h<2.02 else max(.12,1-(h-2.02)*1.5)); slamp.data.color=sc3; tx,tz=(sx,sz) if h<2.3 else (mxx,mz); slamp.location=(tx*.25,20,max(tz,4)*.25-1); aim(slamp,(0,0,.4))
-    for o,e in zip(soft,(la[1],la[2],la[2])): o.data.energy=e*wx; o.data.color=la[4]
+    side=track([(60,1.),(70,0.),(130,0.),(146,1.)] if WIDE else [(62,1.),(72,0.),(180,0.),(196,1.)],f)   # off while the panels are up, or they would flash as white strips in the turning glass
+    for o,e in zip(soft,(la[1],la[2]*side,la[2]*side)): o.data.energy=e*wx; o.data.color=la[4]
     for n in ('right2','left2'): emit[n].inputs[1].default_value=la[5]
     emit['rim'].inputs[0].default_value=(*mix((1,.93,.86),(.72,.84,1.),max(0,min(1,h-2))),1); emit['rim'].inputs[1].default_value=.95-.35*max(0,min(1,h-2))
     on=ease(max(0,min(1,(f-ON[0])/(ON[1]-ON[0])))); flick=on*(1 if on in (0,1) else 1-.45*abs(math.sin(f*2.1))*(1-on)); emit['core'].inputs[0].default_value=flick*.96; warm.data.energy=26*flick*(2.4 if WIDE else 1); emit['fly'].inputs[1].default_value=11*on
+    [setattr(q,'hide_render',f>60) for e in (g1,w1) for q in (e,*e.children)]   # behind the camera: they would mirror in the panels
     rise=lambda a,b:1-(1-max(0,min(1,(f-a)/(b-a))))**3
     for i,o in enumerate(slabs): q=rise(*UP[i])*(1-ease(max(0,min(1,(f-117)/13))) if WIDE else 1); turn=0 if WIDE else track([(HOLD[f'plan{i}'][1],0.),(HOLD[f'plan{i}'][1]+16,1.)],f); o.location=(XS[i]+math.copysign(.5,XS[i])*turn*(not WIDE),YS[i],SH/2-.25-(1-q)*(SH+.3)); o.rotation_euler=(0,0,ROT[i]+(1-q)*.5*(1 if i%2 else -1)+turn*1.05*(1 if XS[i]<0 else -1))
     q=rise(*UP2); w2.location.z=-(1-q)*(h2+.4); g2.location.z=-.25-(1-q)*7.6

@@ -19,21 +19,21 @@ export interface Plan {
 export const plans: Plan[] = [
   {
     name: 'Gate',
-    line: 'A site like this one, with an AI agent at the door',
+    line: 'A site that moves and answers',
     month: 2499,
     year: 24990,
     gets: ['A site that moves and explains', 'An AI agent that has read your documents', 'Enquiries and bookings', 'Hosting and security', '30 days of priority support'],
   },
   {
     name: 'Guide',
-    line: 'Everything in Gate, and one person who walks with you',
+    line: 'Gate, and a person at your side',
     month: 4999,
     year: 49990,
     gets: ['Everything in Gate', 'One specialist who knows your project', 'We set everything up', 'A review every three months'],
   },
   {
     name: 'Summit',
-    line: 'Everything in Guide, and AI tools made only for you',
+    line: 'Guide, and AI made only for you',
     month: 9999,
     year: 99990,
     gets: ['Everything in Guide', 'AI tools built only for your project', 'New ideas, planned and tested together'],

@@ -58,7 +58,7 @@ for (const p of pages) {
   writeFileSync(`dist/${p.path}/index.html`, page(p, '../', paper(p.path), head({ ...p, up: '../' })));
 }
 const lost = { title: `Page not found | ${NAME}`, description: 'This page does not exist.' };
-writeFileSync('dist/404.html', page(lost, '/', '<div class="page"><main><article><h1>Nothing but water here</h1><p>This page does not exist, or it has moved.</p><a class="solid" href="/">Back to the shore</a></article></main></div>', '<meta name="robots" content="noindex" />'));
+writeFileSync('dist/404.html', page(lost, '/', '<div class="page"><main><div class="cover"><picture class="view"><source media="(min-aspect-ratio: 6/5)" type="image/avif" srcset="/view/hello-wide.avif"><source media="(min-aspect-ratio: 6/5)" type="image/webp" srcset="/view/hello-wide.webp"><source type="image/avif" srcset="/view/hello-tall.avif"><img src="/view/hello-tall.webp" alt="" width="1080" height="2340"></picture><div class="open"><h1>Nothing but water here</h1><p>This page does not exist, or it has moved.</p><a class="solid" href="/">Back to the shore</a></div></div></main></div>', '<meta name="robots" content="noindex" />'));
 
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...pages.map((p) => `${p.path}/`)].map((u) => `  <url><loc>${SITE}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);

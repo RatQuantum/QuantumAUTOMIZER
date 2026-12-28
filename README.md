@@ -34,7 +34,7 @@ Every later change on that branch goes online by itself.
 
 ## How it is made
 
-- The film: 220 pictures for phones and 176 for computers, drawn in 3D with Blender. It loads in small steps, from coarse to fine.
+- The film: 268 pictures for phones and 222 for computers, drawn in 3D with Blender. It loads in small steps, from coarse to fine.
 - At every stop a sharper picture takes over and the lake comes alive (`src/film/player.ts`).
 - Visitors who prefer less motion, save data or use an older browser get still pictures and the same words.
 - Payments go straight from the visitor to the wallet in `src/pay/tron.ts`. This website never sees or stores a key.
