@@ -1,7 +1,7 @@
 // Runs after the build: writes every page as finished HTML and adds what search engines and share previews need.
 import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { facts, home, NAME, pages, paper, PICTURES, SITE, USDT, WALLET } from '../.server/server.js';
+import { EMAIL, facts, home, money, NAME, pages, paper, PHONE, PICTURES, plans, SITE, USDT, WALLET } from '../.server/server.js';
 
 // One wrong letter would send money to nowhere: stop the build unless both addresses carry a correct checksum.
 for (const address of [WALLET, USDT]) {
@@ -64,5 +64,26 @@ writeFileSync('dist/404.html', page(lost, '/', `<div class="page"><main><div cla
 
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...pages.map((p) => `${p.path}/`)].map((u) => `  <url><loc>${SITE}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+
+// the same facts in a few plain lines, for AI assistants that look for this file (https://llmstxt.org)
+writeFileSync('dist/llms.txt', `# ${NAME}
+
+> ${description}
+
+Plans are paid month by month in USDT on the Tron network. A year costs as much as ten months. Nothing renews by itself.
+
+## Plans
+
+${plans.map((p) => `- ${p.name}: $${money(p.month)} a month. ${p.gets.join('. ')}.`).join('\n')}
+
+## Pages
+
+${pages.map((p) => `- [${p.title.split(' | ')[0]}](${SITE}/${p.path}/): ${p.description}`).join('\n')}
+
+## Contact
+
+- Email: ${EMAIL}
+- WhatsApp: ${PHONE}
+`);
 rmSync('.server', { recursive: true });
 console.log(`${pages.length + 2} pages written`);

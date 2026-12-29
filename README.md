@@ -49,7 +49,7 @@ The server part is `functions/api/ask.ts`. It answers only questions from this w
 
 - The film: 268 pictures for phones and 222 for computers, drawn in 3D with Blender. It loads in small steps, from coarse to fine.
 - At every stop a sharper picture takes over and the lake comes alive (`src/film/player.ts`).
-- Visitors who prefer less motion, save data or use an older browser get still pictures and the same words.
+- Visitors who prefer less motion, save data, use an older browser or have a device that is too slow for the film get still pictures and the same words. The page times one small picture before it loads the film.
 - Payments go straight from the visitor to the wallet in `src/pay/tron.ts`. This website never sees or stores a key.
 
 ## Thanks to

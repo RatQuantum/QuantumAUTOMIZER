@@ -116,7 +116,7 @@ export async function journey(canvas: HTMLCanvasElement): Promise<() => void> {
 
   const turn = () => { leave(); leave = () => {}; root.classList.remove('playing'); enter().catch(() => root.classList.remove('film')); };
   const lost = (e: Event) => { e.preventDefault(); root.classList.remove('playing'); };
-  await enter();
+  await enter().catch((e) => { gsap.ticker.remove(raf); lenis.destroy(); throw e; }); // no film: normal scrolling again
   wide.addEventListener('change', turn); canvas.addEventListener('webglcontextlost', lost); canvas.addEventListener('webglcontextrestored', turn);
   return () => { gone = true; wide.removeEventListener('change', turn); canvas.removeEventListener('webglcontextlost', lost); canvas.removeEventListener('webglcontextrestored', turn); leave(); gsap.ticker.remove(raf); lenis.destroy(); root.classList.remove('playing'); };
 }

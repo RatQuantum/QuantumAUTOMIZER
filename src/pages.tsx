@@ -94,7 +94,7 @@ export const pages: Page[] = [
         <ul>
           <li>Every word is real text, so search engines and screen readers can read it</li>
           <li>Google Lighthouse gives this page 100 of 100 for accessibility, best practices and SEO</li>
-          <li>If you save data or prefer less motion, you get still pictures</li>
+          <li>If you save data, prefer less motion or have a slow device, you get still pictures</li>
           <li>There are no cookies and there is no tracking</li>
         </ul>
       )],

@@ -11,6 +11,7 @@ export interface Reel {
 
 const HORIZON = 0.575, EYE = 1.5; // where the lake ends in the picture, and how high above the water the lens is
 const RINGS = 6, SPRITES = 34;
+const QUICK = 4, SLOW = 16; // milliseconds for the trial picture: up to QUICK everything is shown, above SLOW nothing moves
 
 const QUAD = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
 const LAKE = `precision highp float;
@@ -81,6 +82,27 @@ export async function player(canvas: HTMLCanvasElement, box: Element, reel: Reel
   gl.uniform2fv(at(lake, 'view'), reel.view);
   ['a', 'b', 'pic', 'water'].forEach((n, i) => gl.uniform1i(at(lake, n), i));
 
+  // Before anything is loaded, one small picture is drawn a few times against the clock. A device that is too slow for the film
+  // (often one without a graphics chip) keeps the still pictures and saves the download; a slower phone gets fewer pixels.
+  const trial = async () => {
+    let best = Infinity;
+    canvas.width = canvas.height = 640;
+    gl.uniform1f(u.rest, 1); gl.uniform4f(u.map, 1, 1, 0, 0);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(gl.getAttribLocation(lake, 'p'), 2, gl.FLOAT, false, 0, 0);
+    for (let i = 0; i < 5 && best > (i < 3 ? QUICK : SLOW); i++) {
+      if (i > 2) await new Promise((r) => setTimeout(r, 500)); // perhaps the device was only busy: ask again a little later
+      await new Promise(requestAnimationFrame);
+      gl.viewport(0, 0, i ? 640 : 1, i ? 640 : 1); // the first one only gets the program ready
+      const start = performance.now();
+      gl.drawArrays(gl.TRIANGLES, 0, 3); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); // reading a pixel waits until the picture is done
+      if (i) best = Math.min(best, performance.now() - start);
+    }
+    return best;
+  };
+  const pace = await trial();
+  if (pace > SLOW) { canvas.width = canvas.height = 1; throw new Error('This device is too slow for the film'); }
+  const pixels = 3.2e6 * Math.min(1, QUICK / pace);
+
   const texture = () => {
     const t = gl.createTexture()!;
     gl.bindTexture(gl.TEXTURE_2D, t);
@@ -148,7 +170,7 @@ export async function player(canvas: HTMLCanvasElement, box: Element, reel: Reel
 
   const size = () => {
     const dpr = Math.min(devicePixelRatio || 1, 2.5), r = box.getBoundingClientRect(), c = canvas.getBoundingClientRect();
-    const k = Math.min(dpr, Math.sqrt(3.2e6 / (c.width * c.height)));
+    const k = Math.min(dpr, Math.sqrt(pixels / (c.width * c.height)));
     W = canvas.width = Math.round(c.width * k); H = canvas.height = Math.round(c.height * k);
     map.set([c.width / r.width, c.height / r.height, (c.left - r.left) / r.width, (c.top - r.top) / r.height]);
     seen = -1;
