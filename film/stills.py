@@ -6,11 +6,12 @@ size=(1920,1080) if WIDE else (1080,2340); rng=np.random.default_rng(2); tot=0
 def near(f): h=[int(x[:3]) for x in os.listdir(D+SRC) if x.endswith('.png')]; return min(h,key=lambda x:abs(x-f))
 for k,f in list(STOPS.items())+([] if draft else [('evening',-1)]):
     p=D+(f'{SRC}/{near(f):03d}.png' if draft else f'still-{name}/{f:03d}.png' if f>=0 else f'still-{name}/evening.png')
+    set_='quiet' if not draft and f>=0 and os.path.exists(D+f'quiet-{name}/{f:03d}.png') else 'still'; p=p.replace(f'still-{name}',f'{set_}-{name}')   # quiet: no fireflies right behind small words
     if not os.path.exists(p): print('missing',p); continue
     im=Image.open(p).convert('RGB').resize(size,Image.LANCZOS); a=np.asarray(im,'f4')+rng.normal(0,1.1,(size[1],size[0],1)); im=Image.fromarray(np.clip(a+.5,0,255).astype('u1'))
     out=k
     im.save(V+f'{out}-{name}.avif',quality=64,speed=4); im.save(V+f'{out}-{name}.webp',quality=80,method=6); s=os.path.getsize(V+f'{out}-{name}.avif'); tot+=s; print(out,s//1024,'KB avif',os.path.getsize(V+f'{out}-{name}.webp')//1024,'KB webp',end='; ')
-    m=D+(f'mk-tall/mask-{min((0,100,211),key=lambda x:abs(x-f)):03d}.png' if draft else f'still-{name}/mask-{f:03d}.png')
+    m=D+(f'mk-tall/mask-{min((0,100,211),key=lambda x:abs(x-f)):03d}.png' if draft else f'{set_}-{name}/mask-{f:03d}.png')
     if f>=0 and os.path.exists(m):
         w=Image.open(m).convert('L').resize((size[0]//2,size[1]//2)); 
         for _ in range(1): w=w.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.MinFilter(9))

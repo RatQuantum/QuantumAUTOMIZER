@@ -144,7 +144,7 @@ for _ in range(190):
     if y>L2-13 and y<L2+.5 and abs(x)<(2.6 if WIDE else .9): continue
     o=put(x,y,0,U(.045,.075),(0,0,0)); air.append((o,x,U(0,5),[U(0,6.3) for _ in range(3)],[U(-.08,.08) for _ in range(3)],U(.010,.022)))
 # ---- real sakura near the lens at every stop
-BR,BL=[mat(n,(lambda n:lambda t,N,o,L:(lambda i,e,x:(setattr(i,'image',bpy.data.images.load(D+n+'.webp')),L(i.outputs[0],e.inputs[0]),L(i.outputs[1],x.inputs[0]),L(N('BsdfTransparent').outputs[0],x.inputs[1]),L(e.outputs[0],x.inputs[2]),L(x.outputs[0],o.inputs['Surface']),emit.__setitem__(n,e)))(N('TexImage'),N('Emission'),N('MixShader')))(n)) for n in ('right2','left2')]
+BR,BL=[mat(n,(lambda n:lambda t,N,o,L:(lambda i,e,x:(setattr(i,'image',bpy.data.images.load(D+n+'.webp')),setattr(i,'extension','CLIP'),L(i.outputs[0],e.inputs[0]),L(i.outputs[1],x.inputs[0]),L(N('BsdfTransparent').outputs[0],x.inputs[1]),L(e.outputs[0],x.inputs[2]),L(x.outputs[0],o.inputs['Surface']),emit.__setitem__(n,e)))(N('TexImage'),N('Emission'),N('MixShader')))(n)) for n in ('right2','left2')]
 stops=[HOLD[k] for k in HOLD]; twigs=[]
 for i,(f0,f1) in enumerate(stops):
     f=-1 if i%2 else 1; b=1.45 if WIDE else 1.; top=lambda d:.575*2*TV*d
@@ -161,8 +161,10 @@ def aim(o,to): o.rotation_euler=(Vector(to)-Vector(o.location)).to_track_quat('-
 slamp=light('SUN',(0,0,9),(0,0,0),angle=.012); rig=bpy.data.objects.new('rig',None); sc.collection.objects.link(rig); wx=2.2 if WIDE else 1.
 soft=[light('AREA',(-1.5,-.5,12),(0,7,1),shape='RECTANGLE',size=9.*wx,size_y=1.6),light('AREA',(6*wx,2,3),(0,6.4,.8),shape='RECTANGLE',size=.6,size_y=6.),light('AREA',(-6*wx,2,3),(0,6.4,.8),shape='RECTANGLE',size=.6,size_y=6.)]; [setattr(o,'parent',rig) for o in soft]
 warm=light('AREA',(0,L2-.9,.10),(0,L2+.4,.4),shape='RECTANGLE',size=5.6 if WIDE else 2.2,size_y=.1,color=(1,.52,.20))
+dry=bpy.data.collections.new('dry'); dry.objects.link(bpy.data.objects['lake']); dry.collection_objects[0].light_linking.link_state='EXCLUDE'; warm.light_linking.receiver_collection=dry   # it lights the letters, never the water: that left a straight edge in the lake
 k=bpy.data.cameras.new('c'); cam=bpy.data.objects.new('c',k); sc.collection.objects.link(cam); sc.camera=cam; cam.rotation_euler=(math.pi/2,0,0); k.sensor_fit='VERTICAL'; k.sensor_height=36; k.lens=LENS; k.shift_y=.075; k.clip_end=3000; k.dof.use_dof=True; k.dof.aperture_fstop=5.
 FOC=[(0,7.),(12,6.6),(30,9.),(50,20.),(Y[5][0],16.),(Y[6][0],6.6),(HOLD['agent'][0]-34,7.),(HOLD['agent'][0]-14,8.),(HOLD['agent'][0],6.6),(HOLD['agent'][1],6.6),(HOLD['hello'][0]-12,12.),(HOLD['hello'][0],16.)]
+WORDS=json.load(open(D+'words.json'))['wide' if WIDE else 'tall'] if 'quiet' in A else []
 NOW=None   # an hour, to draw another time of day than the story asks for
 def pose(f,paintit=False):
     h=track(H,f) if NOW is None else NOW; y,x,z=track(Y,f),track(X,f),track(Z,f); cam.location=(x,y,z); k.dof.focus_distance=track(FOC,f); rig.location=(x,y,0); tt=min(h,2.9999)
@@ -185,6 +187,9 @@ def pose(f,paintit=False):
     for o,x0,z0,r0,rv,v in air: o.location.x=x0+.18*math.sin(f*.05+r0[0]); o.location.z=(z0-v*f)%5.+.05; o.rotation_euler=[a+b*f for a,b in zip(r0,rv)]
     for o,x0,y0,z0,p in fire: o.location=(x0+.16*math.sin(f*.11+p),y0,z0+.10*math.sin(f*.17+p*2)); o.hide_render=on==0
     bpy.context.view_layer.update()
+    if WORDS and f>=HOLD['hello'][0]:   # quiet=1: no firefly and no golden glitter right behind the small words of the last stop
+        for o,*_ in fire:
+            q=o.matrix_world.translation; a,b=see(sc,cam,q),see(sc,cam,Vector((q.x,q.y,-q.z))); o.hide_render=o.hide_render or any(x0-.02<a.x<x1+.02 and y0-.01<1-a.y<y1+.01 or x0-.012<b.x<x1+.012 and y0-.025<1-b.y<y1+.025 for x0,y0,x1,y1 in WORDS)
 NAME='wide' if WIDE else 'tall'; OUT=D+'out/'+g('to','')+NAME+'/'; os.makedirs(OUT,exist_ok=True)
 info=dict(frames=N,hold=HOLD,quads=[])
 for f in range(N):
