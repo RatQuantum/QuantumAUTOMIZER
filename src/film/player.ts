@@ -213,7 +213,8 @@ export async function player(canvas: HTMLCanvasElement, box: Element, reel: Reel
       else { s.x += (0.012 + 0.02 * Math.sin(s.a * 0.8 + i)) * dt * near; s.y += dt * 0.035 * near - wind * 0.0035 * near; }
       if (s.x > 1.1) s.x -= 1.2; if (s.x < -0.1) s.x += 1.2; if (s.y > 1.1) { s.y -= 1.2; s.x = Math.random(); } if (s.y < -0.1) s.y += 1.2;
       const glow = fly ? night * (0.35 + 0.65 * Math.max(0, Math.sin(s.a * 1.7 + i * 3))) : (1 - night * 0.45) * (0.55 + 0.45 * s.z);
-      const y = fly ? 0.52 + (((s.y % 1) + 1) % 1) * 0.42 : s.y, r = (fly ? 0.022 : 0.0125 * near) * (tall > 1 ? 1 : 0.62);
+      // fireflies stay above the small words at the bottom
+      const y = fly ? 0.5 + (((s.y % 1) + 1) % 1) * 0.27 : s.y, r = (fly ? 0.022 : 0.0125 * near) * (tall > 1 ? 1 : 0.62);
       const flip = fly ? 1 : 0.25 + 0.75 * Math.abs(Math.sin(s.a * 1.3)), c = Math.cos(s.a + i) * r, n = Math.sin(s.a + i) * r;
       [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]].forEach(([qx, qy], k) => {
         const px = qx * flip * c - qy * n, py = qx * flip * n + qy * c;
