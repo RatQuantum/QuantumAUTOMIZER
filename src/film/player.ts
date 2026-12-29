@@ -196,7 +196,9 @@ export async function player(canvas: HTMLCanvasElement, box: Element, reel: Reel
     gl.activeTexture(gl.TEXTURE0);
     const keep = slots.find((s) => s.i === hi), one = show(lo, keep), two = show(hi, one);
     [one.t, two.t, pic, water].forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); });
-    gl.uniform1f(u.blend, hi === lo ? 0 : (f - lo) / (hi - lo));
+    // two frames melt into each other only while the film runs slowly; in fast motion the glass edges would look double
+    const part = hi === lo ? 0 : (f - lo) / (hi - lo), fast = Math.min(1, Math.abs(speed) / Math.max(dt, 0.008) / 30);
+    gl.uniform1f(u.blend, Math.max(0, Math.min(1, ((part - 0.5) * 1.5) / Math.max(0.02, 1 - fast) + 0.5)));
     gl.uniform1f(u.rest, stop < 0 ? 0 : rest * rest * (3 - 2 * rest));
     gl.uniform1f(u.t, clock); gl.uniform4fv(u.map, map); gl.uniform4fv(u.ring, rings);
     gl.drawArrays(gl.TRIANGLES, 0, 3);

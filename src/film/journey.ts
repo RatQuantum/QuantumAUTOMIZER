@@ -32,17 +32,16 @@ export async function journey(canvas: HTMLCanvasElement): Promise<() => void> {
     if (gone) { film.close(); return; }
 
     const show = { frame: 0 }; // what the scroll asks for
-    let frame = 0, moved = 0, was = -1, places: number[] = [], line: gsap.core.Timeline | undefined, odd = false;
+    let frame = 0, moved = 0, then = 0, was = -1, way = 1, places: number[] = [], line: gsap.core.Timeline | undefined, odd = false;
     const build = () => {
       line?.scrollTrigger?.kill(); line?.kill();
       film.size();
       const H = canvas.clientHeight, top = (id: string) => document.getElementById(id)!.offsetTop, plans = document.getElementById('plans')!;
       places = reel.stops.map(([name]) => { const n = name.match(/^plan(\d)$/); return n ? plans.offsetTop + (Number(n[1]) * plans.offsetHeight) / 3 : top(name); });
       line = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { start: 0, end: 'max', scrub: true } });
-      reel.stops.forEach(([, from, to], i) => {
-        const y = places[i], before = i ? places[i - 1] + HOLD * H : 0;
-        if (i) line!.to(show, { frame: from, duration: y - before }, before);
-        if (i < reel.stops.length - 1) line!.to(show, { frame: to, duration: HOLD * H }, y);
+      reel.stops.slice(1).forEach(([, , , sharp], i) => { // the film runs from stop to stop, and rests at each one while the finger goes on a little
+        const start = i ? places[i] + HOLD * H : 0;
+        line!.fromTo(show, { frame: reel.stops[i][3] }, { frame: sharp, duration: places[i + 1] - start, immediateRender: false }, start);
       });
       words.forEach((el) => {
         const i = reel.stops.findIndex(([name]) => name === el.dataset.at), y = places[i];
@@ -73,10 +72,13 @@ export async function journey(canvas: HTMLCanvasElement): Promise<() => void> {
     const night = reel.stops.findIndex(([name]) => name === 'agent'); // the last two stops are both in the night
     const hour = (f: number) => { const n = reel.stops.findIndex(([, , to]) => to >= f); return ((n < 0 ? night : Math.min(n, night)) / night) * 3; };
     const tick = (seconds: number) => {
-      if (show.frame !== was) { was = show.frame; moved = seconds; }
+      const time = Math.min(seconds - then, 0.1) * 60; // so it feels the same on every screen, slow or fast
+      then = seconds;
+      if (show.frame !== was) { way = show.frame < was ? -1 : 1; was = show.frame; moved = seconds; }
       const still = seconds - moved > 0.16, stop = still ? reel.stops.findIndex(([, from, to]) => show.frame >= from - 0.5 && show.frame <= to + 0.5) : -1;
-      const aim = stop >= 0 ? reel.stops[stop][3] : still ? Math.round(show.frame) : show.frame; // at rest one whole frame, never a mix of two
-      frame += (aim - frame) * (!root.classList.contains('playing') ? 1 : stop < 0 ? 0.24 : 0.09); // the first picture is the right one at once
+      let aim = stop >= 0 ? reel.stops[stop][3] : still ? (way < 0 ? Math.floor : Math.ceil)(show.frame) : show.frame; // at rest one whole frame, never a mix of two
+      if (!still && (aim - frame) * way < 0) aim = frame; // the film never runs against the finger
+      frame += (aim - frame) * (!root.classList.contains('playing') ? 1 : 1 - (stop < 0 ? 0.76 : 0.91) ** time); // the first picture is the right one at once
       if (Math.abs(aim - frame) < 0.03) frame = aim;
       odd = !odd;
       if (film.calm() && odd && frame === aim) return; // at rest, thirty pictures a second are enough

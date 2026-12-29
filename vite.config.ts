@@ -1,4 +1,6 @@
+// @ts-expect-error part of Node itself, its types are not installed here
 import { createHash } from 'node:crypto';
+// @ts-expect-error part of Node itself, its types are not installed here
 import { readdirSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
