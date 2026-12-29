@@ -71,7 +71,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .words p { max-width: 34em; }
 .words :is(a, button) { min-height: 44px; text-shadow: none; }
 .words[data-at='agent'] { gap: 10px; bottom: calc(16px + env(safe-area-inset-bottom)); }
-@media (min-aspect-ratio: 6/5) { .words[data-at='agent'] { display: flex; align-items: center; justify-content: center; gap: 26px; } .words[data-at='agent'] .row { display: inline; } }
+@media (min-aspect-ratio: 6/5) and (max-height: 520px) { .words[data-at='top'] .row { display: inline; } }
+@media (min-aspect-ratio: 6/5), (min-width: 700px) { .words[data-at='agent'] { display: flex; align-items: center; justify-content: center; gap: 26px; } .words[data-at='agent'] .row { display: inline; } }
 .more { display: none; }
 
 .lake { display: none; }
@@ -101,8 +102,11 @@ html:not(.film) #plans .view img { inset: 0; width: 100%; height: 100%; object-f
 .film .more { display: block; margin: -6px 0 -10px; animation: bob 2.4s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(6px); } }
 .film .slabs { position: static; padding: 0; }
-.film .slab { position: fixed; z-index: 2; left: 0; top: 0; width: 250px; height: 414px; opacity: 0; pointer-events: none; transform-origin: 0 0; padding: 0 calc(var(--w, 250px) * .1) calc(var(--w, 250px) * .2); will-change: transform, opacity; }
+.film .slab { background: linear-gradient(transparent 44%, rgb(9 14 40 / .3) 62%, rgb(9 14 40 / .3) 84%, transparent); position: fixed; z-index: 2; left: 0; top: 0; width: 250px; height: 414px; opacity: 0; pointer-events: none; transform-origin: 0 0; padding: 0 calc(var(--w, 250px) * .1) calc(var(--w, 250px) * .2); will-change: transform, opacity; }
 .film .slab > :not(h3) { opacity: var(--near, 1); }
+.film .slab .price { white-space: nowrap; }
+@container (max-width: 120px) { .film .slab .price small { display: block; } }
+@media (min-aspect-ratio: 6/5) and (max-height: 380px) { .film .more { display: none; } .film .words :is(h1, h2:not(.big)) { font-size: 12px; } .film .words .outline { padding: 0 18px; white-space: nowrap; } }
 @media (min-aspect-ratio: 6/5) { .film #website { height: 160lvh; } .film #plans { height: 230lvh; } .film .slab .line { min-height: 4.5em; } }
 
 /* ---- hello: the last stop, on the quiet lake */
