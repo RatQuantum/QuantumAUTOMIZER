@@ -5,7 +5,7 @@ def mats():
         clay=mat('clay', '#b4552c', .82, vary=.32, bump=.35, bscale=34), dark=mat('dark', '#5a2413', .85, vary=.3, bump=.3, bscale=30), white=mat('white', '#f1e3c8', .8, vary=.18, bump=.3, bscale=30, col2='#d9b98c'),
         brass=mat('brass', '#ffc44d', .33, 1., bump=.12, bscale=60), oldbrass=mat('oldbrass', '#c98a32', .42, 1., vary=.35, bump=.25, bscale=40), wood=mat('wood', '#3a1710', .55, vary=.3, bump=.25, bscale=22, coat=.3),
         saff=mat('saff', '#ff7a12', .8, vary=.18, bump=.12, bscale=50), maroon=mat('maroon', '#8e1420', .8, vary=.2, bump=.12, bscale=50), indigo=mat('indigo', '#1d2a78', .8, vary=.2, bump=.12, bscale=50), cream=mat('cream', '#f6e7c4', .85, vary=.12, bump=.15, bscale=50), yellow=mat('yellow', '#ffb81c', .75, vary=.15, bump=.12, bscale=50),
-        blue=mat('blue', '#2f62c4', .6, vary=.14, bump=.12, bscale=40), skin=mat('skin', '#8f5230', .75, vary=.2, bump=.22, bscale=36), hair=mat('hair', '#170b0a', .5), molten=mat('molten', '#ffc24a', .4, emit=5.5, ecol='#ffa52e', fog=False), ember=mat('ember', '#ffa02a', .4, emit=2.4, ecol='#ffb03a', fog=False), ground=mat('ground', '#96441f', .95, vary=.35, bump=.55, bscale=1.3, col2='#5f2411'), rock=mat('rock', '#7a3a26', .95, vary=.35, bump=.4, bscale=5))
+        blue=mat('blue', '#2f62c4', .6, vary=.14, bump=.12, bscale=40), skin=mat('skin', '#8f5230', .75, vary=.2, bump=.22, bscale=36), hair=mat('hair', '#170b0a', .5), lips=mat('lips', '#6e1a26', .5), ruby=mat('ruby', '#c2122a', .12, coat=1., emit=.25), pink=mat('pink', '#ff9fb0', .6, vary=.2, col2='#ffe2d6'), sand=mat('sand', '#e9a740', .55, .35, bump=.8, bscale=420, vary=.2), glow=mat('glow', '#ffdf9a', .4, emit=3., ecol='#ffcf70', fog=False), molten=mat('molten', '#ffc24a', .4, emit=5.5, ecol='#ffa52e', fog=False), ember=mat('ember', '#ffa02a', .4, emit=2.4, ecol='#ffb03a', fog=False), ground=mat('ground', '#96441f', .95, vary=.35, bump=.55, bscale=1.3, col2='#5f2411'), rock=mat('rock', '#7a3a26', .95, vary=.35, bump=.4, bscale=5))
 def ribbon(pts, w, th=.012, n=60, up=(0, 1, 0), wave=0., taper=0., mi=0):
     """A strip of cloth along a smooth path."""
     P = [Vec(p) for p in pts]; out = []; k = len(P)-1
@@ -17,19 +17,39 @@ def ribbon(pts, w, th=.012, n=60, up=(0, 1, 0), wave=0., taper=0., mi=0):
         for a, b in ((-1, -1), (-.5, -1), (0, -1), (.5, -1), (1, -1), (1, 1), (.5, 1), (0, 1), (-.5, 1), (-1, 1)): r.append(p+s*(a*ww)+q*(b*th/2+math.sin(a*3+i*.3)*w*.05))
         rings.append(np.array(r))
     return Geo().grid(rings, mi)
-def person(J, M, skin='skin', cloth='cream', belt='brass', voxel=.013, crown=None, sash=None, garland=False, hair='bun', up=None):
+def person(J, M, skin='skin', cloth='cream', belt='brass', voxel=.013, crown=None, sash=None, garland=False, hair='bun', up=None, face=None):
     """J: joints in metres, x is forward, z is up. Returns an empty that carries all the parts."""
     root = bpy.data.objects.new('person', None); bpy.context.scene.collection.objects.link(root); P = {k: Vec(v) for k, v in J.items()}
     def part(g, ms): o = obj(g, [M[x] for x in ms]); o.parent = root; return o
     g = Geo(); ch, pe, nk, hd = P['chest'], P['pelvis'], P['neck'], P['head']; sp = (ch-pe).normalized(); fw = Vec((sp.z, 0, -sp.x)); sd = sp.cross(fw); T = Matrix((fw, sd, sp)).transposed()
     g.ell(ch, (.112, .172, .15), M=T); g.ell(ch.lerp(pe, .52), (.092, .128, .15), M=T); g.ell(pe, (.11, .152, .11), M=T); g.capsule(ch+sp*.1, nk, .06, .05); g.capsule(nk, nk.lerp(hd, .5), .05, .048)
-    ha = P.get('look', hd+fw)-hd; ha.normalize(); hs = Vec((0, 1, 0)); hu = ha.cross(hs).normalized(); hu = hu if hu.z > 0 else -hu; H = Matrix((ha, hs, hu)).transposed()
+    ha = P.get('look', hd+fw)-hd; ha.normalize(); hs = Vec((0, 0, 1)).cross(ha).normalized(); hu = ha.cross(hs).normalized(); H = Matrix((ha, hs, hu)).transposed()
     g.ell(hd, (.098, .084, .118), M=H); g.ell(hd+H @ Vec((.045, 0, -.072)), (.052, .05, .045), M=H); g.capsule(hd+H @ Vec((.088, 0, .025)), hd+H @ Vec((.112, 0, -.018)), .011, .017)
+    if face is not None:
+        for q in (-1, 1): g.ell(hd+H @ Vec((.0795, q*.036, .012)), (.0145, .021, .0125), M=H); g.ell(hd+H @ Vec((-.004, q*.083, -.004)), (.02, .012, .03), M=H)
+        g.capsule(hd+H @ Vec((.0915, -.013, -.0495)), hd+H @ Vec((.0915, .013, -.0495)), .0062); g.capsule(hd+H @ Vec((.0905, -.01, -.062)), hd+H @ Vec((.0905, .01, -.062)), .0068)
     for s in 'LR':
         sh, el, wr, hn = P['sh'+s], P['el'+s], P['wr'+s], P['ha'+s]; g.ell(sh, (.062, .062, .062)); g.capsule(sh, el, .052, .041); g.capsule(el, wr, .042, .028); d = (hn-wr).normalized(); g.capsule(wr, wr+d*.05, .028, .034, flat=(1, .62)); g.capsule(wr+d*.05, wr+d*.145, .034, .02, flat=(1.15, .5)); t = d.cross(Vec((0, 0, 1))).normalized() if abs(d.z) < .95 else Vec((1, 0, 0)); g.capsule(wr+d*.04, wr+d*.085+t*(.045 if s == 'L' else -.045), .014, .011)
         kn, an, to = P['kn'+s], P['an'+s], P['to'+s]; g.capsule(kn, an, .054, .036); g.capsule(an, to, .038, .026, flat=(1.12, .85)); fd = (to-an); fd.z = 0; fd.normalize(); fs = Vec((-fd.y, fd.x, 0))*(1 if s == 'L' else -1)
         for ti, (tw, tl, tr) in enumerate(((-.024, .03, .0135), (-.006, .033, .0105), (.008, .029, .01), (.02, .023, .0095), (.031, .015, .009))): g.capsule(to+fs*tw+fd*.004+Vec((0, 0, -.006)), to+fs*tw+fd*tl+Vec((0, 0, -.012)), tr, tr*.95, seg=10, k=4)
-    part(clay(g, voxel, 7), [skin]); c = Geo(); c.ell(pe+sp*.03, (.128, .17, .1), M=T)
+    sk_ = clay(g, voxel, 7); part(sk_, [skin])
+    if face is not None:
+        from mathutils.bvhtree import BVHTree
+        bvh = BVHTree.FromPolygons([v.co for v in sk_.vertices], [tuple(p.vertices) for p in sk_.polygons]); F = {**dict(smile=0., brow=0., lid=0., tilak=None), **face}
+        def line(q, r, m, n=18, tp=.7):
+            pts = []
+            for i in range(n+1):
+                y, z = q(i/n); h = bvh.ray_cast(hd+H @ Vec((.3, y, z)), -ha, .4)
+                if h[0] is not None: pts.append(h[0]+ha*.0006)
+            if len(pts) > 3: part(Geo().tube(pts, [r*(1-tp*abs(2*i/(len(pts)-1)-1)**2.2) for i in range(len(pts))], 0, 8), [m])
+        for q in (-1, 1):
+            line(lambda t: (q*(.0145+.047*t), .036+.0115*math.sin(pi*min(1, t*1.05)**.8)-.004*t+F['brow']*(.5-t)*.02), .0027, 'hair')
+            line(lambda t: (q*(.0165+.0435*t), .0115-.0088*(1-F['lid']*.35)*math.sin(pi*t)**.9+.0055*t*t), .0031, 'hair')
+        s_ = F['smile']; line(lambda t: ((t-.5)*(.040+.011*s_), -.0555-.0012*(1-s_)*0+(-.0022+.0128*s_)*(2*t-1)**2-.0018*s_), .0029, 'lips')
+        if F['tilak']:
+            for q in (-1, 1): line(lambda t: (q*(.0028+.0068*min(1, t*4)**.6), .031+.050*t), .0023, F['tilak'], tp=.3)
+            line(lambda t: ((t-.5)*.006, .0295), .0026, F['tilak'], n=6)
+    c = Geo(); c.ell(pe+sp*.03, (.128, .17, .1), M=T)
     for s in 'LR':
         hp, kn, an = P['hp'+s], P['kn'+s], P['an'+s]; c.capsule(pe.lerp(hp, .7), kn, .118, .088); c.capsule(kn, kn.lerp(an, .72), .088, .078)
     cm = clay(c, voxel*.9, 9); co = np.empty(len(cm.vertices)*3); cm.vertices.foreach_get('co', co); co = co.reshape(-1, 3); legs = [(np.array(pe.lerp(P['hp'+s], .7)), np.array(P['kn'+s]), np.array(P['kn'+s].lerp(P['an'+s], .72))) for s in 'LR']; new = co.copy()
@@ -47,6 +67,8 @@ def person(J, M, skin='skin', cloth='cream', belt='brass', voxel=.013, crown=Non
     if False: b = Geo(); b.torus(pe+sp*.085, .137, .018, axis=sp, sq=(.86, 1.12)); b.torus(pe+sp*.05, .147, .011, axis=sp, sq=(.86, 1.12)); b.ell(pe+sp*.07+fw*.128, (.02, .036, .036), M=T)
     for s in 'LR':
         sh, el, wr = P['sh'+s], P['el'+s], P['wr'+s]; q = sh.lerp(el, .42); b.torus(q, .055, .011, axis=(el-sh)); b.torus(wr.lerp(el, .1), .036, .009, axis=(wr-el)); b.torus(wr.lerp(el, .2), .038, .008, axis=(wr-el)); b.torus(P['an'+s].lerp(P['kn'+s], .12), .046, .01, axis=(P['kn'+s]-P['an'+s]))
+    if face is not None:
+        for q in (-1, 1): b.torus(hd+H @ Vec((0, q*.094, -.05)), .019, .0052, axis=H @ Vec((.35, 1, 0)), seg=24, k=8); b.ell(hd+H @ Vec((0, q*.095, -.079)), (.009, .009, .011), M=H)
     b.torus(ch+sp*.12+fw*.03, .092, .013, axis=(sp+fw*.55), sq=(1, 1.15)); part(b, [belt]); h = Geo(); C = lambda x, z: hd+H @ Vec((x, 0, z))
     h.ell(C(-.018, .022), (.1, .094, .112), M=H)
     if hair == 'bun': h.ell(C(-.05, .145), (.05, .05, .046), M=H); h.capsule(C(-.085, -.02), C(-.1, -.12), .06, .04)

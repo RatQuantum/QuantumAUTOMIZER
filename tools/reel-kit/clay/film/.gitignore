@@ -1,0 +1,7 @@
+__pycache__/
+*.png
+*.ttf
+*.npy
+*.wav
+*.mp4
+*.jpg
