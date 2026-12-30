@@ -32,7 +32,7 @@ become golden rings.
 - `sound.py` makes every sound from numbers, no samples: conch, bow string, breaking wood, crown on stone, toppling pieces,
   sand, bell. It writes one mix for adding a song in the Instagram app and one with a quiet drone and flute of its own
 - `comp.py` adds colour and word-by-word captions and joins the film, `master.sh` sets the loudness, `export.sh` keeps the file small
-- `strip.py` (movement sheet) and `motion.py` (finds jumps and missing pictures) are the checks
+- `strip.py` (movement sheet), `motion.py` (jumps, missing pictures) and `check.sh` (the finished file) are the checks
 
 Steps:
 
@@ -41,9 +41,9 @@ Steps:
     python -I font.py <mona-sans-latin-standard-normal.woff2> mona.ttf
     PY=python ./draw.sh /tmp/tiny 162 288 3 4 s01:0:47 s02:0:52 ...     # small first: about six minutes on 4 cores
     python -I motion.py /tmp/tiny; python -I strip.py /tmp/tiny /tmp/tiny.jpg 13 112
-    PY=python ./draw.sh /tmp/full 720 1280 16 2 s01:0:47 s02:0:52 ...   # full quality: three to four hours on 4 cores
+    PY=python ./draw.sh /tmp/full 720 1280 16 2 s01:0:47 s02:0:52 ...   # full quality: about three hours on 4 cores
     python3 -I sound.py <voice.wav> /tmp/snd 30.5; ./master.sh /tmp/snd/mix_song.wav /tmp/snd/song.wav
-    python -I comp.py /tmp/full /tmp/master.mp4; ./export.sh /tmp/master.mp4 /tmp/snd/song.wav reel.mp4 27
+    python -I comp.py /tmp/full /tmp/master.mp4; ./export.sh /tmp/master.mp4 /tmp/snd/song.wav reel.mp4 27; ./check.sh reel.mp4
 
 For a new story: write the words, record them with `say.py`, take the word times, then change `CUTS`, the shots and `CAP` in
 `comp.py`. Show the owner one picture and the voice first. To follow a song, put every cut on a beat: beat n falls at n x 60 / BPM.
